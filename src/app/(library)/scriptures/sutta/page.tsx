@@ -1,8 +1,13 @@
+import { createAppTranslator } from "@/i18n/translator";
+import { linkedDocumentMessages } from "@/features/linkedDocument/messages";
 import type { Metadata } from "next";
 import LinkedDocumentArchivePage from "@/features/linkedDocument/ui/LinkedDocumentArchivePage";
 import { getAppLocale } from "@/shared/lib/i18n";
 
-export const metadata: Metadata = { title: "Tạng Kinh" };
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getAppLocale();
+  return { title: createAppTranslator(locale, linkedDocumentMessages)("suttaTitle") };
+}
 
 export default async function SuttaListPage({
   searchParams,
@@ -18,12 +23,7 @@ export default async function SuttaListPage({
       currentPage={Number(page) || 1}
       config={{
         category: "Tạng Kinh",
-        title: { vi: "Tạng Kinh", en: "Sutta Texts" },
-        eyebrow: { vi: "Tam Tạng kinh điển", en: "Pali Canon" },
-        description: {
-          vi: "Tuyển tập kinh văn và tài liệu hỗ trợ việc học, đọc và hành trì.",
-          en: "Discourses and resources supporting study, reading, and practice.",
-        },
+        titleKey: "suttaTitle",
       }}
     />
   );

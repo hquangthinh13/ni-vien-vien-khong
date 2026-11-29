@@ -1,3 +1,4 @@
+import { createAppTranslator } from "@/i18n/translator";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/shared/ui/button";
@@ -21,7 +22,7 @@ export default function Pagination({
 
   return (
     <nav
-      aria-label={locale === "vi" ? "Phân trang" : "Pagination"}
+      aria-label={createAppTranslator(locale)("pagination")}
       className={cn("mt-6 flex items-center justify-center gap-4", className)}
     >
       {currentPage > 1 ? (
@@ -37,9 +38,7 @@ export default function Pagination({
       )}
 
       <span className="font-mono text-xs text-muted-foreground">
-        {locale === "vi"
-          ? `Trang ${currentPage} trên ${pageCount}`
-          : `Page ${currentPage} of ${pageCount}`}
+        {createAppTranslator(locale)("pagePosition", { currentPage, pageCount })}
       </span>
 
       {currentPage < pageCount ? (

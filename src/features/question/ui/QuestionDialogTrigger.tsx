@@ -1,8 +1,10 @@
 "use client";
 
+import { createAppTranslator } from "@/i18n/translator";
+import { questionMessages } from "@/features/question/messages";
 import { lazy, Suspense } from "react";
 import { MessageCircleQuestion } from "lucide-react";
-import { useLocale, useTranslations } from "next-intl";
+import { useLocale } from "next-intl";
 import { Button } from "@/shared/ui/button";
 import {
   Dialog,
@@ -23,8 +25,7 @@ export default function QuestionDialogTrigger({
   className: string;
 }) {
   const locale = normalizeLocale(useLocale());
-  const t = useTranslations("FloatingActions");
-  const questionLabel = t("question");
+  const questionLabel = createAppTranslator(locale, questionMessages)("askQuestion");
 
   return (
     <Dialog>
@@ -53,15 +54,13 @@ export default function QuestionDialogTrigger({
         <DialogHeader className="pr-6">
           <DialogTitle>{questionLabel}</DialogTitle>
           <DialogDescription>
-            {locale === "vi"
-              ? "Vui lòng trình bày câu hỏi rõ ràng. Chúng tôi sẽ phản hồi trong thời gian sớm nhất."
-              : "Please describe your question clearly. We will respond as soon as possible."}
+            {createAppTranslator(locale, questionMessages)("questionDialogDescription")}
           </DialogDescription>
         </DialogHeader>
         <Suspense
           fallback={
             <p role="status" className="text-sm text-muted-foreground">
-              {locale === "vi" ? "Đang tải biểu mẫu…" : "Loading form…"}
+              {createAppTranslator(locale, questionMessages)("loadingForm")}
             </p>
           }
         >

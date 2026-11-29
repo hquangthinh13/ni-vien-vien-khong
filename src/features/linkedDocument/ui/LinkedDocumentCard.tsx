@@ -1,3 +1,5 @@
+import { createAppTranslator } from "@/i18n/translator";
+import { linkedDocumentMessages } from "@/features/linkedDocument/messages";
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -78,7 +80,7 @@ const LinkedDocumentCard = ({ doc, locale = "vi" }: LinkedDocumentProps) => {
           <div className="mt-4 flex justify-end">
             <Link href={link} passHref>
               <Button className="hover:cursor-pointer" variant="outline">
-                {locale === "vi" ? "Xem chi tiết tài liệu" : "Open document"}{" "}
+                {createAppTranslator(locale, linkedDocumentMessages)("openDocument")}{" "}
                 <ExternalLink size={16} />
               </Button>
             </Link>

@@ -1,3 +1,5 @@
+import { createAppTranslator } from "@/i18n/translator";
+import { videoMessages } from "@/features/video/messages";
 import type { VideoPlaylist } from "@/features/video/model/video.types";
 import type { Locale } from "@/types/locale";
 import RelatedContentList from "@/shared/layout/RelatedContentList";
@@ -14,7 +16,7 @@ export default function RelatedVideosSection({
   return (
     <RelatedContentList
       title={
-        locale === "vi" ? "Pháp thoại liên quan" : "Related Dharma Talks"
+        createAppTranslator(locale, videoMessages)("relatedDharmaTalks")
       }
       locale={locale}
       items={videos.map((item) => ({

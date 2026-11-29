@@ -1,8 +1,13 @@
+import { createAppTranslator } from "@/i18n/translator";
+import { linkedDocumentMessages } from "@/features/linkedDocument/messages";
 import type { Metadata } from "next";
 import LinkedDocumentArchivePage from "@/features/linkedDocument/ui/LinkedDocumentArchivePage";
 import { getAppLocale } from "@/shared/lib/i18n";
 
-export const metadata: Metadata = { title: "Tạng Luật" };
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getAppLocale();
+  return { title: createAppTranslator(locale, linkedDocumentMessages)("vinayaTitle") };
+}
 
 export default async function VinayaListPage({
   searchParams,
@@ -18,12 +23,7 @@ export default async function VinayaListPage({
       currentPage={Number(page) || 1}
       config={{
         category: "Tạng Luật",
-        title: { vi: "Tạng Luật", en: "Vinaya Texts" },
-        eyebrow: { vi: "Tam Tạng kinh điển", en: "Pali Canon" },
-        description: {
-          vi: "Kinh văn và tài liệu về giới luật, nếp sống và sự tu học.",
-          en: "Texts on discipline, monastic life, and Buddhist practice.",
-        },
+        titleKey: "vinayaTitle",
       }}
     />
   );

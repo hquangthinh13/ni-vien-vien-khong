@@ -1,3 +1,5 @@
+import { createAppTranslator } from "@/i18n/translator";
+import { activityMessages } from "@/features/activity/messages";
 import Image from "next/image";
 import Link from "next/link";
 import { extractPreviewContent } from "@/shared/lib/utils";
@@ -6,8 +8,8 @@ import type { Activity } from "../model/activity.types";
 import { Locale } from "@/types/locale";
 import { DEFAULT_BLUR_DATA_URL } from "@/shared/constants/image-placeholders";
 import DateTimeDisplay from "@/shared/ui/DateTimeDisplay";
-import { categoryMap } from "@/types/categories";
-import { getStatusLabel } from "../api/activity.api";
+import { getCategoryLabel } from "@/types/categories";
+import { getActivityStatus, getStatusLabel } from "../api/activity.api";
 
 interface MobileCardProps {
   activity: Activity;
@@ -42,7 +44,7 @@ export default async function MobileActivitiesCard({
       : activity.activityCategory;
 
   const displayCategory = rawCategoryKey
-    ? categoryMap[locale][rawCategoryKey as string] || rawCategoryKey
+    ? getCategoryLabel(rawCategoryKey, locale)
     : "";
   return (
     <>
@@ -53,7 +55,7 @@ export default async function MobileActivitiesCard({
               {imageUrl && (
                 <Image
                   src={imageUrl}
-                  alt={activityName || "Activity image"}
+                  alt={activityName || createAppTranslator(locale)("activityImage")}
                   fill
                   className="object-cover transition-transform duration-300 group-hover:scale-105"
                   placeholder="blur"
@@ -63,7 +65,7 @@ export default async function MobileActivitiesCard({
             </div>
             <div className="flex min-w-0 flex-col gap-1">
               <span className="line-clamp-3 text-lg font-bold leading-snug text-foreground transition-colors group-hover:text-primary">
-                {activityName || "Untitled Activity"}
+                {activityName || createAppTranslator(locale, activityMessages)("untitledActivity")}
               </span>
               <p className="line-clamp-2 text-sm text-secondary-foreground/60 font-sans leading-loose my-2">
                 {extractPreviewContent(content)}
@@ -75,7 +77,7 @@ export default async function MobileActivitiesCard({
                   locale={locale}
                   className="text-primary font-semibold"
                 />
-                {status !== "Đã kết thúc" && status !== "Completed" && (
+                {getActivityStatus(activity) !== "completed" && (
                   <>
                     <DateTimeDisplay
                       dateString="|"
@@ -103,7 +105,7 @@ export default async function MobileActivitiesCard({
         ) : (
           <div className="flex min-w-0 flex-col gap-1">
             <span className="line-clamp-2 text-base font-bold leading-snug text-foreground transition-colors group-hover:text-primary">
-              {activityName || "Untitled Activity"}
+              {activityName || createAppTranslator(locale, activityMessages)("untitledActivity")}
             </span>
 
             <div className="flex items-center gap-2">
@@ -111,7 +113,7 @@ export default async function MobileActivitiesCard({
                 {imageUrl && (
                   <Image
                     src={imageUrl}
-                    alt={activityName || "Activity image"}
+                    alt={activityName || createAppTranslator(locale)("activityImage")}
                     fill
                     className="object-cover transition-transform duration-300 group-hover:scale-105"
                     placeholder="blur"

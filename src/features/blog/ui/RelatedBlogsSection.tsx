@@ -1,3 +1,5 @@
+import { createAppTranslator } from "@/i18n/translator";
+import { blogMessages } from "@/features/blog/messages";
 import type { Blog } from "@/features/blog/model/blog.types";
 import type { Locale } from "@/types/locale";
 import RelatedContentList from "@/shared/layout/RelatedContentList";
@@ -13,7 +15,7 @@ export default function RelatedBlogsSection({
 }: RelatedBlogsSectionProps) {
   return (
     <RelatedContentList
-      title={locale === "vi" ? "Bài viết liên quan" : "Related blogs"}
+      title={createAppTranslator(locale, blogMessages)("relatedBlogs")}
       locale={locale}
       items={blogs.map((item) => ({
         key: item.documentId,

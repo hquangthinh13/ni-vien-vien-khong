@@ -1,5 +1,7 @@
 "use client";
 
+import { createAppTranslator } from "@/i18n/translator";
+import { activityMessages } from "@/features/activity/messages";
 import { AnimatePresence, motion } from "framer-motion";
 import { useRouter, useSearchParams } from "next/navigation";
 import type { Activity } from "../model/activity.types";
@@ -118,12 +120,10 @@ export default function ActivityList({
     <div className="w-full">
       {showCategoryFilter && (
         <ArchiveFilterSheet
-          triggerLabel={locale === "vi" ? "Bộ lọc" : "Filters"}
-          title={locale === "vi" ? "Danh mục tin tức" : "Activity categories"}
+          triggerLabel={createAppTranslator(locale)("filters")}
+          title={createAppTranslator(locale, activityMessages)("activityCategories")}
           description={
-            locale === "vi"
-              ? "Chọn danh mục bài viết muốn xem."
-              : "Choose the activity category to view."
+            createAppTranslator(locale, activityMessages)("chooseTheActivityCategoryToView")
           }
           summary={
             <p className="text-sm font-semibold text-primary">
@@ -135,7 +135,7 @@ export default function ActivityList({
           }
         >
           <ArchiveCategoryRail
-            label={locale === "vi" ? "Danh mục" : "Categories"}
+            label={createAppTranslator(locale)("categories")}
             items={categoryItems}
             activeValue={initialCategory}
             activeTotal={total}
@@ -149,7 +149,7 @@ export default function ActivityList({
         railClassName="hidden lg:block"
         rail={showCategoryFilter && (
           <ArchiveCategoryRail
-            label={locale === "vi" ? "Danh mục" : "Categories"}
+            label={createAppTranslator(locale)("categories")}
             items={categoryItems}
             activeValue={initialCategory}
             activeTotal={total}
@@ -162,7 +162,7 @@ export default function ActivityList({
             title={getCategoryLabel(initialCategory, locale)}
             total={total}
             countLabel={
-              locale === "vi" ? "bài viết" : total === 1 ? "post" : "posts"
+              createAppTranslator(locale, activityMessages)("postCount", { count: total })
             }
           />
         </div>
@@ -184,9 +184,7 @@ export default function ActivityList({
             ) : (
               <EmptyState
                 message={
-                  locale === "vi"
-                    ? "Chưa có hoạt động trong danh mục này."
-                    : "No activities are available in this category."
+                  createAppTranslator(locale, activityMessages)("noActivitiesAreAvailableInThisCategory")
                 }
               />
             )}

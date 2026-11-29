@@ -1,4 +1,7 @@
-﻿"use client";
+"use client";
+
+import { createAppTranslator } from "@/i18n/translator";
+import { courseRegistrationMessages } from "@/features/courseRegistration/messages";
 
 import { useRouter } from "next/navigation";
 import type { Locale } from "@/types/locale";
@@ -39,21 +42,20 @@ export default function ActivityRegistrationDialog({
 
         <div className="min-w-0 flex-1">
           {/* <span className="block font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-primary/80">
-            {locale === "vi" ? "Đăng ký tham gia" : "Registration"}
+            {createAppTranslator(locale, courseRegistrationMessages)("registrationDialogTitle")}
           </span> */}
           <span className="mb-0.5 block font-serif text-base font-semibold leading-normal text-foreground">
-            {locale === "vi" ? "Điền thông tin đăng ký" : "Register for this event"}
+            {createAppTranslator(locale, courseRegistrationMessages)("registerForThisEvent")}
           </span>
           {typeof registrationLimit === "number" ? (
             // <p className="mt-1 text-xs text-muted-foreground">
-            //   {locale === "vi" ? "Số lượng đăng ký: " : "Limited slots: "}
             //   <span className="font-semibold text-foreground">
             //     {registrationLimit}
             //   </span>
             // </p>
 
             <p className="block font-mono text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
-             {locale === "vi" ? "Số lượng đăng ký: " : "Limited slots: "} {registrationLimit}
+             {createAppTranslator(locale, courseRegistrationMessages)("limitedSlots")} {registrationLimit}
           </p>
           ) : null}
         </div>

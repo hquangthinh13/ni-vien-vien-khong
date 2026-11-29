@@ -1,5 +1,8 @@
 "use client";
 
+import { useLocale } from "next-intl";
+import { createAppTranslator } from "@/i18n/translator";
+import { normalizeLocale } from "@/types/locale";
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -10,6 +13,7 @@ import { Button } from "@/shared/ui/button";
 import { motion } from "framer-motion";
 
 export default function RegistrationSuccessPage() {
+  const t = createAppTranslator(normalizeLocale(useLocale()));
   return (
     <div className="mx-auto max-w-3xl px-4 py-20 min-h-[60vh] flex flex-col items-center justify-center">
       <MotionWrapper delay={0.1} className="flex flex-col items-center gap-4">
@@ -33,7 +37,7 @@ export default function RegistrationSuccessPage() {
       <div className="text-center mt-8 space-y-6">
         <MotionWrapper delay={0.2}>
           <h1 className="font-bold text-2xl uppercase tracking-widest text-red-800">
-            Không tìm thấy trang
+            {t("pageNotFound")}
           </h1>
         </MotionWrapper>
         {/* <MotionWrapper
@@ -44,7 +48,7 @@ export default function RegistrationSuccessPage() {
         </MotionWrapper> */}
         <MotionWrapper delay={0.3} className="space-y-4 max-w-md mx-auto">
           <p className="text-sm text-muted-foreground italic">
-            Rất tiếc, trang bạn đang tìm kiếm không tồn tại hoặc đã bị xóa.
+            {t("thePageYouAreLookingForDoesNotExistOrHasBeenRemoved")}
           </p>
         </MotionWrapper>
       </div>
@@ -58,11 +62,11 @@ export default function RegistrationSuccessPage() {
           className="hover:cursor-pointer"
         >
           <ArrowLeft size={16} />
-          Quay lại trang trước
+          {t("goBack")}
         </Button>{" "}
         <Button variant="default" asChild className="hover:cursor-pointer">
           <Link href="/" className="flex items-center gap-2">
-            <Home size={16} /> Trở về trang chủ
+            <Home size={16} /> {t("returnHome")}
           </Link>
         </Button>
       </MotionWrapper>

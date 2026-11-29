@@ -1,8 +1,9 @@
 "use client";
 
+import { createAppTranslator } from "@/i18n/translator";
 import { useOptimistic, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { useLocale, useTranslations } from "next-intl";
+import { useLocale } from "next-intl";
 import { Icon } from "@iconify/react";
 import { Button } from "@/shared/ui/button";
 import { cn } from "@/shared/lib/utils";
@@ -14,7 +15,6 @@ interface LanguageSwitcherProps {
 
 export function LanguageSwitcher({ className }: LanguageSwitcherProps) {
   const router = useRouter();
-  const t = useTranslations("Footer");
   const locale = normalizeLocale(useLocale());
   const [currentLocale, setOptimisticLocale] = useOptimistic(locale);
   const [isPending, startTransition] = useTransition();
@@ -31,8 +31,8 @@ export function LanguageSwitcher({ className }: LanguageSwitcherProps) {
     });
   };
 
-  const languageLabel =
-    currentLocale === "vi" ? "Tiếng Việt" : "English";
+  const t = createAppTranslator(currentLocale);
+  const languageLabel = t("languageName");
 
   return (
     <Button

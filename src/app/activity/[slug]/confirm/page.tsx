@@ -1,3 +1,5 @@
+import { createAppTranslator } from "@/i18n/translator";
+import { courseRegistrationMessages } from "@/features/courseRegistration/messages";
 ﻿import { Metadata, ResolvingMetadata } from "next";
 import ConfirmSection from "@/features/activity/ui/ConfirmSection";
 import { fetchActivityByDocumentId } from "@/features/activity/api/activity.api";
@@ -40,14 +42,14 @@ export async function generateMetadata(
     const data = response?.data as Activity;
 
     if (!data) {
-      return { title: "Không tìm thấy" };
+      return { title: createAppTranslator(locale, courseRegistrationMessages)("notFound") };
     }
 
     return {
-      title: `Đăng ký thành công | ${data.activityName}`,
+      title: createAppTranslator(locale, courseRegistrationMessages)("registrationSuccessTitle", { activityName: data.activityName }),
     };
   } catch (error) {
-    return { title: "Ni Viện Viên Không" };
+    return { title: createAppTranslator(locale)("siteName") };
   }
 }
 
@@ -90,7 +92,7 @@ export default async function Page({ params }: Props) {
           locale,
           detailHref: `/activity/${slug}`,
           append: [
-            { label: locale === "vi" ? "Xác nhận" : "Confirmation" },
+            { label: createAppTranslator(locale, courseRegistrationMessages)("confirmation") },
           ],
         })}
         className="mb-6"

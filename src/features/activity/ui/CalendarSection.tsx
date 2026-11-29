@@ -1,3 +1,6 @@
+
+import { createAppTranslator } from "@/i18n/translator";
+import { activityMessages } from "@/features/activity/messages";
 import React from "react";
 import Image from "next/image";
 import EventCalendar from "@/features/activity/ui/EventCalendar";
@@ -12,7 +15,7 @@ const CalendarSection = async ({ locale }: { locale: Locale }) => {
     <div className="relative w-full overflow-hidden rounded-lg border">
       <Image
         src={calendarBackground}
-        alt="Desktop Background"
+        alt={createAppTranslator(locale, activityMessages)("desktopBackground")}
         fill
         className="object-cover -z-10"
         quality={75}
@@ -22,7 +25,7 @@ const CalendarSection = async ({ locale }: { locale: Locale }) => {
       <div className="hidden origin-top scale-85 lg:scale-100 lg:block absolute left-[10%] -translate-x-1/2 top-0 z-20 pointer-events-none">
         <Image
           src={calendarDecoration01}
-          alt="Character"
+          alt={createAppTranslator(locale, activityMessages)("character")}
           width={260}
           height={260}
           quality={75}
@@ -32,7 +35,7 @@ const CalendarSection = async ({ locale }: { locale: Locale }) => {
       <div className="hidden lg:block absolute -bottom-5 -right-10 z-20 pointer-events-none">
         <Image
           src={calendarDecoration02}
-          alt="Decoration"
+          alt={createAppTranslator(locale, activityMessages)("decoration")}
           width={260}
           height={260}
           className="w-70 h-auto drop-shadow-xl scale-x-[-1] -z-30"
@@ -43,20 +46,16 @@ const CalendarSection = async ({ locale }: { locale: Locale }) => {
         <div className="flex flex-col gap-4 mt-6 mb-4">
           <div className="flex items-center justify-center w-fit mx-auto">
             <h1 className="home-page-section-title">
-              {locale === "vi"
-                ? "Lịch hoạt động trong tháng"
-                : "Monthly Activity Calendar"}
+              {createAppTranslator(locale, activityMessages)("monthlyActivityCalendar")}
             </h1>
           </div>{" "}
           <p className="text-center text-xs uppercase tracking-wide text-secondary-foreground font-mono">
-            {locale === "vi"
-              ? "Chọn ngày có khoanh tròn để xem lịch"
-              : "Select a date with a circle to view the schedule"}
+            {createAppTranslator(locale, activityMessages)("selectADateWithACircleToViewTheSchedule")}
           </p>
           <div className="flex items-center justify-center">
             <Image
               src={ornament}
-              alt="Ornament"
+              alt={createAppTranslator(locale, activityMessages)("ornament")}
               width={32}
               height={32}
               className="object-cover w-8 h-auto opacity-70"

@@ -1,3 +1,5 @@
+import { createAppTranslator } from "@/i18n/translator";
+import { activityMessages } from "@/features/activity/messages";
 import { getAvailableArchiveCategories } from "@/shared/lib/archive-categories";
 import { fetchActivitiesByCategory } from "@/features/activity/api/activity.api";
 import { getAppLocale } from "@/shared/lib/i18n";
@@ -8,9 +10,10 @@ import PageShell from "@/shared/layout/PageShell";
 import PageHeader from "@/shared/layout/PageHeader";
 import AppBreadcrumb from "@/shared/layout/AppBreadcrumb";
 
-export const metadata: Metadata = {
-  title: "Tin tức",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getAppLocale();
+  return { title: createAppTranslator(locale, activityMessages)("activities") };
+}
 
 export default async function ActivityPage({
   searchParams,
@@ -53,8 +56,8 @@ export default async function ActivityPage({
 
   return (
     <PageShell>
-      <AppBreadcrumb locale={locale} items={[{ label: locale === "vi" ? "Tin tức" : "Activities" }]} />
-      <PageHeader title={locale === "vi" ? "Tin tức" : "Activities"} />
+      <AppBreadcrumb locale={locale} items={[{ label: createAppTranslator(locale, activityMessages)("activities") }]} />
+      <PageHeader title={createAppTranslator(locale, activityMessages)("activities")} />
       <ActivityList
         key={`${initialCategory}-${currentPage}`}
         initialActivities={initialActivities}

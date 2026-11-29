@@ -8,7 +8,7 @@ import type { Activity } from "../model/activity.types";
 import type { Locale } from "@/types/locale";
 import { getImageUrl } from "@/shared/lib/api";
 import DateCard from "@/shared/layout/DateCard";
-import { categoryMap } from "@/types/categories";
+import { getCategoryLabel } from "@/types/categories";
 import { DEFAULT_BLUR_DATA_URL } from "@/shared/constants/image-placeholders";
 
 interface ActivityVibrantCardProps {
@@ -53,7 +53,7 @@ const ActivityVibrantCard = ({
       : activity.activityCategory;
 
   const displayCategory = rawCategoryKey
-    ? categoryMap[locale][rawCategoryKey as string] || rawCategoryKey
+    ? getCategoryLabel(rawCategoryKey, locale)
     : "";
 
   return (

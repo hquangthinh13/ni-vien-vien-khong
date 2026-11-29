@@ -1,3 +1,6 @@
+
+import { createAppTranslator } from "@/i18n/translator";
+import { homePageMessages } from "@/features/homePage/messages";
 ﻿import Image from "next/image";
 import { Suspense } from "react";
 import { DEFAULT_BLUR_DATA_URL } from "@/shared/constants/image-placeholders";
@@ -103,7 +106,7 @@ export default async function Home() {
           <div className="lg:hidden">
             <Image
               src={coverImage || "/placeholder.png"}
-              alt="Cover image"
+              alt={createAppTranslator(locale, homePageMessages)("coverImage")}
               width={1920}
               height={1080}
               className="w-full h-auto"
@@ -117,7 +120,7 @@ export default async function Home() {
           <div className="relative hidden lg:block lg:h-[calc(100vh_-_var(--desktop-navbar-height))]">
             <Image
               src={coverImage || "/placeholder.png"}
-              alt="Cover image"
+              alt={createAppTranslator(locale, homePageMessages)("coverImage")}
               fill
               className="object-cover object-[10%_center]"
               placeholder="blur"
@@ -133,7 +136,7 @@ export default async function Home() {
           <section className="mx-auto flex max-w-3xl flex-col items-center justify-center py-2 text-center md:py-4">
             <div className="mx-auto flex w-fit">
               <h1 className="home-page-section-title">
-                {locale === "vi" ? "Lời ngỏ" : "Foreword"}
+                {createAppTranslator(locale, homePageMessages)("foreword")}
               </h1>
             </div>
             <p className="mt-6 text-sm leading-8 text-muted-foreground md:text-base md:leading-9">
@@ -141,7 +144,7 @@ export default async function Home() {
             </p>
             <Image
               src={decoration}
-              alt="Ornament"
+              alt={createAppTranslator(locale, homePageMessages)("ornament")}
               width={32}
               height={32}
               className="mt-10 h-4 w-auto opacity-70"
@@ -166,9 +169,7 @@ export default async function Home() {
             <Suspense
               fallback={
                 <div className="py-16 text-center font-mono text-sm text-muted-foreground">
-                  {locale === "vi"
-                    ? "Đang tải lịch hoạt động..."
-                    : "Loading activity calendar..."}
+                  {createAppTranslator(locale, homePageMessages)("loadingActivityCalendar")}
                 </div>
               }
             >

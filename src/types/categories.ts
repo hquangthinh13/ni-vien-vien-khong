@@ -1,3 +1,5 @@
+import { sharedMessages } from "@/i18n/shared-messages";
+import { createAppTranslator } from "@/i18n/translator";
 import type { Locale } from "@/types/locale";
 
 export type ActivityCategory =
@@ -15,31 +17,17 @@ export type CourseCategory =
   | "Khác"
   | "Tất cả";
 
-export const categoryMap: Record<Locale, Record<string, string>> = {
-  vi: {
-    "Phật Sự Trong Nước": "Hoạt Động Trong Nước",
-    "Phật Sự Nước Ngoài": "Hoạt Động Nước Ngoài",
-    "Lớp Học Phật Pháp": "Lớp Học Phật Pháp",
-    "Tin Tức Khác": "Khác",
-    "Khóa Tu": "Khóa Tu",
-    "Tất cả": "Tất cả",
-    "Khóa Tu Mùa Hè": "Khóa Tu Mùa Hè",
-    "Khóa Tu Xuất Gia Gieo Duyên": "Khóa Tu Xuất Gia",
-    "Khóa Thiền": "Khóa Thiền",
-    Khác: "Khác",
-  },
-  en: {
-    "Phật Sự Trong Nước": "Domestic Activities",
-    "Phật Sự Nước Ngoài": "International Activities",
-    "Lớp Học Phật Pháp": "Dharma Classes",
-    "Tin Tức Khác": "Others",
-    "Khóa Tu": "Retreats",
-    "Tất cả": "All",
-    "Khóa Tu Mùa Hè": "Summer Retreats",
-    "Khóa Tu Xuất Gia Gieo Duyên": "Monastic Retreats",
-    "Khóa Thiền": "Meditation Retreats",
-    Khác: "Others",
-  },
+const categoryMessageKeys: Record<string, keyof typeof sharedMessages> = {
+  "Phật Sự Trong Nước": "domesticActivities",
+  "Phật Sự Nước Ngoài": "internationalActivities",
+  "Lớp Học Phật Pháp": "dharmaClasses",
+  "Tin Tức Khác": "others",
+  "Khóa Tu": "retreats",
+  "Tất cả": "all",
+  "Khóa Tu Mùa Hè": "summerRetreats",
+  "Khóa Tu Xuất Gia Gieo Duyên": "monasticRetreats",
+  "Khóa Thiền": "meditationRetreats",
+  "Khác": "others",
 };
 
 export const getCategoryLabel = (
@@ -47,7 +35,9 @@ export const getCategoryLabel = (
   locale: Locale,
 ) => {
   if (!category) return "";
-  return categoryMap[locale][category] || category;
+  return Object.hasOwn(categoryMessageKeys, category)
+    ? createAppTranslator(locale)(categoryMessageKeys[category])
+    : category;
 };
 
 export type LinkedDocumentCategory =

@@ -1,3 +1,4 @@
+import { createAppTranslator } from "@/i18n/translator";
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -8,7 +9,7 @@ import { cn, extractPreviewContent } from "@/shared/lib/utils";
 import { getImageUrl } from "@/shared/lib/api";
 import { Badge } from "@/shared/ui/badge";
 import { getActivityStatus, getStatusLabel } from "../api/activity.api";
-import { categoryMap } from "@/types/categories";
+import { getCategoryLabel } from "@/types/categories";
 import { getActivityStatusConfig } from "@/shared/lib/activity-status.config";
 import ActivityVibrantBadge from "./ActivityVibrantBadge";
 import DateTimeDisplay from "@/shared/ui/DateTimeDisplay";
@@ -25,7 +26,7 @@ const ActivityCard = ({ activity, locale }: ActivityCardProps) => {
       : activity.activityCategory;
 
   const displayCategory = rawCategoryKey
-    ? categoryMap[locale][rawCategoryKey as string] || rawCategoryKey
+    ? getCategoryLabel(rawCategoryKey, locale)
     : "";
   const status = getStatusLabel(activity, locale);
   const imageUrl = getImageUrl(coverImage, "medium");
@@ -41,7 +42,7 @@ const ActivityCard = ({ activity, locale }: ActivityCardProps) => {
             return imageUrl ? (
               <Image
                 src={imageUrl}
-                alt={activityName || "Activity image"}
+                alt={activityName || createAppTranslator(locale)("activityImage")}
                 fill
                 className="object-cover scale-[1.01] group-hover:scale-105 transition-transform duration-300 ease-in-out"
                 placeholder="blur"
@@ -62,7 +63,7 @@ const ActivityCard = ({ activity, locale }: ActivityCardProps) => {
               displayCategory={displayCategory}
               imageUrl={imageUrl}
             />
-            {status !== "Đã kết thúc" && status !== "Completed" && (
+            {statusKey !== "completed" && (
               <Badge
                 variant="outline"
                 className={cn(

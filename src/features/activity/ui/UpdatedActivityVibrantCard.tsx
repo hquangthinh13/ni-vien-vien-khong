@@ -1,5 +1,6 @@
 "use client";
 
+import { createAppTranslator } from "@/i18n/translator";
 import React, { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -8,7 +9,7 @@ import type { Activity } from "../model/activity.types";
 import type { Locale } from "@/types/locale";
 import { getImageUrl } from "@/shared/lib/api";
 import DateCard from "@/shared/layout/DateCard";
-import { categoryMap } from "@/types/categories";
+import { getCategoryLabel } from "@/types/categories";
 import { DEFAULT_BLUR_DATA_URL } from "@/shared/constants/image-placeholders";
 import {
   cn,
@@ -85,7 +86,7 @@ const UpdatedActivityVibrantCard = ({
         : activity.activityCategory;
 
     return rawCategoryKey
-      ? categoryMap[locale][rawCategoryKey as string] || rawCategoryKey
+      ? getCategoryLabel(rawCategoryKey, locale)
       : "";
   }, [
     activity.activityCategory,
@@ -114,7 +115,7 @@ const UpdatedActivityVibrantCard = ({
           {imageUrl ? (
             <Image
               src={imageUrl}
-              alt={activity.activityName || "Activity image"}
+              alt={activity.activityName || createAppTranslator(locale)("activityImage")}
               fill
               className="object-cover"
               priority

@@ -1,5 +1,7 @@
 "use client";
 
+import { createAppTranslator } from "@/i18n/translator";
+import { blogMessages } from "@/features/blog/messages";
 import { AnimatePresence, motion } from "framer-motion";
 import { useRouter, useSearchParams } from "next/navigation";
 import type { Blog } from "../model/blog.types";
@@ -53,7 +55,7 @@ export default function BlogList({
         imageUrl: getImageUrl(blog.coverImage, "medium"),
         imageAlt: blog.coverImage?.alternativeText || blog.title,
         excerpt: extractPreviewContent(blog.blogContent),
-        category: locale === "vi" ? "Chia sẻ" : "Blog",
+        category: createAppTranslator(locale, blogMessages)("blog"),
         date: blog.publishedAt,
       }}
     />
@@ -62,9 +64,9 @@ export default function BlogList({
   return (
     <ArchivePageLayout>
       <ArchiveResultsHeader
-        title={locale === "vi" ? "Các bài chia sẻ" : "Latest reflections"}
+        title={createAppTranslator(locale, blogMessages)("latestReflections")}
         total={total}
-        countLabel={locale === "vi" ? "bài viết" : total === 1 ? "post" : "posts"}
+        countLabel={createAppTranslator(locale, blogMessages)("postCount", { count: total })}
       />
 
       <AnimatePresence mode="wait">
@@ -90,9 +92,7 @@ export default function BlogList({
           ) : (
             <EmptyState
               message={
-                locale === "vi"
-                  ? "Hiện chưa có bài chia sẻ nào."
-                  : "No reflections available yet."
+                createAppTranslator(locale, blogMessages)("noReflectionsAvailableYet")
               }
             />
           )}

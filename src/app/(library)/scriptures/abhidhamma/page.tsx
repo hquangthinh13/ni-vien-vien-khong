@@ -1,8 +1,13 @@
+import { createAppTranslator } from "@/i18n/translator";
+import { linkedDocumentMessages } from "@/features/linkedDocument/messages";
 import type { Metadata } from "next";
 import LinkedDocumentArchivePage from "@/features/linkedDocument/ui/LinkedDocumentArchivePage";
 import { getAppLocale } from "@/shared/lib/i18n";
 
-export const metadata: Metadata = { title: "Tạng Vi Diệu Pháp" };
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getAppLocale();
+  return { title: createAppTranslator(locale, linkedDocumentMessages)("abhidhammaTitle") };
+}
 
 export default async function AbhidhammaListPage({
   searchParams,
@@ -18,12 +23,7 @@ export default async function AbhidhammaListPage({
       currentPage={Number(page) || 1}
       config={{
         category: "Tạng Vi Diệu Pháp",
-        title: { vi: "Tạng Vi Diệu Pháp", en: "Abhidhamma Texts" },
-        eyebrow: { vi: "Tam Tạng kinh điển", en: "Pali Canon" },
-        description: {
-          vi: "Tư liệu nghiên cứu Vi Diệu Pháp trong truyền thống Theravāda.",
-          en: "Abhidhamma study materials from the Theravāda tradition.",
-        },
+        titleKey: "abhidhammaTitle",
       }}
     />
   );

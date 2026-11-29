@@ -1,5 +1,7 @@
 "use client";
 
+import { createAppTranslator } from "@/i18n/translator";
+import { calligraphyMessages } from "@/features/calligraphy/messages";
 import { useCallback, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import type { Calligraphy } from "../model/calligraphy.types";
@@ -44,14 +46,13 @@ const CATEGORY_SLUGS: Record<CalligraphyCategory, string> = {
 };
 
 function getCategoryLabel(category: CalligraphyCategory, locale: Locale) {
-  if (locale === "vi") return category;
-  const labels: Record<CalligraphyCategory, string> = {
-    "Tất cả": "All works",
-    "Kinh Pháp Cú": "Dhammapada",
-    "Kinh Tụng": "Chanting",
-    "Chủ Đề Khác": "Other themes",
-  };
-  return labels[category];
+  const labels = {
+    "Tất cả": "allWorks",
+    "Kinh Pháp Cú": "dhammapada",
+    "Kinh Tụng": "chanting",
+    "Chủ Đề Khác": "otherThemes",
+  } as const;
+  return createAppTranslator(locale, calligraphyMessages)(labels[category]);
 }
 
 export default function CalligraphyList({
@@ -149,12 +150,10 @@ export default function CalligraphyList({
           open={filterOpen}
           onOpenChange={setFilterOpen}
           side="right"
-          triggerLabel={locale === "vi" ? "Bộ lọc" : "Filters"}
-          title={locale === "vi" ? "Lọc tác phẩm" : "Filter works"}
+          triggerLabel={createAppTranslator(locale)("filters")}
+          title={createAppTranslator(locale, calligraphyMessages)("filterWorks")}
           description={
-            locale === "vi"
-              ? "Chọn chủ đề thư pháp muốn xem."
-              : "Choose a calligraphy theme."
+            createAppTranslator(locale, calligraphyMessages)("chooseACalligraphyTheme")
           }
           summary={
             <p className="text-sm font-semibold text-primary">
@@ -166,7 +165,7 @@ export default function CalligraphyList({
           }
         >
           <ArchiveCategoryRail
-            label={locale === "vi" ? "Chủ đề" : "Themes"}
+            label={createAppTranslator(locale, calligraphyMessages)("themes")}
             items={categoryItems}
             activeValue={initialCategory}
             activeTotal={total}
@@ -180,7 +179,7 @@ export default function CalligraphyList({
         railClassName="hidden lg:block"
         rail={showCategoryFilter && (
           <ArchiveCategoryRail
-            label={locale === "vi" ? "Chủ đề" : "Themes"}
+            label={createAppTranslator(locale, calligraphyMessages)("themes")}
             items={categoryItems}
             activeValue={initialCategory}
             activeTotal={total}
@@ -193,7 +192,7 @@ export default function CalligraphyList({
             title={getCategoryLabel(initialCategory, locale)}
             total={total}
             countLabel={
-              locale === "vi" ? "tác phẩm" : total === 1 ? "work" : "works"
+              createAppTranslator(locale, calligraphyMessages)("workCount", { count: total })
             }
           />
         </div>
@@ -213,9 +212,7 @@ export default function CalligraphyList({
           ) : (
             <EmptyState
               message={
-                locale === "vi"
-                  ? "Không tìm thấy tác phẩm nào."
-                  : "No calligraphy found."
+                createAppTranslator(locale, calligraphyMessages)("noCalligraphyFound")
               }
             />
           )}

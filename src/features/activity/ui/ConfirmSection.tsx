@@ -1,5 +1,9 @@
 "use client";
 
+import { createAppTranslator } from "@/i18n/translator";
+import { activityMessages } from "@/features/activity/messages";
+import { useLocale } from "next-intl";
+import { normalizeLocale } from "@/types/locale";
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -17,6 +21,7 @@ export default function ConfirmSection({
   zaloGroup?: string;
   activityName: string;
 }) {
+  const t = createAppTranslator(normalizeLocale(useLocale()), activityMessages);
   return (
     <div className="mx-auto max-w-3xl px-4 py-20 min-h-[60vh] flex flex-col items-center justify-center">
       <MotionWrapper delay={0.1} className="flex flex-col items-center gap-4">
@@ -42,10 +47,10 @@ export default function ConfirmSection({
         className="text-center mt-8 space-y-6 max-w-xl"
       >
         <h1 className="font-bold text-2xl uppercase tracking-widest text-primary">
-          Đăng Ký Thành Công
+          {t("registrationSuccessful")}
         </h1>
         <div className="flex justify-center opacity-90 rotate-180">
-          <Image src={lineOrnament} alt="Ornament" className="w-auto h-4" />
+          <Image src={lineOrnament} alt={t("ornament")} className="w-auto h-4" />
         </div>
         <p className="text-sm text-muted-foreground italic">
           {`Lời chúc lành đến bạn. Yêu cầu đăng ký tham gia `}{" "}
@@ -65,11 +70,11 @@ export default function ConfirmSection({
           className="hover:cursor-pointer"
         >
           <ArrowLeft size={16} />
-          Quay lại trang trước
+          {t("goBack")}
         </Button>{" "}
         <Button variant="default" asChild className="hover:cursor-pointer">
           <Link href="/" className="flex items-center gap-2">
-            <Home size={16} /> Trở về trang chủ
+            <Home size={16} /> {t("returnHome")}
           </Link>
         </Button>
       </MotionWrapper>

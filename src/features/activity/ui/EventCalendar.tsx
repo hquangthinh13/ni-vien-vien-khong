@@ -1,5 +1,7 @@
 "use client";
 
+import { createAppTranslator } from "@/i18n/translator";
+import { activityMessages } from "@/features/activity/messages";
 import * as React from "react";
 import { Calendar } from "@/shared/ui/calendar-modified";
 import { Card, CardContent } from "@/shared/ui/card";
@@ -124,14 +126,13 @@ export default function EventCalendar({ locale }: { locale: Locale }) {
         // Ignore abort errors
         if ((e as { name?: string }).name === "AbortError") return;
         const message =
-          e instanceof Error ? e.message : "Failed to load activities";
+          e instanceof Error ? e.message : createAppTranslator(locale, activityMessages)("failedToLoadActivities");
         setErrorByMonth((prev) => ({ ...prev, [monthKey]: message }));
       });
     // console.log("Fetching activities for", year, month);
     return () => {
       controller.abort();
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [monthKey, visibleMonth, locale]);
 
   const handleMonthChange = (newMonth: Date) => {

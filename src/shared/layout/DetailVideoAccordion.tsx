@@ -1,3 +1,4 @@
+import { createAppTranslator } from "@/i18n/translator";
 import { PlayCircle } from "lucide-react";
 import {
   Accordion,
@@ -31,12 +32,10 @@ export default function DetailVideoAccordion({
 }: DetailVideoAccordionProps) {
   if (items.length === 0) return null;
 
-  const sectionTitle = title || (locale === "vi" ? "Pháp thoại" : "Videos");
+  const sectionTitle = title || (createAppTranslator(locale)("videos"));
   const fallbackMessage =
     emptyMessage ||
-    (locale === "vi"
-      ? "Video đang được cập nhật."
-      : "The video is being updated.");
+    (createAppTranslator(locale)("theVideoIsBeingUpdated"));
 
   return (
     <section className="w-full">
@@ -46,7 +45,7 @@ export default function DetailVideoAccordion({
           {sectionTitle}
         </h2>
         <span className="font-mono text-xs font-medium uppercase tracking-widest text-muted-foreground">
-          {items.length} {locale === "vi" ? "video" : "videos"}
+          {items.length} {createAppTranslator(locale)("videoPlural")}
         </span>
       </div>
 
@@ -69,7 +68,7 @@ export default function DetailVideoAccordion({
                   <span className="flex min-w-0 flex-col items-start gap-0.5">
                     <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-muted-foreground transition-colors group-hover:text-primary">
                       {item.eyebrow ||
-                        (locale === "vi" ? "Pháp thoại" : "Dharma Talk")}
+                        (createAppTranslator(locale)("dharmaTalk"))}
                     </span>
                     <span className="line-clamp-1 text-left text-sm font-bold">
                       {item.title}

@@ -1,3 +1,5 @@
+import { createAppTranslator } from "@/i18n/translator";
+import { poemMessages } from "@/features/poem/messages";
 import type { Poem } from "@/features/poem/model/poem.types";
 import type { Locale } from "@/types/locale";
 import { getImageUrl } from "@/shared/lib/api";
@@ -16,7 +18,7 @@ export default function PoemArchiveCard({
   variant = "standard",
 }: PoemArchiveCardProps) {
   const label =
-    poem.author || (locale === "vi" ? "Chưa có tác giả" : "Unknown author");
+    poem.author || (createAppTranslator(locale, poemMessages)("unknownAuthor"));
   return (
     <EditorialMediaCard
       locale={locale}

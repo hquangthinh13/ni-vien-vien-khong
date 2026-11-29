@@ -1,3 +1,4 @@
+import { createAppTranslator } from "@/i18n/translator";
 import Image from "next/image";
 import Link from "next/link";
 import type { Activity } from "@/features/activity/model/activity.types";
@@ -32,7 +33,7 @@ export default function HomeCompactActivityCard({
         {imageUrl ? (
           <Image
             src={imageUrl}
-            alt={activity.activityName || "Activity image"}
+            alt={activity.activityName || createAppTranslator(locale)("activityImage")}
             fill
             sizes="144px"
             className="scale-[1.01] object-cover transition-transform duration-300 group-hover:scale-105"

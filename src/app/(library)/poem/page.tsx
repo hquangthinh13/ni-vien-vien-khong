@@ -1,3 +1,5 @@
+import { createAppTranslator } from "@/i18n/translator";
+import { poemMessages } from "@/features/poem/messages";
 import type { Metadata } from "next";
 import { fetchPoems } from "@/features/poem/api/poem.api";
 import PoemList from "@/features/poem/ui/PoemList";
@@ -6,9 +8,10 @@ import PageHeader from "@/shared/layout/PageHeader";
 import PageShell from "@/shared/layout/PageShell";
 import { getAppLocale } from "@/shared/lib/i18n";
 
-export const metadata: Metadata = {
-  title: "Thơ thiền",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getAppLocale();
+  return { title: createAppTranslator(locale, poemMessages)("poems") };
+}
 
 export default async function PoemListPage({
   searchParams,
@@ -38,10 +41,10 @@ export default async function PoemListPage({
       <AppBreadcrumb
         locale={locale}
         items={[
-          { label: locale === "vi" ? "Thơ thiền" : "Poems" },
+          { label: createAppTranslator(locale, poemMessages)("poems") },
         ]}
       />
-      <PageHeader title={locale === "vi" ? "Thơ thiền" : "Poems"} />
+      <PageHeader title={createAppTranslator(locale, poemMessages)("poems")} />
 
       <PoemList
         poems={poems}

@@ -1,5 +1,6 @@
 "use client";
 
+import { createAppTranslator } from "@/i18n/translator";
 import { Copy } from "lucide-react";
 import { SiFacebook, SiZalo } from "@icons-pack/react-simple-icons";
 import { toast } from "sonner";
@@ -26,24 +27,15 @@ export default function DetailShareActions({
   locale,
   className,
 }: DetailShareActionsProps) {
-  const labels =
-    locale === "vi"
-      ? {
-          title: "Chia sẻ",
-          facebook: "Facebook",
-          zalo: "Zalo",
-          copy: "Sao chép liên kết",
-          copySuccess: "Đã sao chép liên kết.",
-          copyError: "Không thể sao chép liên kết. Vui lòng thử lại.",
-        }
-      : {
-          title: "Share",
-          facebook: "Facebook",
-          zalo: "Zalo",
-          copy: "Copy link",
-          copySuccess: "Link copied.",
-          copyError: "Could not copy the link. Please try again.",
-        };
+  const t = createAppTranslator(locale);
+  const labels = {
+    title: t("share"),
+    facebook: t("facebook"),
+    zalo: t("zalo"),
+    copy: t("copyLink"),
+    copySuccess: t("copySuccess"),
+    copyError: t("copyError"),
+  };
 
   const openShareWindow = (targetUrl: string) => {
     window.open(

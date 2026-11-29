@@ -1,3 +1,5 @@
+import { createAppTranslator } from "@/i18n/translator";
+import { blogMessages } from "@/features/blog/messages";
 ﻿import React from "react";
 import RichTextRenderer from "@/shared/layout/RichTextRenderer";
 import type { Blog } from "@/features/blog/model/blog.types";
@@ -35,22 +37,22 @@ export async function generateMetadata(
     const data = response?.data as Blog;
 
     if (!data) {
-      return { title: "Không tìm thấy bài viết" };
+      return { title: createAppTranslator(locale, blogMessages)("articleNotFound") };
     }
 
     const ogImage = getImageUrl(data.coverImage, "medium");
 
     return {
       title: data.title,
-      description: "Chia sẻ từ Ni Viện Viên Không",
+      description: createAppTranslator(locale, blogMessages)("reflectionsFromVienKhongNunnery"),
       openGraph: {
         title: data.title,
-        description: "Chia sẻ từ Ni Viện Viên Không",
+        description: createAppTranslator(locale, blogMessages)("reflectionsFromVienKhongNunnery"),
         images: ogImage ? [ogImage] : [],
       },
     };
   } catch {
-    return { title: "Ni Viện Viên Không" };
+    return { title: createAppTranslator(locale)("siteName") };
   }
 }
 
@@ -96,13 +98,13 @@ export default async function ActivityPage({ params }: Props) {
       locale={locale}
       breadcrumbItems={[
         {
-          label: locale === "vi" ? "Chia sẻ" : "Blog",
+          label: createAppTranslator(locale, blogMessages)("blog"),
           href: "/blog",
         },
         { label: data.title },
       ]}
       header={{
-        label: locale === "vi" ? "Chia sẻ" : "Blog",
+        label: createAppTranslator(locale, blogMessages)("blog"),
         title: data.title,
         meta: data.publishedAt ? (
           <DateTimeDisplay
@@ -112,7 +114,7 @@ export default async function ActivityPage({ params }: Props) {
           />
         ) : null,
         imageUrl: getImageUrl(data.coverImage) || "/placeholder.png",
-        imageAlt: data.title || "Blog cover image",
+        imageAlt: data.title || createAppTranslator(locale)("blogCoverImage"),
       }}
       content={
         data.blogContent ? (

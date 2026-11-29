@@ -1,3 +1,5 @@
+import { activityMessages } from "@/features/activity/messages";
+import { createAppTranslator } from "@/i18n/translator";
 import { getAvailableArchiveCategories } from "@/shared/lib/archive-categories";
 import React from "react";
 import {
@@ -12,9 +14,10 @@ import PageShell from "@/shared/layout/PageShell";
 import PageHeader from "@/shared/layout/PageHeader";
 import AppBreadcrumb from "@/shared/layout/AppBreadcrumb";
 
-export const metadata: Metadata = {
-  title: "Khóa tu",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getAppLocale();
+  return { title: createAppTranslator(locale, activityMessages)("pageTitle") };
+}
 
 export default async function CoursePage({
   searchParams,
@@ -65,8 +68,8 @@ export default async function CoursePage({
 
   return (
     <PageShell>
-      <AppBreadcrumb locale={locale} items={[{ label: locale === "vi" ? "Khóa tu" : "Courses" }]} />
-      <PageHeader title={locale === "vi" ? "Khóa tu" : "Courses"} />
+      <AppBreadcrumb locale={locale} items={[{ label: createAppTranslator(locale)("courses") }]} />
+      <PageHeader title={createAppTranslator(locale)("courses")} />
       <div className="flex w-full flex-1 flex-col items-stretch">
         <CourseList
           key={`${initialCategory}-${currentPage}`}

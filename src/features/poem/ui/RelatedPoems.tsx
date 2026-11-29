@@ -1,3 +1,5 @@
+import { createAppTranslator } from "@/i18n/translator";
+import { poemMessages } from "@/features/poem/messages";
 import type { Poem } from "../model/poem.types";
 import { DEFAULT_LOCALE, type Locale } from "@/types/locale";
 import RelatedContentList from "@/shared/layout/RelatedContentList";
@@ -12,7 +14,7 @@ export default function RelatedPoems({ poems, locale }: RelatedPoemsProps) {
 
   return (
     <RelatedContentList
-      title={localeToUse === "vi" ? "Đọc thêm" : "More poems"}
+      title={createAppTranslator(localeToUse, poemMessages)("morePoems")}
       locale={localeToUse}
       items={poems.map((item) => ({
         key: item.documentId,

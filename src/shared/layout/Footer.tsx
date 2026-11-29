@@ -1,3 +1,5 @@
+
+import { createAppTranslator } from "@/i18n/translator";
 ﻿import React from "react";
 import { MapPin, Phone, Mail } from "lucide-react";
 import { Separator } from "@/shared/ui/separator";
@@ -15,9 +17,17 @@ import {
 } from "@icons-pack/react-simple-icons";
 import EmbeddedMap from "@/features/contact/ui/EmbeddedMap";
 import { fetchContactPage } from "@/features/contact/api/contactPage.api";
-import { getTranslations } from "next-intl/server";
 import { getAppLocale } from "@/shared/lib/i18n";
 import { LanguageSwitcher } from "@/shared/layout/LanguageSwitcher";
+
+const featuredLinks = [
+	{ href: "/course", label: "courses" },
+	{ href: "/blog", label: "footerFeaturedBlog" },
+	{ href: "/calligraphy", label: "footerFeaturedCalligraphy" },
+	{ href: "/activity", label: "footerFeaturedNews" },
+	{ href: "/video", label: "dharmaTalks" },
+	{ href: "/question", label: "buddhistQuestions" },
+] as const;
 
 const Footer = async () => {
 	const locale = await getAppLocale();
@@ -52,7 +62,7 @@ const Footer = async () => {
 			size: 28,
 		},
 	];
-	const t = await getTranslations("Footer");
+	const t = createAppTranslator(locale);
 
 	return (
 		<footer className="relative w-full border-t border-border bg-card pt-8 pb-4 mt-auto">
@@ -62,7 +72,7 @@ const Footer = async () => {
 					<div className="space-y-4 md:col-span-6 ">
 						<div className="space-y-2">
 							<h1 className="font-bold uppercase justify-center flex md:justify-start">
-								{t("contact")}
+								{t("footerContact")}
 							</h1>
 							<Separator className="mx-auto max-w-32 md:max-w-full" />
 						</div>
@@ -105,47 +115,16 @@ const Footer = async () => {
 					<div className="space-y-4 md:col-span-3 order-first md:order-0">
 						<div className="space-y-2">
 							<h1 className="font-bold uppercase justify-center flex md:justify-start">
-								{t("highlight")}
+								{t("footerFeaturedCategories")}
 							</h1>
 							<Separator className="mx-auto max-w-32 md:max-w-full" />
 						</div>
 						<div className="space-y-2 text-xs md:text-sm text-muted-foreground flex flex-col items-center md:items-start">
-							<Link
-								href="/course"
-								className="hover:text-primary transition-colors"
-							>
-								{t("highlight-01")}{" "}
-							</Link>
-							<Link
-								href="/blog"
-								className="hover:text-primary transition-colors"
-							>
-								{t("highlight-02")}{" "}
-							</Link>
-							<Link
-								href="/calligraphy"
-								className="hover:text-primary transition-colors"
-							>
-								{t("highlight-03")}{" "}
-							</Link>
-							<Link
-								href="/activity"
-								className="hover:text-primary transition-colors"
-							>
-								{t("highlight-04")}{" "}
-							</Link>
-							<Link
-								href="/video"
-								className="hover:text-primary transition-colors"
-							>
-								{t("highlight-05")}{" "}
-							</Link>
-							<Link
-								href="/question"
-								className="hover:text-primary transition-colors"
-							>
-								{t("highlight-06")}{" "}
-							</Link>
+							{featuredLinks.map(({ href, label }) => (
+								<Link key={href} href={href} className="hover:text-primary transition-colors">
+									{t(label)}
+								</Link>
+							))}
 						</div>
 					</div>
 
@@ -153,7 +132,7 @@ const Footer = async () => {
 					<div className="space-y-4 md:col-span-3 ">
 						<div className="space-y-2">
 							<h1 className="font-bold uppercase justify-center flex md:justify-start">
-								{t("follow")}
+								{t("footerFollow")}
 							</h1>
 							<Separator className="mx-auto max-w-32 md:max-w-full" />
 						</div>
@@ -180,8 +159,7 @@ const Footer = async () => {
 				<div className="mx-4 mt-8 flex flex-col-reverse items-center justify-between gap-4 border-t border-border pt-4 text-center text-xs text-muted-foreground md:flex-row md:text-left">
 					<LanguageSwitcher />
 					<p>
-						© {new Date().getFullYear()} Ni Viện Viên Không. All
-						rights reserved.
+						© {new Date().getFullYear()} {createAppTranslator(locale)("copyright")}
 					</p>
 				</div>
 			</div>

@@ -1,3 +1,5 @@
+import { createAppTranslator } from "@/i18n/translator";
+import { homePageMessages } from "@/features/homePage/messages";
 import type { Activity } from "@/features/activity/model/activity.types";
 import type { Locale } from "@/types/locale";
 import HomeSectionHeader from "./HomeSectionHeader";
@@ -21,7 +23,7 @@ export default function HomeEditorialNews({
   return (
     <section>
       <HomeSectionHeader
-        title={locale === "vi" ? "Tin tức mới nhất" : "Latest Activities"}
+        title={createAppTranslator(locale, homePageMessages)("latestActivities")}
         href="/activity"
         locale={locale}
       />

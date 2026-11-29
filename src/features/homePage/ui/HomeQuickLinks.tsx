@@ -1,3 +1,5 @@
+import { createAppTranslator } from "@/i18n/translator";
+import { homePageMessages } from "@/features/homePage/messages";
 ﻿import Link from "next/link";
 import {
   BookOpen,
@@ -13,23 +15,23 @@ interface HomeQuickLinksProps {
 const HomeQuickLinks = ({ locale }: HomeQuickLinksProps) => {
   const links = [
     {
-      title: locale === "vi" ? "Pháp thoại" : "Dharma Talks",
+      title: createAppTranslator(locale)("dharmaTalks"),
       description:
-        locale === "vi" ? "Nghe bài giảng Phật pháp" : "Listen to teachings",
+        createAppTranslator(locale, homePageMessages)("listenToTeachings"),
       href: "/video",
       Icon: BookOpen,
     },
     {
-      title: locale === "vi" ? "Khóa tu" : "Courses",
+      title: createAppTranslator(locale)("courses"),
       description:
-        locale === "vi" ? "Lịch tu và đăng ký" : "Schedule & registration",
+        createAppTranslator(locale, homePageMessages)("scheduleRegistration"),
       href: "/course",
       Icon: CalendarDays,
     },
     {
-      title: locale === "vi" ? "Vấn đáp Phật pháp" : "Buddhist Q&A",
+      title: createAppTranslator(locale)("buddhistQuestions"),
       description:
-        locale === "vi" ? "Gửi câu hỏi, đọc giải đáp" : "Ask & read answers",
+        createAppTranslator(locale, homePageMessages)("askReadAnswers"),
       href: "/question",
       Icon: MessageCircleQuestion,
     },

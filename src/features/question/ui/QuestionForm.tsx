@@ -1,5 +1,7 @@
 "use client";
 
+import { createAppTranslator } from "@/i18n/translator";
+import { questionMessages } from "@/features/question/messages";
 import { useMemo, useState, useTransition } from "react";
 import ReCAPTCHA from "react-google-recaptcha";
 import { useForm } from "react-hook-form";
@@ -21,32 +23,24 @@ const buildFormSchema = (locale: Locale) =>
       .string()
       .min(
         2,
-        locale === "vi"
-          ? "Vui lòng nhập họ tên đầy đủ"
-          : "Please enter your full name",
+        createAppTranslator(locale, questionMessages)("pleaseEnterYourFullName"),
       ),
     email: z
       .string()
       .email(
-        locale === "vi"
-          ? "Địa chỉ email không hợp lệ"
-          : "Invalid email address",
+        createAppTranslator(locale, questionMessages)("invalidEmailAddress"),
       ),
     title: z
       .string()
       .min(
         5,
-        locale === "vi"
-          ? "Tiêu đề cần ít nhất 5 ký tự"
-          : "The title must contain at least 5 characters",
+        createAppTranslator(locale, questionMessages)("titleTooShort"),
       ),
     questionContent: z
       .string()
       .min(
         10,
-        locale === "vi"
-          ? "Nội dung câu hỏi quá ngắn"
-          : "The question is too short",
+        createAppTranslator(locale, questionMessages)("theQuestionIsTooShort"),
       ),
     phoneNumber: z.string().optional().or(z.literal("")),
     address: z.string().optional().or(z.literal("")),
@@ -85,9 +79,7 @@ export default function QuestionForm({ locale }: QuestionFormProps) {
   const onSubmit = (values: FormValues) => {
     if (!captchaToken) {
       toast.error(
-        locale === "vi"
-          ? "Vui lòng xác nhận bạn không phải là người máy!"
-          : "Please verify that you are not a robot!",
+        createAppTranslator(locale, questionMessages)("pleaseVerifyThatYouAreNotARobot"),
       );
       return;
     }
@@ -101,18 +93,14 @@ export default function QuestionForm({ locale }: QuestionFormProps) {
 
         await createQuestion(payload);
         toast.success(
-          locale === "vi"
-            ? "Gửi câu hỏi thành công! Chúng tôi sẽ phản hồi sớm."
-            : "Question sent successfully! We will get back to you soon.",
+          createAppTranslator(locale, questionMessages)("questionSent"),
         );
         reset();
         setCaptchaToken(null);
         setCaptchaKey((currentKey) => currentKey + 1);
       } catch (error) {
         toast.error(
-          locale === "vi"
-            ? "Gửi thất bại, vui lòng kiểm tra lại thông tin."
-            : "Submission failed, please check your information.",
+          createAppTranslator(locale, questionMessages)("submissionFailedPleaseCheckYourInformation"),
         );
         console.error("Submit Error:", error);
       }
@@ -124,13 +112,13 @@ export default function QuestionForm({ locale }: QuestionFormProps) {
       <FieldGroup>
         <Field>
           <FieldLabel htmlFor="fullName">
-            {locale === "vi" ? "Họ tên" : "Full Name"}{" "}
+            {createAppTranslator(locale, questionMessages)("fullName")}{" "}
             <span className="text-destructive">*</span>
           </FieldLabel>
           <Input
             {...register("fullName")}
             id="fullName"
-            placeholder={locale === "vi" ? "Nguyễn Văn A" : "Full name"}
+            placeholder={createAppTranslator(locale, questionMessages)("fullNameNguyenVanA")}
             disabled={isPending}
             aria-invalid={Boolean(errors.fullName)}
           />
@@ -159,7 +147,7 @@ export default function QuestionForm({ locale }: QuestionFormProps) {
 
           <Field>
             <FieldLabel htmlFor="phoneNumber">
-              {locale === "vi" ? "Số điện thoại" : "Phone Number"}
+              {createAppTranslator(locale, questionMessages)("phoneNumber")}
             </FieldLabel>
             <Input
               {...register("phoneNumber")}
@@ -174,16 +162,14 @@ export default function QuestionForm({ locale }: QuestionFormProps) {
 
         <Field>
           <FieldLabel htmlFor="title">
-            {locale === "vi" ? "Tựa đề" : "Title"}{" "}
+            {createAppTranslator(locale, questionMessages)("title")}{" "}
             <span className="text-destructive">*</span>
           </FieldLabel>
           <Input
             {...register("title")}
             id="title"
             placeholder={
-              locale === "vi"
-                ? "Tóm tắt câu hỏi của bạn..."
-                : "Summarize your question..."
+              createAppTranslator(locale, questionMessages)("summarizeYourQuestion")
             }
             disabled={isPending}
             aria-invalid={Boolean(errors.title)}
@@ -195,16 +181,14 @@ export default function QuestionForm({ locale }: QuestionFormProps) {
 
         <Field>
           <FieldLabel htmlFor="questionContent">
-            {locale === "vi" ? "Nội dung câu hỏi" : "Question Content"}{" "}
+            {createAppTranslator(locale, questionMessages)("questionContent")}{" "}
             <span className="text-destructive">*</span>
           </FieldLabel>
           <Textarea
             {...register("questionContent")}
             id="questionContent"
             placeholder={
-              locale === "vi"
-                ? "Nhập chi tiết câu hỏi..."
-                : "Enter your question details..."
+              createAppTranslator(locale, questionMessages)("enterYourQuestionDetails")
             }
             className="min-h-28"
             disabled={isPending}
@@ -219,15 +203,13 @@ export default function QuestionForm({ locale }: QuestionFormProps) {
 
         <Field>
           <FieldLabel htmlFor="address">
-            {locale === "vi" ? "Địa chỉ" : "Address"}
+            {createAppTranslator(locale, questionMessages)("address")}
           </FieldLabel>
           <Textarea
             {...register("address")}
             id="address"
             placeholder={
-              locale === "vi"
-                ? "Nhập địa chỉ của bạn"
-                : "Enter your address"
+              createAppTranslator(locale, questionMessages)("enterYourAddress")
             }
             className="min-h-20"
             disabled={isPending}
@@ -244,9 +226,7 @@ export default function QuestionForm({ locale }: QuestionFormProps) {
             />
           ) : (
             <p className="text-center text-xs text-destructive">
-              {locale === "vi"
-                ? "Chưa cấu hình reCAPTCHA cho biểu mẫu."
-                : "reCAPTCHA is not configured for this form."}
+              {createAppTranslator(locale, questionMessages)("recaptchaIsNotConfiguredForThisForm")}
             </p>
           )}
         </div>
@@ -254,9 +234,7 @@ export default function QuestionForm({ locale }: QuestionFormProps) {
         <Field orientation="horizontal" className="pt-2">
           <div className="flex w-full flex-col gap-4 border-t border-border/60 py-5 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-xs leading-relaxed text-muted-foreground">
-              {locale === "vi"
-                ? "Thông tin của bạn được bảo mật. Chúng tôi sẽ phản hồi sớm nhất có thể."
-                : "Your information is kept private. We will respond as soon as possible."}
+              {createAppTranslator(locale, questionMessages)("questionPrivacyNotice")}
             </p>
             <Button
               type="submit"
@@ -265,12 +243,8 @@ export default function QuestionForm({ locale }: QuestionFormProps) {
             >
               <Send data-icon="inline-start" />
               {isPending
-                ? locale === "vi"
-                  ? "Đang gửi..."
-                  : "Sending..."
-                : locale === "vi"
-                  ? "Gửi câu hỏi"
-                  : "Submit Question"}
+                ? createAppTranslator(locale, questionMessages)("sending")
+                : createAppTranslator(locale, questionMessages)("submitQuestion")}
             </Button>
           </div>
         </Field>

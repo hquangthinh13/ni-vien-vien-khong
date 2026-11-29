@@ -1,3 +1,4 @@
+import { createAppTranslator } from "@/i18n/translator";
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -24,7 +25,7 @@ const BlogCard = ({ blog, locale }: BlogCardProps) => {
             return imageUrl ? (
               <Image
                 src={imageUrl}
-                alt={title || "Blog image"}
+                alt={title || createAppTranslator(locale)("blogImage")}
                 fill
                 className="object-cover group-hover:scale-105 transition-transform duration-300 ease-in-out"
                 placeholder="blur"

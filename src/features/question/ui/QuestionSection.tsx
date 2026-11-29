@@ -1,3 +1,5 @@
+import { createAppTranslator } from "@/i18n/translator";
+import { questionMessages } from "@/features/question/messages";
 import React from "react";
 
 import QuestionCard from "./QuestionCard";
@@ -14,9 +16,7 @@ export default async function QuestionSection({
   if (questions.length === 0) {
     return (
       <div className="py-4 text-muted-foreground">
-        {locale === "vi"
-          ? "Chưa có câu hỏi nào được gửi."
-          : "No questions sent."}
+        {createAppTranslator(locale, questionMessages)("noQuestionsSent")}
       </div>
     );
   }

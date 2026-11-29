@@ -1,5 +1,8 @@
-// "use client";
+"use client";
 
+import { createAppTranslator } from "@/i18n/translator";
+import { monasteryPageMessages } from "@/features/monasteryPage/messages";
+//
 // import React, { useEffect, useState } from "react";
 // import Image from "next/image";
 // import { Clock, MapPin } from "lucide-react";
@@ -126,7 +129,6 @@
 // };
 
 // export default MonasteryCard;
-"use client";
 
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
@@ -210,7 +212,7 @@ const MonasteryCard = ({ item, index, locale }: MonasteryCardProps) => {
                 >
                   <MapPin className="w-4 h-4" />
                   <p className="text-sm font-mono uppercase tracking-widest font-medium">
-                    {locale === "en" ? "Address" : "Địa chỉ"}
+                    {createAppTranslator(locale, monasteryPageMessages)("address")}
                   </p>
                 </div>
 
@@ -230,13 +232,13 @@ const MonasteryCard = ({ item, index, locale }: MonasteryCardProps) => {
                   >
                     <Clock className="w-4 h-4" />
                     <p className="text-sm font-mono uppercase tracking-widest font-medium">
-                      {locale === "en" ? "Opening Hours" : "Giờ mở cửa"}
+                      {createAppTranslator(locale, monasteryPageMessages)("openingHours")}
                     </p>
                   </div>
 
                   <p className="text-sm md:text-base font-medium">
                     {item.openingHour.slice(0, 5)} —{" "}
-                    {item.closingHour?.slice(0, 5) || "Đóng cửa"}{" "}
+                    {item.closingHour?.slice(0, 5) || createAppTranslator(locale, monasteryPageMessages)("closed")}{" "}
                   </p>
                 </div>
               )}

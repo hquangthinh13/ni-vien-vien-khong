@@ -1,3 +1,5 @@
+import { activityMessages } from "@/features/activity/messages";
+import { createAppTranslator } from "@/i18n/translator";
 import type { CourseCategory } from "@/types/categories";
 import type { Locale } from "@/types/locale";
 import ArchiveCategoryRail from "@/shared/layout/archive/ArchiveCategoryRail";
@@ -10,28 +12,19 @@ const COURSE_CATEGORIES: CourseCategory[] = [
   "Khác",
 ];
 
-const CATEGORY_LABELS: Record<Locale, Record<CourseCategory, string>> = {
-  vi: {
-    "Tất cả": "Tất cả",
-    "Khóa Tu Mùa Hè": "Khóa Tu Mùa Hè",
-    "Khóa Tu Xuất Gia Gieo Duyên": "Khóa Tu Xuất Gia Gieo Duyên",
-    "Khóa Thiền": "Khóa Thiền",
-    Khác: "Khác",
-  },
-  en: {
-    "Tất cả": "All retreats",
-    "Khóa Tu Mùa Hè": "Summer Retreats",
-    "Khóa Tu Xuất Gia Gieo Duyên": "Monastic Retreats",
-    "Khóa Thiền": "Meditation Retreats",
-    Khác: "Others",
-  },
+const categoryMessageKeys: Record<CourseCategory, keyof typeof activityMessages> = {
+  "Tất cả": "allRetreats",
+  "Khóa Tu Mùa Hè": "summerRetreats",
+  "Khóa Tu Xuất Gia Gieo Duyên": "monasticRetreats",
+  "Khóa Thiền": "meditationRetreats",
+  "Khác": "others",
 };
 
 export function getCourseCategoryLabel(
   category: CourseCategory,
   locale: Locale,
 ) {
-  return CATEGORY_LABELS[locale][category];
+  return createAppTranslator(locale, activityMessages)(categoryMessageKeys[category]);
 }
 
 interface CourseCategoryRailProps {
@@ -53,7 +46,7 @@ export default function CourseCategoryRail({
 }: CourseCategoryRailProps) {
   return (
     <ArchiveCategoryRail
-      label={locale === "vi" ? "Danh mục" : "Categories"}
+      label={createAppTranslator(locale)("categories")}
       items={COURSE_CATEGORIES
         .filter(
           (category) =>

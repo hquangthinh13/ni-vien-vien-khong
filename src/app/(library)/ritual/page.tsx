@@ -1,3 +1,5 @@
+import { createAppTranslator } from "@/i18n/translator";
+import { ritualMessages } from "@/features/ritual/messages";
 ﻿import { getAppLocale } from "@/shared/lib/i18n";
 import RitualArchiveList from "@/features/ritual/ui/RitualArchiveList";
 import { fetchRituals } from "@/features/ritual/api/ritual.api";
@@ -6,9 +8,10 @@ import PageShell from "@/shared/layout/PageShell";
 import PageHeader from "@/shared/layout/PageHeader";
 import AppBreadcrumb from "@/shared/layout/AppBreadcrumb";
 
-export const metadata: Metadata = {
-  title: "Nghi thức nghi lễ",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getAppLocale();
+  return { title: createAppTranslator(locale, ritualMessages)("ritualsAndCeremonies") };
+}
 
 export default async function RitualListPage({
   searchParams,
@@ -35,8 +38,8 @@ export default async function RitualListPage({
 
   return (
     <PageShell>
-      <AppBreadcrumb locale={locale} items={[{ label: locale === "vi" ? "Nghi thức nghi lễ" : "Rituals and Ceremonies" }]} />
-      <PageHeader title={locale === "vi" ? "Nghi thức nghi lễ" : "Rituals and Ceremonies"} />
+      <AppBreadcrumb locale={locale} items={[{ label: createAppTranslator(locale, ritualMessages)("ritualsAndCeremonies") }]} />
+      <PageHeader title={createAppTranslator(locale, ritualMessages)("ritualsAndCeremonies")} />
 
       <RitualArchiveList
         rituals={docs}

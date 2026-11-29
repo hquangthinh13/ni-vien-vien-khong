@@ -1,11 +1,15 @@
 "use client";
 
+import { useLocale } from "next-intl";
+import { createAppTranslator } from "@/i18n/translator";
+import { normalizeLocale } from "@/types/locale";
 import React from "react";
 import { SearchAlert } from "lucide-react";
 import MotionWrapper from "@/shared/motion/MotionWrapper";
 import { motion } from "framer-motion";
 
 export default function RegistrationSuccessPage() {
+  const t = createAppTranslator(normalizeLocale(useLocale()));
   return (
     <div className="mx-auto max-w-3xl px-4 py-20 min-h-[60vh] flex flex-col items-center justify-center">
       <MotionWrapper delay={0.1} className="flex flex-col items-center gap-4">
@@ -28,14 +32,13 @@ export default function RegistrationSuccessPage() {
       <div className="text-center mt-8 space-y-6">
         <MotionWrapper delay={0.2}>
           <h1 className="font-bold text-2xl uppercase tracking-widest text-red-800">
-            Lỗi kết nối
+            {t("connectionError")}
           </h1>
         </MotionWrapper>
 
         <MotionWrapper delay={0.3} className="space-y-4 max-w-md mx-auto">
           <p className="text-sm text-muted-foreground italic">
-            Kết nối hiện đang gián đoạn. Bạn vui lòng thử tải lại trang hoặc
-            kiểm tra lại mạng nhé{" "}
+            {t("theConnectionWasInterruptedPleaseReloadThePageOrCheckYourNetworkConnection")}{" "}
           </p>
         </MotionWrapper>
       </div>

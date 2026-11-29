@@ -1,3 +1,4 @@
+import { createAppTranslator } from "@/i18n/translator";
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -6,8 +7,8 @@ import type { Locale } from "@/types/locale";
 import { DEFAULT_BLUR_DATA_URL } from "@/shared/constants/image-placeholders";
 import { cn, extractPreviewContent } from "@/shared/lib/utils";
 import { getImageUrl } from "@/shared/lib/api";
-import { getStatusLabel } from "../api/activity.api";
-import { categoryMap } from "@/types/categories";
+import { getActivityStatus, getStatusLabel } from "../api/activity.api";
+import { getCategoryLabel } from "@/types/categories";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/shared/ui/tooltip";
 import DateTimeDisplay from "@/shared/ui/DateTimeDisplay";
 interface NewsCardProps {
@@ -33,7 +34,7 @@ const SimplifiedNewsCard = ({
       : activity.activityCategory;
 
   const displayCategory = rawCategoryKey
-    ? categoryMap[locale][rawCategoryKey as string] || rawCategoryKey
+    ? getCategoryLabel(rawCategoryKey, locale)
     : "";
 
   const imageUrl = getImageUrl(activity?.coverImage, "medium");
@@ -83,7 +84,7 @@ const SimplifiedNewsCard = ({
               return imageUrl ? (
                 <Image
                   src={imageUrl}
-                  alt={activityName || "Activity image"}
+                  alt={activityName || createAppTranslator(locale)("activityImage")}
                   fill
                   className="object-cover bg-red-500"
                   placeholder="blur"
@@ -116,7 +117,7 @@ const SimplifiedNewsCard = ({
             locale={locale}
             className="text-primary font-semibold"
           />
-          {status !== "Đã kết thúc" && status !== "Completed" && (
+          {getActivityStatus(activity) !== "completed" && (
             <>
               <DateTimeDisplay dateString="|" locale={locale} className="" />
               <DateTimeDisplay

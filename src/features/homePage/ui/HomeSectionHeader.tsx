@@ -1,3 +1,4 @@
+import { createAppTranslator } from "@/i18n/translator";
 import Link from "next/link";
 import type { Locale } from "@/types/locale";
 
@@ -22,7 +23,7 @@ export default function HomeSectionHeader({
         href={href}
         className="shrink-0 pb-0.5 text-sm font-semibold italic text-primary transition-colors hover:text-primary/75 hover:underline"
       >
-        {locale === "vi" ? "Xem thêm" : "View more"}
+        {createAppTranslator(locale)("viewMore")}
       </Link>
     </div>
   );

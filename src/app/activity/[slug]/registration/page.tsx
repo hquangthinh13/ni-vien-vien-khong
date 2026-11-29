@@ -1,3 +1,5 @@
+import { createAppTranslator } from "@/i18n/translator";
+import { courseRegistrationMessages } from "@/features/courseRegistration/messages";
 ﻿import { notFound } from "next/navigation";
 import { getAppLocale } from "@/shared/lib/i18n";
 import { isActive } from "@/features/activity/api/activity.api";
@@ -48,7 +50,7 @@ export default async function ActivityRegistrationPage({ params }: Props) {
           <Button asChild variant="link" className="cursor-pointer px-0">
             <Link href={backHref} className="px-0">
               <ArrowLeft />
-              {locale === "vi" ? "Quay lại" : "Back"}
+              {createAppTranslator(locale)("back")}
             </Link>
           </Button>{" "}
         </div> */}
@@ -59,15 +61,13 @@ export default async function ActivityRegistrationPage({ params }: Props) {
             activity: data,
             locale,
             detailHref: backHref,
-            append: [{ label: locale === "vi" ? "Đăng ký" : "Registration" }],
+            append: [{ label: createAppTranslator(locale, courseRegistrationMessages)("registration") }],
           })}
         />
 
         {formIsClosed ? (
           <div className="rounded-lg border border-border bg-card p-6 text-sm text-muted-foreground">
-            {locale === "vi"
-              ? "Form đăng ký đã đóng hoặc sự kiện không còn nhận đăng ký."
-              : "The registration form is closed or this activity is no longer accepting registrations."}
+            {createAppTranslator(locale, courseRegistrationMessages)("registrationClosed")}
           </div>
         ) : (
           <ActivityRegistrationPageForm

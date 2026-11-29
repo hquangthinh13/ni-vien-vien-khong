@@ -1,3 +1,6 @@
+import { createAppTranslator } from "@/i18n/translator";
+import { courseRegistrationMessages } from "@/features/courseRegistration/messages";
+import { DEFAULT_LOCALE } from "@/types/locale";
 import { isValid, parseISO } from "date-fns";
 import type { FieldErrors } from "react-hook-form";
 import type {
@@ -51,12 +54,13 @@ export const getFieldError = (
 export const validateActivityAge = (
   activity: Activity | null,
   dobIso: string,
+  locale = DEFAULT_LOCALE,
 ): string | null => {
   if (!activity?.ageRestricted) return null;
 
   const dob = parseISO(dobIso);
   if (!isValid(dob)) {
-    return "Vui lòng chọn ngày sinh hợp lệ";
+    return createAppTranslator(locale, courseRegistrationMessages)("invalidBirthDate");
   }
 
   const currentYear = new Date().getFullYear();
@@ -64,11 +68,11 @@ export const validateActivityAge = (
   const age = currentYear - birthYear;
 
   if (activity.minAge != null && age < activity.minAge) {
-    return `Rất tiếc, bạn chưa đủ tuổi tham gia (Yêu cầu từ năm sinh ${currentYear - activity.minAge} trở về trước)`;
+    return createAppTranslator(locale, courseRegistrationMessages)("belowMinimumAge", { year: currentYear - activity.minAge });
   }
 
   if (activity.maxAge != null && age > activity.maxAge) {
-    return `Rất tiếc, bạn đã vượt quá độ tuổi quy định (Yêu cầu từ năm sinh ${currentYear - activity.maxAge} trở về sau)`;
+    return createAppTranslator(locale, courseRegistrationMessages)("aboveMaximumAge", { year: currentYear - activity.maxAge });
   }
 
   return null;

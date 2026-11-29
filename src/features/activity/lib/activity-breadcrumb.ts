@@ -1,3 +1,5 @@
+import { createAppTranslator } from "@/i18n/translator";
+import { activityMessages } from "@/features/activity/messages";
 import type { AppBreadcrumbItem } from "@/shared/layout/AppBreadcrumb";
 import type { Locale } from "@/types/locale";
 import { getCategoryLabel } from "@/types/categories";
@@ -33,12 +35,8 @@ export function getActivityBreadcrumbItems({
   const items: AppBreadcrumbItem[] = [
     {
       label: isCourse
-        ? locale === "vi"
-          ? "Khóa tu"
-          : "Courses"
-        : locale === "vi"
-          ? "Tin tức"
-          : "Activities",
+        ? createAppTranslator(locale)("courses")
+        : createAppTranslator(locale, activityMessages)("activities"),
       href: isCourse ? "/course" : "/activity",
     },
   ];

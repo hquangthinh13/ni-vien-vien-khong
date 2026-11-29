@@ -1,6 +1,7 @@
+import { createAppTranslator } from "@/i18n/translator";
+import { contactMessages } from "@/features/contact/messages";
 ﻿import React from "react";
 import Link from "next/link";
-import { getTranslations } from "next-intl/server";
 import { MapPin, Phone, Mail } from "lucide-react";
 import EmbeddedMap from "@/features/contact/ui/EmbeddedMap";
 import { fetchContactPageFields } from "@/features/contact/api/contactPage.api";
@@ -9,9 +10,10 @@ import { Metadata } from "next";
 import PageHeader from "@/shared/layout/PageHeader";
 import { Button } from "@/shared/ui/button";
 
-export const metadata: Metadata = {
-  title: "Đường đến Ni Viện",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getAppLocale();
+  return { title: createAppTranslator(locale, contactMessages)("directionsTitle") };
+}
 
 const Contact = async () => {
   const locale = await getAppLocale();
@@ -20,10 +22,10 @@ const Contact = async () => {
     locale,
     fields: ["address", "phoneNumber", "emailPrimary", "emailSecondary"],
   });
-  const t = await getTranslations("ContactPage");
-  const tFooter = await getTranslations("Footer");
+  const t = createAppTranslator(locale, contactMessages);
+  const tFooter = createAppTranslator(locale);
   const openMapLabel =
-    locale === "vi" ? "Mở trong Google Maps" : "Open in Google Maps";
+    createAppTranslator(locale, contactMessages)("openInGoogleMaps");
   const mapDirectionsLink =
     "https://www.google.com/maps/place/Ni+Vi%E1%BB%87n+Vi%C3%AAn+Kh%C3%B4ng+(Therav%C4%81da)/@10.5594248,107.1068609,15z";
 
@@ -62,7 +64,7 @@ const Contact = async () => {
 
   return (
     <div className="page-container pb-16 md:pb-20">
-      <PageHeader title={t("title")} />
+      <PageHeader title={t("directionsTitle")} />
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8 items-start">
         {/* <div className="lg:col-span-5">
@@ -100,13 +102,13 @@ const Contact = async () => {
           <div className="rounded-xl border border-primary/10 bg-card shadow-sm overflow-hidden">
             <EmbeddedMap
               iframeTitle={
-                locale === "vi" ? "Bản đồ đến Ni Viện" : "Map to the Nunnery"
+                createAppTranslator(locale, contactMessages)("mapToTheNunnery")
               }
               className="min-w-0 md:min-w-0 w-full h-80 lg:h-105 aspect-auto"
             />
             {/* <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
               <p className="text-xs text-muted-foreground italic">
-                * {t("map-caption")}
+                * {t("mapCaption")}
               </p>
               <Button asChild variant="outline" size="sm" className="h-8 text-xs">
                 <Link

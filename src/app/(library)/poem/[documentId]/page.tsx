@@ -1,3 +1,5 @@
+import { createAppTranslator } from "@/i18n/translator";
+import { poemMessages } from "@/features/poem/messages";
 ﻿import React from "react";
 import {
   fetchLatestPoems,
@@ -32,22 +34,22 @@ export async function generateMetadata(
     const data = response?.data as Poem;
 
     if (!data) {
-      return { title: "Không tìm thấy bài thơ" };
+      return { title: createAppTranslator(locale, poemMessages)("poemNotFound") };
     }
 
     const ogImage = getImageUrl(data.coverImage, "medium");
 
     return {
       title: data.title,
-      description: data.author || "Thông tin bài thơ tại Ni Viện Viên Không",
+      description: data.author || createAppTranslator(locale, poemMessages)("poemInformationFromVienKhongNunnery"),
       openGraph: {
         title: data.title,
-        description: data.author || "Thông tin bài thơ tại Ni Viện Viên Không",
+        description: data.author || createAppTranslator(locale, poemMessages)("poemInformationFromVienKhongNunnery"),
         images: ogImage ? [ogImage] : [],
       },
     };
   } catch {
-    return { title: "Ni Viện Viên Không" };
+    return { title: createAppTranslator(locale)("siteName") };
   }
 }
 
@@ -93,13 +95,13 @@ export default async function PoemPage({ params }: Props) {
       locale={locale}
       breadcrumbItems={[
         {
-          label: locale === "vi" ? "Thơ thiền" : "Poems",
+          label: createAppTranslator(locale, poemMessages)("poems"),
           href: "/poem",
         },
         { label: data.title },
       ]}
       header={{
-        label: locale === "vi" ? "Thơ thiền" : "Poem",
+        label: createAppTranslator(locale, poemMessages)("poem"),
         title: data.title,
         meta: data.author ? (
           <span className="text-sm text-muted-foreground">{data.author}</span>

@@ -1,8 +1,13 @@
+import { createAppTranslator } from "@/i18n/translator";
+import { linkedDocumentMessages } from "@/features/linkedDocument/messages";
 import type { Metadata } from "next";
 import LinkedDocumentArchivePage from "@/features/linkedDocument/ui/LinkedDocumentArchivePage";
 import { getAppLocale } from "@/shared/lib/i18n";
 
-export const metadata: Metadata = { title: "Tài liệu học Pali" };
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getAppLocale();
+  return { title: createAppTranslator(locale, linkedDocumentMessages)("paliDocumentsTitle") };
+}
 
 export default async function PaliDocsListPage({
   searchParams,
@@ -18,12 +23,7 @@ export default async function PaliDocsListPage({
       currentPage={Number(page) || 1}
       config={{
         category: "Tài Liệu Học Pali",
-        title: { vi: "Tài liệu học Pali", en: "Pali Learning Materials" },
-        eyebrow: { vi: "Ngôn ngữ kinh điển", en: "Canonical language" },
-        description: {
-          vi: "Tài liệu hỗ trợ học tập và nghiên cứu ngôn ngữ Pali.",
-          en: "Resources for studying and researching the Pali language.",
-        },
+        titleKey: "paliDocumentsTitle",
       }}
     />
   );

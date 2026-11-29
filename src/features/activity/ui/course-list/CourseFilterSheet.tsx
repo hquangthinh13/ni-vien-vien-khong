@@ -1,5 +1,7 @@
 "use client";
 
+import { createAppTranslator } from "@/i18n/translator";
+import { activityMessages } from "@/features/activity/messages";
 import { useState } from "react";
 import type { CourseCategory } from "@/types/categories";
 import type { Locale } from "@/types/locale";
@@ -49,12 +51,10 @@ export default function CourseFilterSheet({
       open={open}
       onOpenChange={setOpen}
       side="right"
-      triggerLabel={locale === "vi" ? "Bộ lọc" : "Filters"}
-      title={locale === "vi" ? "Lọc khóa tu" : "Filter retreats"}
+      triggerLabel={createAppTranslator(locale)("filters")}
+      title={createAppTranslator(locale, activityMessages)("filterRetreats")}
       description={
-        locale === "vi"
-          ? "Chọn danh mục và năm tổ chức."
-          : "Choose a category and year."
+        createAppTranslator(locale, activityMessages)("chooseACategoryAndYear")
       }
       summary={
         <div className="min-w-0">
@@ -63,14 +63,10 @@ export default function CourseFilterSheet({
           </p>
           <p className="mt-1 font-mono text-xs text-muted-foreground">
             {currentYear
-              ? `${locale === "vi" ? "Năm" : "Year"} ${currentYear} · `
+              ? `${createAppTranslator(locale, activityMessages)("year")} ${currentYear} · `
               : ""}
             {total}{" "}
-            {locale === "vi"
-              ? "khóa tu"
-              : total === 1
-                ? "retreat"
-                : "retreats"}
+            {createAppTranslator(locale, activityMessages)("retreatCount", { count: total })}
           </p>
         </div>
       }

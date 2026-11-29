@@ -1,3 +1,6 @@
+
+import { createAppTranslator } from "@/i18n/translator";
+import { historyPageMessages } from "@/features/historyPage/messages";
 ﻿import React from "react";
 import Image from "next/image";
 import lineOrnament from "@/public/ornament-00.svg";
@@ -7,9 +10,10 @@ import { fetchHistoryPage } from "@/features/historyPage/api/historyPage.api";
 import type { HistoryPageAttributes } from "@/features/historyPage/model/historyPage.types";
 import { getAppLocale } from "@/shared/lib/i18n";
 import { Metadata } from "next";
-export const metadata: Metadata = {
-  title: "Ni Viện Viên Không Xưa và Nay",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getAppLocale();
+  return { title: createAppTranslator(locale, historyPageMessages)("pageTitle") };
+}
 export default async function PastAndPresentPage() {
   const locale = await getAppLocale();
   let data: HistoryPageAttributes | null = null;
@@ -30,18 +34,16 @@ export default async function PastAndPresentPage() {
         <article className="w-full">
           <PageHeader
             variant="editorial"
-            label={locale === "vi" ? "Giới thiệu" : "Introduction"}
+            label={createAppTranslator(locale)("introduction")}
             title={
               data?.title ||
-                (locale === "vi"
-                  ? "Viên Không Xưa và Nay"
-                  : "Vien Khong Past and Present")
+                (createAppTranslator(locale, historyPageMessages)("vienKhongPastAndPresent"))
             }
           />
 
           <RichTextRenderer content={data?.content || []} />
           <div className="opacity-80 flex w-full justify-center my-8">
-            <Image src={lineOrnament} alt="Ornament" className="w-auto h-4" />
+            <Image src={lineOrnament} alt={createAppTranslator(locale, historyPageMessages)("ornament")} className="w-auto h-4" />
           </div>
         </article>
       </div>

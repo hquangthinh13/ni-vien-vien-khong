@@ -1,3 +1,5 @@
+import { createAppTranslator } from "@/i18n/translator";
+import { activityMessages } from "@/features/activity/messages";
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -39,11 +41,11 @@ const CourseSidebarCard = async ({
               shortenContent && "line-clamp-1",
             )}
           >
-            {course.activityName || "Untitled Course"}
+            {course.activityName || createAppTranslator(locale, activityMessages)("untitledCourse")}
           </span>
         </TooltipTrigger>
         <TooltipContent side="bottom" className="max-w-64">
-          {course.activityName || "Untitled Course"}
+          {course.activityName || createAppTranslator(locale, activityMessages)("untitledCourse")}
         </TooltipContent>
       </Tooltip>
 
@@ -53,7 +55,7 @@ const CourseSidebarCard = async ({
             {coverImageUrl && (
               <Image
                 src={coverImageUrl}
-                alt={course.activityName || "Course cover image"}
+                alt={course.activityName || createAppTranslator(locale)("courseCoverImage")}
                 fill
                 className="object-cover"
                 priority
@@ -79,7 +81,7 @@ const CourseSidebarCard = async ({
             locale={locale}
             includeTime={false}
             emptyFallback={
-              locale === "vi" ? "Ngày chưa xác định" : "Date not specified"
+              createAppTranslator(locale, activityMessages)("dateNotSpecified")
             }
           />
         </div>

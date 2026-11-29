@@ -1,3 +1,5 @@
+import { createAppTranslator } from "@/i18n/translator";
+import { questionMessages } from "@/features/question/messages";
 import {
   ChevronRight,
   FileText,
@@ -40,11 +42,11 @@ function getAnswerType(question: Question, locale: Locale) {
   const hasBlog = Boolean(question.blogResponseContent);
 
   if (hasVideo && hasBlog) {
-    return locale === "vi" ? "Video & Bài viết" : "Video & Article";
+    return createAppTranslator(locale, questionMessages)("videoArticle");
   }
   if (hasVideo) return "Video";
-  if (hasBlog) return locale === "vi" ? "Bài viết" : "Article";
-  return locale === "vi" ? "Giải đáp" : "Answer";
+  if (hasBlog) return createAppTranslator(locale, questionMessages)("article");
+  return createAppTranslator(locale, questionMessages)("answer");
 }
 
 export default function QuestionCard({
@@ -177,7 +179,7 @@ export default function QuestionCard({
                     src={embedUrl}
                     title={
                       question.videoResponseContent?.title ||
-                      (localeToUse === "vi" ? "Video giải đáp" : "Video answer")
+                      (createAppTranslator(localeToUse, questionMessages)("videoAnswer"))
                     }
                     className="absolute inset-0 size-full"
                     allowFullScreen

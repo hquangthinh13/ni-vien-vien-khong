@@ -1,8 +1,13 @@
+import { createAppTranslator } from "@/i18n/translator";
+import { linkedDocumentMessages } from "@/features/linkedDocument/messages";
 import type { Metadata } from "next";
 import LinkedDocumentArchivePage from "@/features/linkedDocument/ui/LinkedDocumentArchivePage";
 import { getAppLocale } from "@/shared/lib/i18n";
 
-export const metadata: Metadata = { title: "Sách Sơ Tổ Hộ Tông" };
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getAppLocale();
+  return { title: createAppTranslator(locale, linkedDocumentMessages)("hoTongBooksTitle") };
+}
 
 export default async function FirstPatriarchListPage({
   searchParams,
@@ -18,12 +23,7 @@ export default async function FirstPatriarchListPage({
       currentPage={Number(page) || 1}
       config={{
         category: "Sách Sơ Tổ Hộ Tông",
-        title: { vi: "Sách Sơ Tổ Hộ Tông", en: "First Patriarch Books" },
-        eyebrow: { vi: "Tủ sách Phật học", en: "Buddhist library" },
-        description: {
-          vi: "Tuyển tập trước tác và tư liệu về Sơ Tổ Hộ Tông.",
-          en: "A collection of writings and materials about the First Patriarch.",
-        },
+        titleKey: "hoTongBooksTitle",
       }}
     />
   );

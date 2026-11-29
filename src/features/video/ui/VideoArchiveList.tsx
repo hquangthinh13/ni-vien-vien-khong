@@ -1,3 +1,5 @@
+import { createAppTranslator } from "@/i18n/translator";
+import { videoMessages } from "@/features/video/messages";
 import type { VideoPlaylist } from "../model/video.types";
 import type { Locale } from "@/types/locale";
 import { getImageUrl } from "@/shared/lib/api";
@@ -30,9 +32,9 @@ export default function VideoArchiveList({
   return (
     <ArchivePageLayout>
       <ArchiveResultsHeader
-        title={locale === "vi" ? "Các bài pháp thoại" : "Dharma talks"}
+        title={createAppTranslator(locale, videoMessages)("dharmaTalks")}
         total={total}
-        countLabel={locale === "vi" ? "video" : total === 1 ? "video" : "videos"}
+        countLabel={createAppTranslator(locale, videoMessages)("videoCount", { count: total })}
       />
 
       <div className="mt-6">
@@ -49,7 +51,7 @@ export default function VideoArchiveList({
                   imageUrl: getImageUrl(video.coverImage, "medium"),
                   imageAlt: video.coverImage?.alternativeText || video.title,
                   excerpt: video.description,
-                  category: locale === "vi" ? "Pháp thoại" : "Dharma talk",
+                  category: createAppTranslator(locale, videoMessages)("dharmaTalk"),
                   date: video.publishedAt,
                 }}
               />
@@ -58,9 +60,7 @@ export default function VideoArchiveList({
         ) : (
           <EmptyState
             message={
-              locale === "vi"
-                ? "Hiện chưa có pháp thoại nào."
-                : "No dharma talks available yet."
+              createAppTranslator(locale, videoMessages)("noDharmaTalksAvailableYet")
             }
           />
         )}

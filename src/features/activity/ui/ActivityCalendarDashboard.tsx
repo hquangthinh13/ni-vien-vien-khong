@@ -1,4 +1,7 @@
-﻿"use client";
+"use client";
+
+import { createAppTranslator } from "@/i18n/translator";
+import { activityMessages } from "@/features/activity/messages";
 import ornament from "@/public/ornament-02.svg";
 
 import * as React from "react";
@@ -178,9 +181,7 @@ export default function ActivityCalendarDashboard({
         const message =
           e instanceof Error
             ? e.message
-            : locale === "vi"
-              ? "Không thể tải lịch tháng"
-              : "Failed to load month schedule";
+            : createAppTranslator(locale, activityMessages)("failedToLoadMonthSchedule");
         setErrorByMonth((prev) => ({ ...prev, [monthKey]: message }));
       });
 
@@ -247,9 +248,7 @@ export default function ActivityCalendarDashboard({
               {monthLabel}
             </p>
             <p className="text-xs text-muted-foreground font-mono">
-              {locale === "vi"
-                ? "Chọn ngày có hoạt động để xem lịch chi tiết"
-                : "Select a date to view details"}
+              {createAppTranslator(locale, activityMessages)("selectADateToViewDetails")}
             </p>
           </div>
           <div className="flex items-center gap-2">
@@ -259,7 +258,7 @@ export default function ActivityCalendarDashboard({
               size="icon"
               className="rounded-md border-primary/20"
               onClick={() => goToMonth(subMonths(visibleMonth, 1))}
-              aria-label={locale === "vi" ? "Tháng trước" : "Previous month"}
+              aria-label={createAppTranslator(locale, activityMessages)("previousMonth")}
             >
               <ChevronLeft />
             </Button>
@@ -269,7 +268,7 @@ export default function ActivityCalendarDashboard({
               size="icon"
               className="rounded-md border-primary/20"
               onClick={() => goToMonth(addMonths(visibleMonth, 1))}
-              aria-label={locale === "vi" ? "Tháng sau" : "Next month"}
+              aria-label={createAppTranslator(locale, activityMessages)("nextMonth")}
             >
               <ChevronRight />
             </Button>
@@ -411,7 +410,7 @@ export default function ActivityCalendarDashboard({
         <DialogContent className="max-w-[calc(100%-1.5rem)] p-0 sm:max-w-md">
           <DialogHeader className="sr-only">
             <DialogTitle>
-              {locale === "vi" ? "Lịch trong ngày" : "Details Schedule"}
+              {createAppTranslator(locale, activityMessages)("detailsSchedule")}
             </DialogTitle>
           </DialogHeader>
           {overlayDate ? (

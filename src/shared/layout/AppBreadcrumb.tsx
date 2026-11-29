@@ -1,3 +1,4 @@
+import { createAppTranslator } from "@/i18n/translator";
 import Link from "next/link";
 import {
   Breadcrumb,
@@ -26,7 +27,7 @@ export default function AppBreadcrumb({
   items,
   className,
 }: AppBreadcrumbProps) {
-  const homeLabel = locale === "vi" ? "Trang chủ" : "Home";
+  const homeLabel = createAppTranslator(locale)("home");
   const visibleItems = items.filter((item, index) => {
     const isLast = index === items.length - 1;
     return isLast || Boolean(item.href);

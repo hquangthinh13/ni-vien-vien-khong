@@ -1,3 +1,5 @@
+import { createAppTranslator } from "@/i18n/translator";
+import { activityMessages } from "@/features/activity/messages";
 import Image from "next/image";
 import Link from "next/link";
 import { CalendarDays, ArrowRight } from "lucide-react";
@@ -30,9 +32,7 @@ export default function CourseArchiveCard({
   const category = activity.courseContent?.courseCategory;
   const categoryLabel = category
     ? getCourseCategoryLabel(category, locale)
-    : locale === "vi"
-      ? "Khóa tu"
-      : "Retreat";
+    : createAppTranslator(locale, activityMessages)("retreat");
   const excerpt = extractPreviewContent(activity.content);
 
   return (
@@ -58,7 +58,7 @@ export default function CourseArchiveCard({
           {imageUrl ? (
             <Image
               src={imageUrl}
-              alt={activity.activityName || "Course image"}
+              alt={activity.activityName || createAppTranslator(locale)("courseImage")}
               fill
               sizes={
                 variant === "featured"

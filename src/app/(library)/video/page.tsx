@@ -1,3 +1,5 @@
+import { videoMessages } from "@/features/video/messages";
+import { createAppTranslator } from "@/i18n/translator";
 ﻿import { getAppLocale } from "@/shared/lib/i18n";
 import VideoArchiveList from "@/features/video/ui/VideoArchiveList";
 import { fetchVideo } from "@/features/video/api/video.api";
@@ -6,9 +8,10 @@ import PageShell from "@/shared/layout/PageShell";
 import PageHeader from "@/shared/layout/PageHeader";
 import AppBreadcrumb from "@/shared/layout/AppBreadcrumb";
 
-export const metadata: Metadata = {
-  title: "Pháp thoại",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getAppLocale();
+  return { title: createAppTranslator(locale, videoMessages)("pageTitle") };
+}
 
 export default async function VideoListPage({
   searchParams,
@@ -35,8 +38,8 @@ export default async function VideoListPage({
 
   return (
     <PageShell>
-      <AppBreadcrumb locale={locale} items={[{ label: locale === "vi" ? "Pháp thoại" : "Dharma Talks" }]} />
-      <PageHeader title={locale === "vi" ? "Pháp thoại" : "Dharma Talks"} />
+      <AppBreadcrumb locale={locale} items={[{ label: createAppTranslator(locale)("dharmaTalks") }]} />
+      <PageHeader title={createAppTranslator(locale)("dharmaTalks")} />
 
       <VideoArchiveList
         videos={docs}

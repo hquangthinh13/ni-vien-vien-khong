@@ -1,3 +1,5 @@
+import { createAppTranslator } from "@/i18n/translator";
+import { activityMessages } from "@/features/activity/messages";
 import type { Activity } from "../model/activity.types";
 import type { Locale } from "@/types/locale";
 import RelatedContentList from "@/shared/layout/RelatedContentList";
@@ -13,12 +15,12 @@ export default function RelatedActivitiesSection({
 }: RelatedActivitiesProps) {
   return (
     <RelatedContentList
-      title={locale === "vi" ? "Liên quan" : "Related activities"}
+      title={createAppTranslator(locale, activityMessages)("relatedActivities")}
       locale={locale}
       items={activities.map((item) => ({
         key: item.documentId,
         href: `/activity/${item.slug}-${item.documentId}`,
-        title: item.activityName || "Untitled activity",
+        title: item.activityName || createAppTranslator(locale, activityMessages)("relatedUntitledActivity"),
         date: item.publishedAt || item.createdAt,
       }))}
     />

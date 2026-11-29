@@ -1,4 +1,7 @@
-﻿"use client";
+"use client";
+
+import { createAppTranslator } from "@/i18n/translator";
+import { activityMessages } from "@/features/activity/messages";
 
 import { useRouter, useSearchParams } from "next/navigation";
 import type { Activity } from "../model/activity.types";
@@ -150,9 +153,7 @@ export default function CourseList({
             ) : (
               <EmptyState
                 message={
-                  locale === "vi"
-                    ? "Chưa có khóa trong danh mục này."
-                    : "No courses are available in this category."
+                  createAppTranslator(locale, activityMessages)("noCoursesAreAvailableInThisCategory")
                 }
               />
             )}

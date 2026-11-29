@@ -1,11 +1,15 @@
 "use client";
 
+import { createAppTranslator } from "@/i18n/translator";
+import { useLocale } from "next-intl";
+import { normalizeLocale } from "@/types/locale";
 import React from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import logo from "@/public/logo.svg";
 
 export default function LoadingMotion() {
+  const t = createAppTranslator(normalizeLocale(useLocale()));
   return (
     <div className="fixed inset-0 z-100 flex flex-col items-center justify-center bg-background/70 backdrop-blur-md ">
       <div className="relative flex flex-col items-center">
@@ -27,7 +31,7 @@ export default function LoadingMotion() {
           <div className="relative">
             <Image
               src={logo}
-              alt="Ni Viện Viên Không"
+              alt={t("siteName")}
               width={128}
               height={128}
               className="h-32 w-32 object-contain brightness-110 contrast-125"
@@ -42,9 +46,7 @@ export default function LoadingMotion() {
             animate={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.8 }}
           >
-            <h1 className="lg:text-6xl text-2xl md:text-4xl text-foreground font-script">
-              Ni Viện Viên Không
-            </h1>
+            <h1 className="lg:text-6xl text-2xl md:text-4xl text-foreground font-script">{t("siteName")}</h1>
 
             {/* <div className="flex items-center justify-center gap-2 mt-3">
               {[0, 1, 2].map((i) => (

@@ -1,4 +1,7 @@
-﻿"use client";
+"use client";
+
+import { createAppTranslator } from "@/i18n/translator";
+import { activityMessages } from "@/features/activity/messages";
 
 import * as React from "react";
 import Link from "next/link";
@@ -55,13 +58,9 @@ export default function ActivityCalendarDetailPanel({
   compact = false,
 }: ActivityCalendarDetailPanelProps) {
   const title =
-    locale === "vi"
-      ? `Lịch ngày ${formatDateLabel(selectedDate, locale)}`
-      : `Details Schedule for ${formatDateLabel(selectedDate, locale)}`;
+    createAppTranslator(locale, activityMessages)("scheduleForDate", { date: formatDateLabel(selectedDate, locale) });
   const emptyText =
-    locale === "vi"
-      ? "Chưa có hoạt động trong ngày này."
-      : "No activities scheduled for this day.";
+    createAppTranslator(locale, activityMessages)("noActivitiesScheduledForThisDay");
 
   return (
     <Card
@@ -124,7 +123,7 @@ export default function ActivityCalendarDetailPanel({
                       <Link
                         href={`/activity/${activity.slug}-${activity.documentId}`}
                       >
-                        {locale === "vi" ? "Xem chi tiết" : "View detail"}
+                        {createAppTranslator(locale)("viewDetails")}
                       </Link>
                     </Button>
                   </div> */}

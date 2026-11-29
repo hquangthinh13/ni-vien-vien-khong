@@ -1,3 +1,4 @@
+import { createAppTranslator } from "@/i18n/translator";
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -30,7 +31,7 @@ const VideoCard = ({ video, locale, isLastMobile = false }: VideoProps) => {
           <div className="relative h-20 w-auto aspect-video shrink-0 overflow-hidden rounded-md bg-muted sm:h-24">
             <Image
               src={imageSrc}
-              alt={title || "Video cover image"}
+              alt={title || createAppTranslator(locale)("videoCoverImage")}
               fill
               className="object-cover transition-transform duration-300 group-hover:scale-105"
               placeholder="blur"
@@ -44,7 +45,7 @@ const VideoCard = ({ video, locale, isLastMobile = false }: VideoProps) => {
             </p>
             <div className="flex gap-2 items-center">
               <DateTimeDisplay
-                dateString={locale === "vi" ? "Pháp thoại" : "Dharma Talks"}
+                dateString={createAppTranslator(locale)("dharmaTalks")}
                 locale={locale}
                 className="text-primary font-semibold"
               />
@@ -63,7 +64,7 @@ const VideoCard = ({ video, locale, isLastMobile = false }: VideoProps) => {
         <div className="relative aspect-video w-full shrink-0 overflow-hidden self-start rounded-lg">
           <Image
             src={imageSrc}
-            alt={title || "Video cover image"}
+            alt={title || createAppTranslator(locale)("videoCoverImage")}
             fill
             className="object-cover transition-transform duration-300 ease-in-out group-hover:scale-105"
             placeholder="blur"
@@ -81,7 +82,7 @@ const VideoCard = ({ video, locale, isLastMobile = false }: VideoProps) => {
 
           <div className="flex gap-2 items-center">
             <DateTimeDisplay
-              dateString={locale === "vi" ? "Pháp thoại" : "Dharma Talks"}
+              dateString={createAppTranslator(locale)("dharmaTalks")}
               locale={locale}
               className="text-primary font-semibold"
             />

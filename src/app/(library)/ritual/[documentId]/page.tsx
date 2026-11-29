@@ -1,3 +1,5 @@
+import { createAppTranslator } from "@/i18n/translator";
+import { ritualMessages } from "@/features/ritual/messages";
 ﻿import React from "react";
 import RichTextRenderer from "@/shared/layout/RichTextRenderer";
 import { Ritual } from "@/features/ritual/model/ritual.types";
@@ -34,22 +36,22 @@ export async function generateMetadata(
     const data = response?.data as Ritual;
 
     if (!data) {
-      return { title: "Không tìm thấy nghi thức" };
+      return { title: createAppTranslator(locale, ritualMessages)("ritualNotFound") };
     }
 
     const ogImage = getImageUrl(data.coverImage, "medium");
 
     return {
       title: data.title,
-      description: "Thông tin nghi thức tại Ni Viện Viên Không",
+      description: createAppTranslator(locale, ritualMessages)("ritualInformationFromVienKhongNunnery"),
       openGraph: {
         title: data.title,
-        description: "Thông tin nghi thức tại Ni Viện Viên Không",
+        description: createAppTranslator(locale, ritualMessages)("ritualInformationFromVienKhongNunnery"),
         images: ogImage ? [ogImage] : [],
       },
     };
   } catch {
-    return { title: "Ni Viện Viên Không" };
+    return { title: createAppTranslator(locale)("siteName") };
   }
 }
 
@@ -94,13 +96,13 @@ export default async function RitualPage({ params }: Props) {
       locale={locale}
       breadcrumbItems={[
         {
-          label: locale === "vi" ? "Nghi thức nghi lễ" : "Rituals",
+          label: createAppTranslator(locale, ritualMessages)("rituals"),
           href: "/ritual",
         },
         { label: data.title },
       ]}
       header={{
-        label: locale === "vi" ? "Nghi thức nghi lễ" : "Ritual",
+        label: createAppTranslator(locale, ritualMessages)("ritualNghiThucNghiLe"),
         title: data.title,
         meta: data.publishedAt ? (
           <DateTimeDisplay
@@ -112,7 +114,7 @@ export default async function RitualPage({ params }: Props) {
         imageUrl: data.coverImage
           ? getImageUrl(data.coverImage, "medium") || "/placeholder.png"
           : null,
-        imageAlt: data.title || "Ritual cover image",
+        imageAlt: data.title || createAppTranslator(locale)("ritualCoverImage"),
       }}
       content={
         data.content ? <RichTextRenderer content={data.content} /> : null

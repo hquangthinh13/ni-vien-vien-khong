@@ -1,3 +1,5 @@
+import { createAppTranslator } from "@/i18n/translator";
+import { videoMessages } from "@/features/video/messages";
 ﻿import React from "react";
 import { getAppLocale } from "@/shared/lib/i18n";
 
@@ -35,7 +37,7 @@ export async function generateMetadata(
     const data = response?.data as VideoPlaylist;
 
     if (!data) {
-      return { title: "Không tìm thấy pháp thoại" };
+      return { title: createAppTranslator(locale, videoMessages)("dharmaTalkNotFound") };
     }
 
     const ogImage = getImageUrl(data.coverImage, "medium");
@@ -43,8 +45,8 @@ export async function generateMetadata(
     return {
       title: data.title,
       description:
-        data.description || "Danh sách pháp thoại tại Ni Viện Viên Không",
-      keywords: ["Pháp thoại", "Ni Viện Viên Không", `${data.title}`],
+        data.description || createAppTranslator(locale, videoMessages)("siteDharmaTalks"),
+      keywords: [createAppTranslator(locale)("dharmaTalks"), createAppTranslator(locale)("siteName"), `${data.title}`],
       openGraph: {
         title: data.title,
         description: data.description,
@@ -64,7 +66,7 @@ export async function generateMetadata(
         card: "summary_large_image",
         title: data.title,
         description:
-          data.description || "Danh sách pháp thoại tại Ni Viện Viên Không",
+          data.description || createAppTranslator(locale, videoMessages)("siteDharmaTalks"),
         images: ogImage ? [ogImage] : ["/placeholder.png"],
       },
       alternates: {
@@ -72,7 +74,7 @@ export async function generateMetadata(
       },
     };
   } catch {
-    return { title: "Ni Viện Viên Không" };
+    return { title: createAppTranslator(locale)("siteName") };
   }
 }
 
@@ -116,13 +118,13 @@ export default async function VideoPage({ params }: Props) {
       locale={locale}
       breadcrumbItems={[
         {
-          label: locale === "vi" ? "Pháp thoại" : "Dharma Talks",
+          label: createAppTranslator(locale)("dharmaTalks"),
           href: "/video",
         },
         { label: data.title },
       ]}
       header={{
-        label: locale === "vi" ? "Pháp thoại" : "Video",
+        label: createAppTranslator(locale, videoMessages)("video"),
         title: data.title,
         meta: data.publishedAt ? (
           <DateTimeDisplay
@@ -132,7 +134,7 @@ export default async function VideoPage({ params }: Props) {
           />
         ) : null,
         imageUrl: getImageUrl(data.coverImage) || "/placeholder.png",
-        imageAlt: data.title || "Video cover image",
+        imageAlt: data.title || createAppTranslator(locale)("videoCoverImage"),
       }}
       content={
         data.description ? (
@@ -153,7 +155,7 @@ export default async function VideoPage({ params }: Props) {
             title: video.title,
             videoLink: video.videoLink || "",
             indexLabel: String(index + 1).padStart(2, "0"),
-            eyebrow: `${locale === "vi" ? "Pháp thoại" : "Dharma Talk"} ${String(index + 1).padStart(2, "0")}`,
+            eyebrow: `${createAppTranslator(locale, videoMessages)("dharmaTalkPhapThoai")} ${String(index + 1).padStart(2, "0")}`,
           }))}
         />
       }

@@ -1,5 +1,8 @@
+
+import { createAppTranslator } from "@/i18n/translator";
+import { normalizeLocale } from "@/types/locale";
 import React from "react";
-import { useTranslations } from "next-intl";
+import { useLocale } from "next-intl";
 import logo from "@/public/logo_slogan.svg";
 import Image from "next/image";
 import { cn } from "../lib/utils";
@@ -16,11 +19,12 @@ import {
 } from "@/shared/ui/sheet";
 import MobileNavigationMenu from "./MobileNavigationMenu";
 import DesktopNavigationMenu from "./DesktopNavigationMenu";
-import useMenuConfig from "@/shared/lib/menu-config";
+import getMenuConfig from "@/shared/lib/menu-config";
 export default function Navbar({ className }: { className?: string }) {
-  const t = useTranslations("Navbar");
+  const locale = normalizeLocale(useLocale());
+  const t = createAppTranslator(locale);
 
-  const menuConfig = useMenuConfig();
+  const menuConfig = getMenuConfig(locale);
 
   return (
     <div
@@ -33,7 +37,7 @@ export default function Navbar({ className }: { className?: string }) {
         <Link className="flex mr-auto" href="/">
           <Image
             src={logo}
-            alt="Logo"
+            alt={createAppTranslator(locale)("logo")}
             className="max-h-10 h-auto w-auto"
             loading="eager"
             priority
@@ -46,7 +50,7 @@ export default function Navbar({ className }: { className?: string }) {
           <Sheet>
             <SheetTrigger asChild>
               <Button
-                aria-label="Menu"
+                aria-label={t("navigationMenu")}
                 variant="ghost"
                 size="icon"
                 className="lg:hidden"
@@ -56,7 +60,7 @@ export default function Navbar({ className }: { className?: string }) {
             </SheetTrigger>
             <SheetContent side="right" className="w-75 p-0 space-y-0 gap-0">
               <SheetHeader className="p-4">
-                <SheetTitle className="">{t("menu")}</SheetTitle>
+                <SheetTitle className="">{t("navigationMenu")}</SheetTitle>
               </SheetHeader>
 
               <div

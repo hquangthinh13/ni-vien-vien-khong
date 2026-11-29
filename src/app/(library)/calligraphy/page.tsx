@@ -1,3 +1,5 @@
+import { createAppTranslator } from "@/i18n/translator";
+import { calligraphyMessages } from "@/features/calligraphy/messages";
 import { getAvailableArchiveCategories } from "@/shared/lib/archive-categories";
 import React from "react";
 import { getAppLocale } from "@/shared/lib/i18n";
@@ -9,9 +11,10 @@ import PageShell from "@/shared/layout/PageShell";
 import PageHeader from "@/shared/layout/PageHeader";
 import AppBreadcrumb from "@/shared/layout/AppBreadcrumb";
 
-export const metadata: Metadata = {
-  title: "Thư pháp thư họa",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getAppLocale();
+  return { title: createAppTranslator(locale, calligraphyMessages)("calligraphy") };
+}
 
 export default async function CaligraphyPage({
   searchParams,
@@ -52,8 +55,8 @@ export default async function CaligraphyPage({
 
   return (
     <PageShell>
-      <AppBreadcrumb locale={locale} items={[{ label: locale === "vi" ? "Thư pháp thư họa" : "Calligraphy" }]} />
-      <PageHeader title={locale === "vi" ? "Thư pháp thư họa" : "Calligraphy"} />
+      <AppBreadcrumb locale={locale} items={[{ label: createAppTranslator(locale, calligraphyMessages)("calligraphy") }]} />
+      <PageHeader title={createAppTranslator(locale, calligraphyMessages)("calligraphy")} />
       <CalligraphyList
         key={`${initialCategory}-${currentPage}`}
         initialCategory={initialCategory}

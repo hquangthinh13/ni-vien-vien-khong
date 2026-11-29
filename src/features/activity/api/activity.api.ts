@@ -1,3 +1,5 @@
+import { createAppTranslator } from "@/i18n/translator";
+import { activityMessages } from "@/features/activity/messages";
 import { getStrapiURL, buildQuery } from "@/shared/lib/api";
 import {
   type ActivityResponse,
@@ -9,7 +11,6 @@ import {
   type FetchActivitiesByMonthOptions,
   type FetchActivitiesByCategoryOptions,
   type FetchCourseByCategoryOptions,
-  STATUS_LABELS,
 } from "@/features/activity/model/activity.types";
 import {
   ACTIVITY_POPULATE_COURSE_CONTENT,
@@ -348,9 +349,11 @@ export function getStatusLabel(
 ): string {
   const status = getActivityStatus(activity, referenceDate);
 
-  const translation = STATUS_LABELS[status] || STATUS_LABELS.unknown;
-
-  return locale === "vi" ? translation.vi : translation.en;
+  const t = createAppTranslator(locale, activityMessages);
+  const key = status === "upcoming" || status === "ongoing" || status === "completed"
+    ? status
+    : "unknown";
+  return t(key);
 }
 
 export function isActive(activity: Activity, referenceDate?: string): boolean {

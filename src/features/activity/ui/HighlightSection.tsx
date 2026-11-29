@@ -1,4 +1,7 @@
 "use client";
+
+import { createAppTranslator } from "@/i18n/translator";
+import { activityMessages } from "@/features/activity/messages";
 import React, { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
@@ -51,11 +54,11 @@ const HighlightSection = ({
       <div className="flex items-center justify-between border-b pb-2">
         <span className="font-bold text-lg uppercase tracking-wider flex items-center gap-2">
           <LayoutGrid size={20} className="text-primary" />{" "}
-          {locale === "vi" ? "Ảnh nổi bật" : "Highlights"}
+          {createAppTranslator(locale, activityMessages)("highlights")}
         </span>
         {images.length > 0 && (
           <span className="text-xs text-muted-foreground font-medium font-mono uppercase tracking-widest">
-            {images.length} {locale === "vi" ? "ảnh" : "photos"}
+            {images.length} {createAppTranslator(locale, activityMessages)("photos")}
           </span>
         )}
       </div>
@@ -85,7 +88,7 @@ const HighlightSection = ({
                     +{images.length - 6}
                   </span>
                   <span className="text-xs font-sans font-light">
-                    {locale === "vi" ? "Xem tất cả" : "View all"}
+                    {createAppTranslator(locale, activityMessages)("viewAll")}
                   </span>
                 </div>
               )}
@@ -142,7 +145,7 @@ const HighlightSection = ({
                     src={
                       getImageUrl(images[index], "large") || "/placeholder.png"
                     }
-                    alt="Fullscreen view"
+                    alt={createAppTranslator(locale, activityMessages)("fullscreenView")}
                     fill
                     className="object-contain"
                     priority

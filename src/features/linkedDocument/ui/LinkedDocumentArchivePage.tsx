@@ -1,3 +1,5 @@
+import { createAppTranslator } from "@/i18n/translator";
+import { linkedDocumentMessages } from "@/features/linkedDocument/messages";
 import type { LinkedDocumentCategory } from "@/types/categories";
 import type { Locale } from "@/types/locale";
 import { fetchLinkedDocumentsByCategory } from "../api/linkedDocument.api";
@@ -13,9 +15,7 @@ import DocumentArchiveList from "@/shared/layout/archive/DocumentArchiveList";
 
 export interface LinkedDocumentArchiveConfig {
   category: LinkedDocumentCategory;
-  title: Record<Locale, string>;
-  eyebrow: Record<Locale, string>;
-  description: Record<Locale, string>;
+  titleKey: keyof typeof linkedDocumentMessages;
 }
 
 interface LinkedDocumentArchivePageProps {
@@ -39,7 +39,7 @@ export default async function LinkedDocumentArchivePage({
   const documents = Array.isArray(response.data) ? response.data : [];
   const pagination = response.meta?.pagination;
   const total = pagination?.total ?? documents.length;
-  const title = config.title[locale];
+  const title = createAppTranslator(locale, linkedDocumentMessages)(config.titleKey);
 
   return (
     <PageShell>
@@ -56,11 +56,7 @@ export default async function LinkedDocumentArchivePage({
           title={title}
           total={total}
           countLabel={
-            locale === "vi"
-              ? "tài liệu"
-              : total === 1
-                ? "document"
-                : "documents"
+            createAppTranslator(locale, linkedDocumentMessages)("documentCount", { count: total })
           }
         />
 
@@ -78,9 +74,7 @@ export default async function LinkedDocumentArchivePage({
           ) : (
             <EmptyState
               message={
-                locale === "vi"
-                  ? "Hiện chưa có tài liệu."
-                  : "No documents available yet."
+                createAppTranslator(locale, linkedDocumentMessages)("noDocumentsAvailableYet")
               }
             />
           )}

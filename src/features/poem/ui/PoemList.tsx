@@ -1,3 +1,5 @@
+import { createAppTranslator } from "@/i18n/translator";
+import { poemMessages } from "@/features/poem/messages";
 import type { Poem } from "@/features/poem/model/poem.types";
 import type { Locale } from "@/types/locale";
 import EmptyState from "@/shared/layout/EmptyState";
@@ -29,10 +31,10 @@ export default function PoemList({
   return (
     <ArchivePageLayout>
       <ArchiveResultsHeader
-        title={locale === "vi" ? "Các bài thơ" : "Poem collection"}
+        title={createAppTranslator(locale, poemMessages)("poemCollection")}
         total={total}
         countLabel={
-          locale === "vi" ? "bài thơ" : total === 1 ? "poem" : "poems"
+          createAppTranslator(locale, poemMessages)("poemCount", { count: total })
         }
       />
 
@@ -42,9 +44,7 @@ export default function PoemList({
           ) : (
             <EmptyState
               message={
-                locale === "vi"
-                  ? "Hiện chưa có bài thơ nào."
-                  : "No poems available yet."
+                createAppTranslator(locale, poemMessages)("noPoemsAvailableYet")
               }
             />
           )}

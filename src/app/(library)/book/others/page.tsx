@@ -1,8 +1,13 @@
+import { createAppTranslator } from "@/i18n/translator";
+import { linkedDocumentMessages } from "@/features/linkedDocument/messages";
 import type { Metadata } from "next";
 import LinkedDocumentArchivePage from "@/features/linkedDocument/ui/LinkedDocumentArchivePage";
 import { getAppLocale } from "@/shared/lib/i18n";
 
-export const metadata: Metadata = { title: "Danh mục sách khác" };
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getAppLocale();
+  return { title: createAppTranslator(locale, linkedDocumentMessages)("otherBooksTitle") };
+}
 
 export default async function OtherBooksListPage({
   searchParams,
@@ -18,12 +23,7 @@ export default async function OtherBooksListPage({
       currentPage={Number(page) || 1}
       config={{
         category: "Danh Mục Sách Khác",
-        title: { vi: "Danh mục sách khác", en: "Other Book Categories" },
-        eyebrow: { vi: "Tủ sách tham khảo", en: "Reference library" },
-        description: {
-          vi: "Các đầu sách và tài liệu Phật học được tuyển chọn theo nhiều chủ đề.",
-          en: "Selected Buddhist books and documents across diverse subjects.",
-        },
+        titleKey: "otherBooksTitle",
       }}
     />
   );

@@ -1,3 +1,5 @@
+import { createAppTranslator } from "@/i18n/translator";
+import { activityMessages } from "@/features/activity/messages";
 import React from "react";
 import type { Locale } from "@/types/locale";
 import { fetchActiveActivities } from "../api/activity.api";
@@ -23,12 +25,10 @@ const UpcomingEventSection = async ({ locale }: { locale: Locale }) => {
       return (
         <section className="w-full">
           <h2 className="text-xl text-center font-serif font-black mb-4 tracking-tighter text-foreground">
-            {locale === "vi" ? "Sự kiện sắp diễn ra" : "Upcoming Events"}
+            {createAppTranslator(locale, activityMessages)("upcomingEvents")}
           </h2>
           <p className="text-center text-secondary-foreground text-md font-mono">
-            {locale === "vi"
-              ? "Hiện chưa có sự kiện sắp diễn ra."
-              : "No upcoming events at the moment."}
+            {createAppTranslator(locale, activityMessages)("noUpcomingEventsAtTheMoment")}
           </p>
         </section>
       );
@@ -36,7 +36,7 @@ const UpcomingEventSection = async ({ locale }: { locale: Locale }) => {
     return (
       <section className="w-full">
         <h2 className="text-xl text-center font-serif font-black mb-4 tracking-tighter text-foreground">
-          {locale === "vi" ? "Sự kiện sắp diễn ra" : "Upcoming Events"}
+          {createAppTranslator(locale, activityMessages)("upcomingEvents")}
         </h2>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 px-4 md:px-0">

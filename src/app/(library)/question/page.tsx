@@ -1,3 +1,5 @@
+import { createAppTranslator } from "@/i18n/translator";
+import { questionMessages } from "@/features/question/messages";
 import QuestionCard from "@/features/question/ui/QuestionCard";
 import { fetchAnsweredQuestions } from "@/features/question/api/question.api";
 import { getAppLocale } from "@/shared/lib/i18n";
@@ -9,9 +11,10 @@ import EmptyState from "@/shared/layout/EmptyState";
 import Pagination from "@/shared/layout/Pagination";
 import ArchiveResultsHeader from "@/shared/layout/archive/ArchiveResultsHeader";
 
-export const metadata: Metadata = {
-  title: "Vấn đáp Phật pháp",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getAppLocale();
+  return { title: createAppTranslator(locale, questionMessages)("pageTitle") };
+}
 
 export default async function QuestionListPage({
   searchParams,
@@ -44,25 +47,21 @@ export default async function QuestionListPage({
         items={[
           {
             label:
-              locale === "vi" ? "Vấn đáp Phật pháp" : "Buddhist Q&A",
+              createAppTranslator(locale)("buddhistQuestions"),
           },
         ]}
       />
-      <PageHeader title={locale === "vi" ? "Vấn đáp Phật pháp" : "Buddhist Q&A"} />
+      <PageHeader title={createAppTranslator(locale)("buddhistQuestions")} />
 
       <section>
         <div className="mb-5">
           <ArchiveResultsHeader
             title={
-              locale === "vi" ? "Câu hỏi đã giải đáp" : "Answered Questions"
+              createAppTranslator(locale, questionMessages)("answeredQuestions")
             }
             total={totalQuestions}
             countLabel={
-              locale === "vi"
-                ? "câu hỏi"
-                : totalQuestions === 1
-                  ? "question"
-                  : "questions"
+              createAppTranslator(locale, questionMessages)("questionCount", { count: totalQuestions })
             }
           />
         </div>
@@ -70,18 +69,16 @@ export default async function QuestionListPage({
         {questions.length === 0 ? (
           <EmptyState
             message={
-              locale === "vi"
-                ? "Chưa có câu hỏi nào được phản hồi."
-                : "No answered questions yet."
+              createAppTranslator(locale, questionMessages)("noAnsweredQuestionsYet")
             }
           />
         ) : (
           <>
             <div className="hidden grid-cols-[6.5rem_minmax(0,1fr)_7.5rem_7rem_1.25rem] gap-3 border-b border-border/80 pb-3 font-mono text-[10px] font-semibold uppercase tracking-wider text-muted-foreground md:grid">
-              <span>{locale === "vi" ? "Ngày" : "Date"}</span>
-              <span>{locale === "vi" ? "Câu hỏi" : "Question"}</span>
-              <span>{locale === "vi" ? "Người hỏi" : "Asked by"}</span>
-              <span>{locale === "vi" ? "Giải đáp" : "Answer"}</span>
+              <span>{createAppTranslator(locale, questionMessages)("date")}</span>
+              <span>{createAppTranslator(locale, questionMessages)("question")}</span>
+              <span>{createAppTranslator(locale, questionMessages)("askedBy")}</span>
+              <span>{createAppTranslator(locale, questionMessages)("answer")}</span>
               <span />
             </div>
 

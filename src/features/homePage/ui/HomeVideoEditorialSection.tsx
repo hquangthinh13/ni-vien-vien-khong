@@ -1,3 +1,4 @@
+import { createAppTranslator } from "@/i18n/translator";
 import Image from "next/image";
 import Link from "next/link";
 import { Play } from "lucide-react";
@@ -22,7 +23,7 @@ export default function HomeVideoEditorialSection({
   return (
     <section>
       <HomeSectionHeader
-        title={locale === "vi" ? "Pháp thoại" : "Dharma Talks"}
+        title={createAppTranslator(locale)("dharmaTalks")}
         href="/video"
         locale={locale}
       />
@@ -43,7 +44,7 @@ export default function HomeVideoEditorialSection({
                 <div className="relative aspect-video overflow-hidden rounded-lg bg-muted">
                   <Image
                     src={imageUrl}
-                    alt={video.title || "Video cover image"}
+                    alt={video.title || createAppTranslator(locale)("videoCoverImage")}
                     fill
                     sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
                     className="scale-[1.01] object-cover transition-transform duration-300 group-hover:scale-105"
@@ -60,7 +61,7 @@ export default function HomeVideoEditorialSection({
                 <div className="pt-4">
                   <div className="mb-2 flex items-center gap-2">
                     <span className="font-mono text-xs font-semibold text-primary">
-                      {locale === "vi" ? "Pháp thoại" : "Dharma Talks"}
+                      {createAppTranslator(locale)("dharmaTalks")}
                     </span>
                     <span className="font-mono text-xs text-muted-foreground">
                       |

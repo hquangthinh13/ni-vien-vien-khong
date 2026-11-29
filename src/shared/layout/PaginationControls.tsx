@@ -1,5 +1,6 @@
 "use client";
 
+import { createAppTranslator } from "@/i18n/translator";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { Locale } from "@/types/locale";
 import { cn } from "@/shared/lib/utils";
@@ -24,7 +25,7 @@ export default function PaginationControls({
 
   return (
     <nav
-      aria-label={locale === "vi" ? "Phân trang" : "Pagination"}
+      aria-label={createAppTranslator(locale)("pagination")}
       className={cn("flex items-center justify-center gap-4", className)}
     >
       <Button
@@ -32,20 +33,20 @@ export default function PaginationControls({
         onClick={() => onPageChange(currentPage - 1)}
         size="icon"
         variant="outline"
-        aria-label={locale === "vi" ? "Trang trước" : "Previous page"}
+        aria-label={createAppTranslator(locale)("previousPage")}
       >
         <ChevronLeft />
       </Button>
       <span className="font-mono text-xs text-muted-foreground">
-        {locale === "vi" ? "Trang" : "Page"} {currentPage}
-        {locale === "vi" ? " trên" : " of"} {pageCount}
+        {createAppTranslator(locale)("page")} {currentPage}
+        {createAppTranslator(locale)("paginationOf")} {pageCount}
       </span>
       <Button
         disabled={currentPage >= pageCount}
         onClick={() => onPageChange(currentPage + 1)}
         size="icon"
         variant="outline"
-        aria-label={locale === "vi" ? "Trang sau" : "Next page"}
+        aria-label={createAppTranslator(locale)("nextPage")}
       >
         <ChevronRight />
       </Button>

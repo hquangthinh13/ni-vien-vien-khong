@@ -1,3 +1,5 @@
+import { createAppTranslator } from "@/i18n/translator";
+import { ritualMessages } from "@/features/ritual/messages";
 import type { Ritual } from "../model/ritual.types";
 import { DEFAULT_LOCALE, type Locale } from "@/types/locale";
 import RelatedContentList from "@/shared/layout/RelatedContentList";
@@ -16,7 +18,7 @@ export default function RelatedRitualsSection({
   return (
     <RelatedContentList
       title={
-        localeToUse === "vi" ? "Nghi thức liên quan" : "Related rituals"
+        createAppTranslator(localeToUse, ritualMessages)("relatedRituals")
       }
       locale={localeToUse}
       items={rituals.map((item) => ({

@@ -1,3 +1,5 @@
+import { createAppTranslator } from "@/i18n/translator";
+import { ritualMessages } from "@/features/ritual/messages";
 import type { Ritual } from "../model/ritual.types";
 import type { Locale } from "@/types/locale";
 import ArchivePageLayout from "@/shared/layout/archive/ArchivePageLayout";
@@ -29,10 +31,10 @@ export default function RitualArchiveList({
   return (
     <ArchivePageLayout>
       <ArchiveResultsHeader
-        title={locale === "vi" ? "Danh mục nghi thức" : "Ritual collection"}
+        title={createAppTranslator(locale, ritualMessages)("ritualCollection")}
         total={total}
         countLabel={
-          locale === "vi" ? "nghi thức" : total === 1 ? "ritual" : "rituals"
+          createAppTranslator(locale, ritualMessages)("ritualCount", { count: total })
         }
       />
 
@@ -45,15 +47,13 @@ export default function RitualArchiveList({
               href: `/ritual/${ritual.documentId}`,
               title: ritual.title,
               date: ritual.publishedAt || ritual.createdAt,
-              meta: locale === "vi" ? "Nghi thức" : "Ritual",
+              meta: createAppTranslator(locale, ritualMessages)("ritual"),
             }))}
           />
         ) : (
           <EmptyState
             message={
-              locale === "vi"
-                ? "Hiện chưa có nghi thức nào."
-                : "No ritual documents available yet."
+              createAppTranslator(locale, ritualMessages)("noRitualDocumentsAvailableYet")
             }
           />
         )}

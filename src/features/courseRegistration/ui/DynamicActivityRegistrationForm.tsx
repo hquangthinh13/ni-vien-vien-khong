@@ -1,5 +1,7 @@
 ﻿"use client";
 
+import { createAppTranslator } from "@/i18n/translator";
+import { courseRegistrationMessages } from "@/features/courseRegistration/messages";
 import React, { useEffect, useState, useTransition } from "react";
 import {
   useForm,
@@ -54,7 +56,7 @@ import type {
   CustomizedComponentWithDetails,
   RegistrationFormValues,
 } from "./form/types";
-import { registrationFormSchema } from "./form/schema";
+import { createRegistrationFormSchema } from "./form/schema";
 import {
   getFieldError,
   getSectionKey,
@@ -77,6 +79,7 @@ export default function ActivityRegistrationForm({
   active,
   onClose,
 }: Props) {
+  const t = createAppTranslator(locale, courseRegistrationMessages);
   const [isPending, startTransition] = useTransition();
   const [template, setTemplate] = useState<RegistrationFormTemplate | null>(
     null,
@@ -93,7 +96,7 @@ export default function ActivityRegistrationForm({
   } = useForm<RegistrationFormValues>({
     shouldFocusError: true,
     resolver: zodResolver(
-      registrationFormSchema,
+      createRegistrationFormSchema(locale),
     ) as Resolver<RegistrationFormValues>,
     defaultValues: {
       firstTimeRegistered: false,
@@ -167,14 +170,14 @@ export default function ActivityRegistrationForm({
         // );
         // console.log("Loaded activity data:", data);
       } catch {
-        toast.error("Không thể tải thông tin đăng ký");
+        toast.error(createAppTranslator(locale, courseRegistrationMessages)("couldNotLoadRegistrationInformation"));
       }
     }
     loadTemplate();
-  }, [documentId, setValue]);
+  }, [documentId, setValue, locale]);
 
   const onSubmit = (values: RegistrationFormValues) => {
-    const ageError = validateActivityAge(activity, values.basic.dob);
+    const ageError = validateActivityAge(activity, values.basic.dob, locale);
     if (ageError) {
       toast.error(ageError);
       return;
@@ -232,20 +235,20 @@ export default function ActivityRegistrationForm({
         });
 
         if (status === "active") {
-          toast.success("Chúc mừng! Bạn đã đăng ký thành công.");
+          toast.success(t("registrationSuccess"));
         } else if (status === "pending") {
           toast.info(
-            "Đăng ký thành công! Bạn hiện tại đã ở trong danh sách chờ do số lượng đơn đăng ký có giới hạn.",
+            t("registrationWaitlisted"),
           );
         } else {
-          toast.success("Gửi thông tin dang ký thành công!");
+          toast.success(t("registrationDetailsSubmitted"));
         }
 
         reset();
         onClose?.();
       } catch {
         toast.error(
-          "Bạn chua điền đầy đủ thông tin hoặc có lỗi xảy ra. Vui lòng kiểm tra lại.",
+          t("registrationSubmissionFailed"),
         );
       }
     });
@@ -292,7 +295,7 @@ export default function ActivityRegistrationForm({
             <Input
               type="number"
               {...register(name, {
-                required: comp.isRequired ? "Trường này là bắt buộc" : false,
+                required: comp.isRequired ? t("thisFieldIsRequired") : false,
               })}
               placeholder={comp.label}
             />
@@ -314,7 +317,7 @@ export default function ActivityRegistrationForm({
               control={control}
               name={name}
               rules={{
-                required: comp.isRequired ? "Vui lòng xác nhận" : false,
+                required: comp.isRequired ? t("pleaseConfirm") : false,
               }}
               render={({ field }) => (
                 <Switch
@@ -345,7 +348,7 @@ export default function ActivityRegistrationForm({
             </FieldLabel>
             <Textarea
               {...register(name, {
-                required: comp.isRequired ? "Trường này là bắt buộc" : false,
+                required: comp.isRequired ? t("thisFieldIsRequired") : false,
               })}
               placeholder={comp.label}
             />
@@ -375,8 +378,8 @@ export default function ActivityRegistrationForm({
                 validate: (value) => {
                   if (comp.isRequired) {
                     if (isMulti && (!value || (value as string[]).length === 0))
-                      return "Vui lòng chọn ít nhất một tùy chọn";
-                    if (!isMulti && !value) return "Vui lòng chọn một tùy chọn";
+                      return t("selectAtLeastOneOption");
+                    if (!isMulti && !value) return t("pleaseSelectAnOption");
                   }
                   return true;
                 },
@@ -434,7 +437,7 @@ export default function ActivityRegistrationForm({
                               htmlFor={`${comp.id}-other`}
                               className="text-sm cursor-pointer italic text-muted-foreground"
                             >
-                              Khác...
+                              {t("otherOption")}
                             </label>
                           </div>
                         )}
@@ -442,11 +445,11 @@ export default function ActivityRegistrationForm({
                       {isOtherChecked && (
                         <div>
                           <Input
-                            placeholder="Vui lòng nhập nội dung khác..."
+                            placeholder={t("pleaseSpecify")}
                             {...register(
                               `dynamicOthers.${rhfKey}` as Path<RegistrationFormValues>,
                               {
-                                required: "Vui lòng nhập chi tiết",
+                                required: t("pleaseProvideDetails"),
                               },
                             )}
                             className="mt-2 animate-in fade-in slide-in-from-top-1"
@@ -477,7 +480,7 @@ export default function ActivityRegistrationForm({
                       value={field.value as string}
                     >
                       <SelectTrigger className="w-full">
-                        <SelectValue placeholder="Chọn một tùy chọn" />
+                        <SelectValue placeholder={t("selectAnOption")} />
                       </SelectTrigger>
                       <SelectContent position="popper">
                         {details?.options.map((opt) => (
@@ -490,7 +493,7 @@ export default function ActivityRegistrationForm({
                             value="__OTHER__"
                             className="italic text-muted-foreground"
                           >
-                            Khác...
+                            {t("otherOption")}
                           </SelectItem>
                         )}
                       </SelectContent>
@@ -498,11 +501,11 @@ export default function ActivityRegistrationForm({
                     {isOtherSelected && (
                       <div>
                         <Input
-                          placeholder="Vui lòng nhập nội dung khác..."
+                          placeholder={t("pleaseSpecify")}
                           {...register(
                             `dynamicOthers.${rhfKey}` as Path<RegistrationFormValues>,
                             {
-                              required: "Vui lòng nhập chi tiết",
+                              required: t("pleaseProvideDetails"),
                             },
                           )}
                           className="animate-in fade-in slide-in-from-top-1"
@@ -537,7 +540,7 @@ export default function ActivityRegistrationForm({
               control={control}
               name={name}
               rules={{
-                required: comp.isRequired ? "Vui lòng chọn ngày" : false,
+                required: comp.isRequired ? t("pleaseSelectADate") : false,
               }}
               render={({ field }) => {
                 const dateValue =
@@ -558,7 +561,7 @@ export default function ActivityRegistrationForm({
                         {dateValue && isValid(dateValue) ? (
                           format(dateValue, "dd/MM/yyyy")
                         ) : (
-                          <span>Chọn ngày</span>
+                          <span>{t("selectADate")}</span>
                         )}
                       </Button>
                     </PopoverTrigger>
@@ -602,7 +605,7 @@ export default function ActivityRegistrationForm({
               control={control}
               name={name}
               rules={{
-                required: comp.isRequired ? "Vui lòng chọn ngày và giờ" : false,
+                required: comp.isRequired ? t("selectADateAndTime") : false,
               }}
               render={({ field }) => {
                 const dateValue =
@@ -628,7 +631,7 @@ export default function ActivityRegistrationForm({
                           {dateValue && isValid(dateValue) ? (
                             format(dateValue, "dd/MM/yyyy")
                           ) : (
-                            <span>Chọn ngày</span>
+                            <span>{t("selectADate")}</span>
                           )}
                         </Button>
                       </PopoverTrigger>
@@ -711,7 +714,7 @@ export default function ActivityRegistrationForm({
             </FieldLabel>
             <Input
               {...register(name, {
-                required: comp.isRequired ? "Trường này là bắt buộc" : false,
+                required: comp.isRequired ? t("thisFieldIsRequired") : false,
               })}
               placeholder={comp.label}
             />
@@ -729,7 +732,7 @@ export default function ActivityRegistrationForm({
   if (!template)
     return (
       <div className="text-center text-muted-foreground">
-        Đang tải biểu mẫu...
+        {t("loadingForm")}
       </div>
     );
 
@@ -758,39 +761,29 @@ export default function ActivityRegistrationForm({
             {activity?.ageRestricted && (
               <div className="w-full mt-6">
                 <p className="text-base text-muted-foreground italic">
-                  Hoạt động này giới hạn độ tuổi
-                  {activity.minAge != null && (
-                    <>
-                      {" "}
-                      từ <strong>{activity.minAge} tuổi</strong>
-                    </>
-                  )}
-                  {activity.minAge != null && activity.maxAge != null && " đến"}
-                  {activity.maxAge != null && (
-                    <>
-                      {" "}
-                      dưới <strong>{activity.maxAge} tuổi</strong>
-                    </>
-                  )}
-                  {activity.minAge == null &&
-                    activity.maxAge == null &&
-                    " theo quy định"}
-                  . Vui lòng đảm bảo bạn đáp ứng yêu cầu này.
+                  {activity.minAge != null && activity.maxAge != null
+                    ? t("ageRange", { min: activity.minAge, max: activity.maxAge })
+                    : activity.minAge != null
+                      ? t("minimumAge", { min: activity.minAge })
+                      : activity.maxAge != null
+                        ? t("maximumAge", { max: activity.maxAge })
+                        : t("ageRestriction")}
+
                 </p>
               </div>
             )}
           </section>
           {/* Section: Thông tin cơ bản */}
           <div className="input-section">
-            <h3 className="form-section-title">Thông tin cá nhân</h3>
+            <h3 className="form-section-title">{t("personalInformation")}</h3>
             <Field className="col-span-full">
               <FieldLabel>
-                Họ và tên <span className="text-destructive">*</span>
+                {t("fullName")} <span className="text-destructive">*</span>
               </FieldLabel>
               <Input
-                placeholder="Nhập họ và tên"
+                placeholder={t("enterFullName")}
                 {...register("basic.fullName", {
-                  required: "Họ và tên là thông tin bắt buộc",
+                  required: t("fullNameIsRequired"),
                 })}
               />
               {errors.basic?.fullName && (
@@ -801,24 +794,24 @@ export default function ActivityRegistrationForm({
             </Field>
             <Field>
               <FieldLabel>
-                Giới tính <span className="text-destructive">*</span>
+                {t("gender")} <span className="text-destructive">*</span>
               </FieldLabel>
 
               <Controller
                 control={control}
                 name="basic.gender"
-                rules={{ required: "Giới tính là thông tin bắt buộc" }}
+                rules={{ required: t("genderIsRequired") }}
                 render={({ field }) => (
                   <Select
                     onValueChange={field.onChange}
                     value={field.value ?? ""}
                   >
                     <SelectTrigger>
-                      <SelectValue placeholder="Chọn giới tính" />
+                      <SelectValue placeholder={t("selectAGender")} />
                     </SelectTrigger>
                     <SelectContent position="popper">
-                      <SelectItem value="Male">Nam</SelectItem>
-                      <SelectItem value="Female">Nữ</SelectItem>
+                      <SelectItem value="Male">{t("male")}</SelectItem>
+                      <SelectItem value="Female">{t("female")}</SelectItem>
                     </SelectContent>
                   </Select>
                 )}
@@ -832,12 +825,12 @@ export default function ActivityRegistrationForm({
             </Field>
             <Field className="">
               <FieldLabel htmlFor="dob">
-                Ngày sinh <span className="text-destructive">*</span>
+                {t("dateOfBirth")} <span className="text-destructive">*</span>
               </FieldLabel>
               <Controller
                 control={control}
                 name="basic.dob"
-                rules={{ required: "Ngày sinh là thông tin bắt buộc" }}
+                rules={{ required: t("dateOfBirthIsRequired") }}
                 render={({ field }) => {
                   const dateValue = field.value
                     ? parseISO(field.value)
@@ -858,7 +851,7 @@ export default function ActivityRegistrationForm({
                           {dateValue && isValid(dateValue) ? (
                             format(dateValue, "dd/MM/yyyy")
                           ) : (
-                            <span>Chọn ngày sinh</span>
+                            <span>{t("selectYourDateOfBirth")}</span>
                           )}
                         </Button>
                       </PopoverTrigger>
@@ -885,17 +878,17 @@ export default function ActivityRegistrationForm({
                 }}
               />
               {errors.basic?.dob && (
-                <p className="input-error-message">Vui lòng chọn ngày sinh</p>
+                <p className="input-error-message">{t("pleaseSelectYourDateOfBirth")}</p>
               )}
             </Field>
             <Field>
               <FieldLabel>
-                Số điện thoại <span className="text-destructive">*</span>
+                {t("phoneNumber")} <span className="text-destructive">*</span>
               </FieldLabel>
               <Input
-                placeholder="Nhập số điện thoại"
+                placeholder={t("enterPhoneNumber")}
                 {...register("basic.phoneNumber", {
-                  required: "Số điện thoại là thông tin bắt buộc",
+                  required: t("phoneNumberIsRequired"),
                 })}
               />
               {errors.basic?.phoneNumber && (
@@ -906,13 +899,13 @@ export default function ActivityRegistrationForm({
             </Field>
             <Field>
               <FieldLabel>
-                Email <span className="text-destructive">*</span>
+                {t("email")} <span className="text-destructive">*</span>
               </FieldLabel>
               <Input
                 type="email"
-                placeholder="Nhập email"
+                placeholder={t("enterEmail")}
                 {...register("basic.email", {
-                  required: "Email là thông tin bắt buộc",
+                  required: t("emailIsRequired"),
                 })}
               />
               {errors.basic?.email && (
@@ -923,12 +916,12 @@ export default function ActivityRegistrationForm({
             </Field>
             <Field className="col-span-full">
               <FieldLabel>
-                Địa chỉ <span className="text-destructive">*</span>
+                {t("address")} <span className="text-destructive">*</span>
               </FieldLabel>
               <Textarea
-                placeholder="Nhập Địa chỉ"
+                placeholder={t("enterAddress")}
                 {...register("basic.address", {
-                  required: "Địa chỉ là thông tin bắt buộc",
+                  required: t("addressIsRequired"),
                 })}
               />
               {errors.basic?.address && (
@@ -940,12 +933,12 @@ export default function ActivityRegistrationForm({
 
             <Field>
               <FieldLabel>
-                Phường/Xã <span className="text-destructive">*</span>
+                {t("wardOrCommune")} <span className="text-destructive">*</span>
               </FieldLabel>
               <Input
-                placeholder="Nhập Phường/Xã"
+                placeholder={t("enterWardOrCommune")}
                 {...register("basic.ward", {
-                  required: "Phường/Xã là thông tin bắt buộc",
+                  required: t("wardOrCommuneIsRequired"),
                 })}
               />
               {errors.basic?.ward && (
@@ -957,12 +950,12 @@ export default function ActivityRegistrationForm({
 
             <Field>
               <FieldLabel>
-                Tỉnh/Thành phố <span className="text-destructive">*</span>
+                {t("provinceOrCity")} <span className="text-destructive">*</span>
               </FieldLabel>
               <Input
-                placeholder="Nhập Tỉnh/Thành phố"
+                placeholder={t("enterProvinceOrCity")}
                 {...register("basic.province", {
-                  required: "Tỉnh/Thành phố là thông tin bắt buộc",
+                  required: t("provinceOrCityIsRequired"),
                 })}
               />
               {errors.basic?.province && (
@@ -974,14 +967,14 @@ export default function ActivityRegistrationForm({
 
             <Field className="col-span-full">
               <FieldLabel className="text-sm font-semibold">
-                Tên hiển thị trên Zalo
+                {t("zaloDisplayName")}
                 <span className="text-destructive">*</span>
               </FieldLabel>
               <Input
                 {...register("basic.zaloName", {
-                  required: "Tên hiển thị trên Zalo là thông tin bắt buộc",
+                  required: t("zaloDisplayNameIsRequired"),
                 })}
-                placeholder="Nhập tên hiển thị của bạn trên Zalo"
+                placeholder={t("enterYourZaloDisplayName")}
               />
               {errors.basic?.zaloName && (
                 <p className="input-error-message">
@@ -1010,8 +1003,7 @@ export default function ActivityRegistrationForm({
                   htmlFor="firstTimeRegistered"
                   className="font-normal leading-relaxed cursor-pointer"
                 >
-                  Đây là lần đầu tiên tôi tham gia sự kiện tại Ni Viện Viên
-                  Không.
+                  {t("thisIsMyFirstEventAtVienKhongNunnery")}
                 </FieldLabel>
               </div>
             )}
@@ -1021,19 +1013,19 @@ export default function ActivityRegistrationForm({
           {(template.defaultIdentitySectionIncluded ||
             hasCustomFieldsForSection(FormSectionEnum.Identity)) && (
             <div className="input-section pt-6 border-t">
-              <h3 className="form-section-title">Thông tin Căn cước</h3>
+              <h3 className="form-section-title">{t("identityInformation")}</h3>
 
               {template.defaultIdentitySectionIncluded && (
                 <>
                   <Field>
                     <FieldLabel>
-                      Số CCCD
+                      {t("nationalIdNumber")}
                       <span className="text-destructive">*</span>
                     </FieldLabel>
                     <Input
-                      placeholder="Nhập số CCCD"
+                      placeholder={t("enterNationalIdNumber")}
                       {...register("identityDetail.IDNumber", {
-                        required: "Số CCCD là thông tin bắt buộc",
+                        required: t("nationalIdNumberIsRequired"),
                       })}
                     />
                     {errors.identityDetail?.IDNumber && (
@@ -1045,13 +1037,13 @@ export default function ActivityRegistrationForm({
 
                   <Field className="">
                     <FieldLabel htmlFor="issueDate">
-                      Ngày cấp
+                      {t("dateOfIssue")}
                       <span className="text-destructive">*</span>
                     </FieldLabel>
                     <Controller
                       control={control}
                       name="identityDetail.issueDate"
-                      rules={{ required: "Ngày cấp là thông tin bắt buộc" }}
+                      rules={{ required: t("dateOfIssueIsRequired") }}
                       render={({ field }) => {
                         const dateValue = field.value
                           ? parseISO(field.value)
@@ -1072,7 +1064,7 @@ export default function ActivityRegistrationForm({
                                 {dateValue && isValid(dateValue) ? (
                                   format(dateValue, "dd/MM/yyyy")
                                 ) : (
-                                  <span>Chọn ngày cấp CCCD</span>
+                                  <span>{t("selectTheIdIssueDate")}</span>
                                 )}
                               </Button>
                             </PopoverTrigger>
@@ -1111,14 +1103,14 @@ export default function ActivityRegistrationForm({
 
                   <Field className="col-span-full">
                     <FieldLabel>
-                      Khu vực đăng ký
+                      {t("issuingAuthority")}
                       <span className="text-destructive">*</span>
                     </FieldLabel>
                     <Controller
                       control={control}
                       name="identityDetail.issueAt"
                       rules={{
-                        required: "Khu vực đăng ký là thông tin bắt buộc",
+                        required: t("issuingAuthorityIsRequired"),
                       }}
                       render={({ field }) => (
                         <Select
@@ -1127,33 +1119,32 @@ export default function ActivityRegistrationForm({
                         >
                           {" "}
                           <SelectTrigger>
-                            <SelectValue placeholder="Chọn khu vực đăng ký" />
+                            <SelectValue placeholder={t("selectAnIssuingAuthority")} />
                           </SelectTrigger>
                           <SelectContent position="popper">
                             <SelectItem
                               className="hover:cursor-pointer"
                               value="Bộ Công An"
                             >
-                              Bộ Công An
+                              {t("ministryOfPublicSecurity")}
                             </SelectItem>
                             <SelectItem
                               className="hover:cursor-pointer"
                               value="Cục Cảnh sát quản lý hành chính về trật tự xã hội"
                             >
-                              Cục Cảnh sát quản lý hành chính về trật tự xã hội
+                              {t("policeDepartmentForAdministrativeManagementOfSocialOrder")}
                             </SelectItem>
                             <SelectItem
                               className="hover:cursor-pointer"
                               value="Cục Cảnh sát đăng ký quản lý cư trú và dữ liệu Quốc gia về dân cư"
                             >
-                              Cục Cảnh sát đăng ký quản lý cư trú và dữ liệu
-                              Quốc gia về dân cư
+                              {t("policeDepartmentForResidenceRegistrationAndNationalPopulationData")}
                             </SelectItem>
                             <SelectItem
                               className="hover:cursor-pointer"
                               value="Khác"
                             >
-                              Khác
+                              {t("other")}
                             </SelectItem>
                           </SelectContent>
                         </Select>
@@ -1162,7 +1153,7 @@ export default function ActivityRegistrationForm({
                     {watchIdIssueAt === IdIssueOrganisationEnum.Other && (
                       <Input
                         className="mt-2 animate-in fade-in slide-in-from-top-1"
-                        placeholder="Nhập khu vực của bạn"
+                        placeholder={t("enterYourIssuingAuthority")}
                         {...register("identityDetail.issueAtOther")}
                       />
                     )}
@@ -1181,18 +1172,18 @@ export default function ActivityRegistrationForm({
           {(template.defaultMonasticSectionIncluded ||
             hasCustomFieldsForSection(FormSectionEnum.Monastic)) && (
             <div className="input-section pt-6 border-t">
-              <h3 className="form-section-title">Thông tin tu sĩ</h3>
+              <h3 className="form-section-title">{t("monasticInformation")}</h3>
               {template.defaultMonasticSectionIncluded && (
                 <>
                   <Field className="col-span-full">
-                    <FieldLabel>Pháp danh</FieldLabel>
+                    <FieldLabel>{t("dharmaName")}</FieldLabel>
                     <Input
-                      placeholder="Nhập Pháp danh"
+                      placeholder={t("enterDharmaName")}
                       {...register("monasticDetail.dharmaName")}
                     />
                   </Field>
                   <Field>
-                    <FieldLabel>Giới phẩm</FieldLabel>
+                    <FieldLabel>{t("ordinationStatus")}</FieldLabel>
                     <Controller
                       control={control}
                       name="monasticDetail.monasticRank"
@@ -1202,14 +1193,14 @@ export default function ActivityRegistrationForm({
                           value={field.value}
                         >
                           <SelectTrigger>
-                            <SelectValue placeholder="Chọn giới phẩm" />
+                            <SelectValue placeholder={t("selectAnOrdinationStatus")} />
                           </SelectTrigger>
                           <SelectContent position="popper">
                             <SelectItem
                               className="hover:cursor-pointer"
                               value="Tỳ Kheo Ni"
                             >
-                              Tỳ Kheo Ni
+                              {t("bhikkhuni")}
                             </SelectItem>
                             <SelectItem
                               className="hover:cursor-pointer"
@@ -1221,19 +1212,19 @@ export default function ActivityRegistrationForm({
                               className="hover:cursor-pointer"
                               value="Tu nữ"
                             >
-                              Tu nữ
+                              {t("nun")}
                             </SelectItem>
                             <SelectItem
                               className="hover:cursor-pointer"
                               value="Cư sĩ nam"
                             >
-                              Cư sĩ nam
+                              {t("maleLayPractitioner")}
                             </SelectItem>
                             <SelectItem
                               className="hover:cursor-pointer"
                               value="Cư sĩ nữ"
                             >
-                              Cư sĩ nữ
+                              {t("femaleLayPractitioner")}
                             </SelectItem>
                           </SelectContent>
                         </Select>
@@ -1241,7 +1232,7 @@ export default function ActivityRegistrationForm({
                     />
                   </Field>
                   <Field>
-                    <FieldLabel>Truyền thống</FieldLabel>
+                    <FieldLabel>{t("tradition")}</FieldLabel>
                     <Controller
                       control={control}
                       name="monasticDetail.monasticTradition"
@@ -1251,32 +1242,32 @@ export default function ActivityRegistrationForm({
                           value={field.value}
                         >
                           <SelectTrigger>
-                            <SelectValue placeholder="Chọn truyền thống tu sĩ" />
+                            <SelectValue placeholder={t("selectAMonasticTradition")} />
                           </SelectTrigger>
                           <SelectContent position="popper">
                             <SelectItem
                               className="hover:cursor-pointer"
                               value="Nam Tông"
                             >
-                              Nam Tông
+                              {t("theravada")}
                             </SelectItem>
                             <SelectItem
                               className="hover:cursor-pointer"
                               value="Bắc Tông"
                             >
-                              Bắc Tông
+                              {t("mahayana")}
                             </SelectItem>
                             <SelectItem
                               className="hover:cursor-pointer"
                               value="Khất Sĩ"
                             >
-                              Khất Sĩ
+                              {t("mendicantTradition")}
                             </SelectItem>
                             <SelectItem
                               className="hover:cursor-pointer"
                               value="Khác"
                             >
-                              Khác
+                              {t("other")}
                             </SelectItem>
                           </SelectContent>
                         </Select>
@@ -1285,22 +1276,22 @@ export default function ActivityRegistrationForm({
                     {watchTradition === MonasticTraditionEnum.Other && (
                       <Input
                         className="mt-2 animate-in fade-in slide-in-from-top-1"
-                        placeholder="Nhập truyền thống khác của bạn"
+                        placeholder={t("specifyYourTradition")}
                         {...register("monasticDetail.monasticTraditionOther")}
                       />
                     )}
                   </Field>
                   <Field className="">
-                    <FieldLabel>Tự viện</FieldLabel>
+                    <FieldLabel>{t("monastery")}</FieldLabel>
                     <Input
-                      placeholder="Nhập tên tự viện (chùa/ni viện) của bạn"
+                      placeholder={t("enterTheNameOfYourMonasteryTempleOrNunnery")}
                       {...register("monasticDetail.currentMonastery")}
                     />
                   </Field>{" "}
                   <Field className="">
-                    <FieldLabel>Số năm tu tập</FieldLabel>
+                    <FieldLabel>{t("yearsOfPractice")}</FieldLabel>
                     <Input
-                      placeholder="Nhập số năm tu tập"
+                      placeholder={t("enterYearsOfPractice")}
                       {...register("monasticDetail.yearsOfPractice")}
                       type="number"
                     />
@@ -1314,19 +1305,19 @@ export default function ActivityRegistrationForm({
           {(template.defaultRelationSectionIncluded ||
             hasCustomFieldsForSection(FormSectionEnum.Relation)) && (
             <div className="input-section pt-6 border-t">
-              <h3 className="form-section-title">Thông tin liên hệ</h3>
+              <h3 className="form-section-title">{t("contactInformation")}</h3>
 
               {template.defaultRelationSectionIncluded && (
                 <>
                   <Field className="col-span-full">
                     <FieldLabel>
-                      Họ tên người thân{" "}
+                      {t("emergencyContactName")}{" "}
                       <span className="text-destructive">*</span>
                     </FieldLabel>
                     <Input
-                      placeholder="Nhập họ tên người thân"
+                      placeholder={t("enterEmergencyContactName")}
                       {...register("relationDetail.fullName", {
-                        required: "Họ tên người thân là thông tin bắt buộc",
+                        required: t("emergencyContactNameIsRequired"),
                       })}
                     />{" "}
                     {errors.relationDetail?.fullName && (
@@ -1337,14 +1328,14 @@ export default function ActivityRegistrationForm({
                   </Field>
                   <Field>
                     <FieldLabel>
-                      Số điện thoại người thân{" "}
+                      {t("emergencyContactPhoneNumber")}{" "}
                       <span className="text-destructive">*</span>
                     </FieldLabel>
                     <Input
-                      placeholder="Nhập số điện thoại người thân"
+                      placeholder={t("enterEmergencyContactPhoneNumber")}
                       {...register("relationDetail.phoneNumber", {
                         required:
-                          "Số điện thoại người thân là thông tin bắt buộc",
+                          t("emergencyContactPhoneNumberIsRequired"),
                       })}
                     />{" "}
                     {errors.relationDetail?.phoneNumber && (
@@ -1355,13 +1346,13 @@ export default function ActivityRegistrationForm({
                   </Field>
                   <Field>
                     <FieldLabel>
-                      Mối quan hệ <span className="text-destructive">*</span>
+                      {t("relationship")} <span className="text-destructive">*</span>
                     </FieldLabel>
                     <Input
-                      placeholder="Nhập mối quan hệ"
+                      placeholder={t("enterRelationship")}
                       {...register("relationDetail.relationship", {
                         required:
-                          "Mối quan hệ với người thân là thông tin bắt buộc",
+                          t("relationshipToTheEmergencyContactIsRequired"),
                       })}
                     />{" "}
                     {errors.relationDetail?.relationship && (
@@ -1378,13 +1369,13 @@ export default function ActivityRegistrationForm({
           {(template.defaultRoutineSectionIncluded ||
             hasCustomFieldsForSection(FormSectionEnum.Routine)) && (
             <div className="input-section pt-6 border-t">
-              <h3 className="form-section-title">Thông tin lịch trình</h3>
+              <h3 className="form-section-title">{t("routineInformation")}</h3>
 
               {template.defaultRoutineSectionIncluded && (
                 <>
                   <Field className="col-span-full">
                     <FieldLabel>
-                      Yêu cầu về chế độ ăn uống
+                      {t("dietaryRequirements")}
                       <span className="text-destructive">*</span>
                     </FieldLabel>
                     <Controller
@@ -1392,7 +1383,7 @@ export default function ActivityRegistrationForm({
                       name="routineDetail.dietaryRequirement"
                       rules={{
                         required:
-                          "Yêu cầu về chế độ ăn uống là thông tin bắt buộc",
+                          t("dietaryRequirementsIsRequired"),
                       }}
                       render={({ field }) => (
                         <Select
@@ -1400,20 +1391,20 @@ export default function ActivityRegistrationForm({
                           value={(field.value as string) || ""}
                         >
                           <SelectTrigger>
-                            <SelectValue placeholder="Chọn chế độ ăn uống" />
+                            <SelectValue placeholder={t("selectADietaryPreference")} />
                           </SelectTrigger>
                           <SelectContent position="popper">
                             <SelectItem
                               className="hover:cursor-pointer"
                               value="Ăn chay"
                             >
-                              Ăn chay
+                              {t("vegetarian")}
                             </SelectItem>
                             <SelectItem
                               className="hover:cursor-pointer"
                               value="Ăn thường"
                             >
-                              Ăn thường
+                              {t("noDietaryPreference")}
                             </SelectItem>
                           </SelectContent>
                         </Select>
@@ -1427,14 +1418,14 @@ export default function ActivityRegistrationForm({
                   </Field>
                   <Field className="col-span-full">
                     <FieldLabel>
-                      Yêu cầu về dị ứng thực phẩm{" "}
+                      {t("foodAllergies")}{" "}
                       <span className="text-destructive">*</span>
                     </FieldLabel>
                     <Textarea
-                      placeholder="Nhập yêu cầu về dị ứng thực phẩm"
+                      placeholder={t("enterFoodAllergies")}
                       {...register("routineDetail.foodAllergies", {
                         required:
-                          "Yêu cầu về dị ứng thực phẩm là thông tin bắt buộc",
+                          t("foodAllergiesIsRequired"),
                       })}
                     />{" "}
                     {errors.routineDetail?.foodAllergies && (
@@ -1462,7 +1453,7 @@ export default function ActivityRegistrationForm({
                       htmlFor="medicalConditions"
                       className="cursor-pointer select-none"
                     >
-                      Tôi có tình trạng sức khỏe đặc biệt cần lưu ý
+                      {t("iHaveAHealthConditionTheOrganizersShouldKnowAbout")}
                     </FieldLabel>
                   </div>
                 </>
@@ -1475,7 +1466,7 @@ export default function ActivityRegistrationForm({
             (comp) => comp.section === FormSectionEnum.Others,
           ) && (
             <div className="input-section pt-6 border-t">
-              <h3 className="form-section-title">Thông tin bổ sung</h3>
+              <h3 className="form-section-title">{t("additionalInformation")}</h3>
               <> {renderSectionFields(FormSectionEnum.Others)}</>
             </div>
           )}
@@ -1483,7 +1474,7 @@ export default function ActivityRegistrationForm({
           {template.commitmentMessages &&
             template.commitmentMessages.length > 0 && (
               <div className="col-span-full pt-6 border-t space-y-4">
-                <h3 className="form-section-title">Cam kết tham gia</h3>
+                <h3 className="form-section-title">{t("participationCommitments")}</h3>
                 <div className="space-y-2">
                   {template.commitmentMessages.map((msg) => (
                     <div key={msg.id} className="flex flex-col">
@@ -1496,7 +1487,7 @@ export default function ActivityRegistrationForm({
                           rules={{
                             validate: (value) =>
                               value === true ||
-                              "Bạn phải đồng ý với cam kết này",
+                              t("youMustAgreeToThisCommitment"),
                           }}
                           render={({ field }) => (
                             <Checkbox
@@ -1533,7 +1524,7 @@ export default function ActivityRegistrationForm({
               disabled={isPending || active === false}
             >
               {/* <Send /> */}
-              {isPending ? "Đang xử lý..." : "Đăng ký tham gia"}
+              {isPending ? t("processing") : t("register")}
             </Button>
           </div>
         </div>

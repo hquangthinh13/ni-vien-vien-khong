@@ -1,3 +1,5 @@
+import { createAppTranslator } from "@/i18n/translator";
+import { blogMessages } from "@/features/blog/messages";
 ﻿import { fetchBlogs } from "@/features/blog/api/blog.api";
 import { getAppLocale } from "@/shared/lib/i18n";
 import { Metadata } from "next";
@@ -6,9 +8,10 @@ import PageShell from "@/shared/layout/PageShell";
 import PageHeader from "@/shared/layout/PageHeader";
 import AppBreadcrumb from "@/shared/layout/AppBreadcrumb";
 
-export const metadata: Metadata = {
-  title: "Chia sẻ",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getAppLocale();
+  return { title: createAppTranslator(locale, blogMessages)("blog") };
+}
 
 export default async function BlogPage({
   searchParams,
@@ -31,8 +34,8 @@ export default async function BlogPage({
 
   return (
     <PageShell>
-      <AppBreadcrumb locale={locale} items={[{ label: locale === "vi" ? "Chia sẻ" : "Blog" }]} />
-      <PageHeader title={locale === "vi" ? "Chia sẻ" : "Blog"} />
+      <AppBreadcrumb locale={locale} items={[{ label: createAppTranslator(locale, blogMessages)("blog") }]} />
+      <PageHeader title={createAppTranslator(locale, blogMessages)("blog")} />
       <BlogList
         key={currentPage}
         initialBlogs={initialBlogs}

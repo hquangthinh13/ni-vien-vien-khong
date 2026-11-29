@@ -1,5 +1,9 @@
 "use client";
 
+import { createAppTranslator } from "@/i18n/translator";
+import { calligraphyMessages } from "@/features/calligraphy/messages";
+import { useLocale } from "next-intl";
+import { normalizeLocale } from "@/types/locale";
 import Image from "next/image";
 import {
   Dialog,
@@ -28,6 +32,7 @@ export default function CalligraphyDialog({
   loading,
   onSelectRelated,
 }: CalligraphyDialogProps) {
+  const t = createAppTranslator(normalizeLocale(useLocale()), calligraphyMessages);
   const imageUrl = getImageUrl(calligraphy?.coverImage, "medium");
 
   return (
@@ -44,7 +49,7 @@ export default function CalligraphyDialog({
         {loading && !calligraphy ? (
           <div className="flex h-full items-center justify-center">
             <p className="text-sm text-muted-foreground animate-pulse">
-              Đang tải dữ liệu...
+              {t("loading")}
             </p>
           </div>
         ) : calligraphy ? (
@@ -54,7 +59,7 @@ export default function CalligraphyDialog({
                 <Zoom zoomMargin={0}>
                   <Image
                     src={imageUrl}
-                    alt={calligraphy.title || "Calligraphy Image"}
+                    alt={calligraphy.title || t("calligraphyImage")}
                     fill
                     className="object-contain p-4"
                     priority
@@ -74,7 +79,7 @@ export default function CalligraphyDialog({
                       {calligraphy.category}
                     </p>
                     <h2 className="text-2xl md:text-3xl text-secondary-foreground font-bold leading-tight">
-                      {calligraphy.title || "Chưa có tiêu đề"}
+                      {calligraphy.title || t("untitled")}
                     </h2>
                   </div>
 
@@ -86,7 +91,7 @@ export default function CalligraphyDialog({
 
                   <div className="pt-8 border-t">
                     <span className="text-xs uppercase font-mono font-bold tracking-wider text-muted-foreground block mb-4">
-                      Tác phẩm liên quan
+                      {t("relatedWorks")}
                     </span>
                     <div className="flex flex-wrap gap-2 pb-6">
                       {calligraphy.relatedCalligraphies &&
@@ -105,7 +110,7 @@ export default function CalligraphyDialog({
                         ))
                       ) : (
                         <p className="text-sm text-muted-foreground italic">
-                          Không có bài liên quan.
+                          {t("noRelatedWorks")}
                         </p>
                       )}
                     </div>
@@ -116,7 +121,7 @@ export default function CalligraphyDialog({
           </div>
         ) : (
           <div className="flex h-full items-center justify-center">
-            <p className="text-sm text-muted-foreground">Không có dữ liệu.</p>
+            <p className="text-sm text-muted-foreground">{t("noDataAvailable")}</p>
           </div>
         )}
       </DialogContent>

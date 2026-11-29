@@ -1,3 +1,5 @@
+import { createAppTranslator } from "@/i18n/translator";
+import { activityMessages } from "@/features/activity/messages";
 import ArchiveCategoryRail from "@/shared/layout/archive/ArchiveCategoryRail";
 import type { Locale } from "@/types/locale";
 
@@ -18,10 +20,10 @@ export default function CourseYearRail({
 
   return (
     <ArchiveCategoryRail
-      label={locale === "vi" ? "Năm tổ chức" : "Year"}
+      label={createAppTranslator(locale, activityMessages)("yearNamToChuc")}
       sticky={false}
       items={[
-        { value: "all", label: locale === "vi" ? "Tất cả các năm" : "All years" },
+        { value: "all", label: createAppTranslator(locale, activityMessages)("allYears") },
         ...sortedYears.map((year) => ({ value: String(year), label: String(year) })),
       ]}
       activeValue={currentYear ? String(currentYear) : "all"}

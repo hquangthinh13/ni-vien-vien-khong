@@ -1,9 +1,12 @@
-﻿"use client";
+"use client";
+
+import { createAppTranslator } from "@/i18n/translator";
+import { normalizeLocale } from "@/types/locale";
 
 import { useEffect, useState } from "react";
 import { ArrowUp } from "lucide-react";
 import QuestionDialogTrigger from "@/features/question/ui/QuestionDialogTrigger";
-import { useTranslations } from "next-intl";
+import { useLocale } from "next-intl";
 import { Button } from "@/shared/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/shared/ui/tooltip";
 import { animate } from "framer-motion";
@@ -12,7 +15,7 @@ const floatingButtonClass =
   "size-14 rounded-full shadow-md pointer-events-auto opacity-70 hover:opacity-100";
 
 const ScrollToTopButton = () => {
-  const t = useTranslations("FloatingActions");
+  const t = createAppTranslator(normalizeLocale(useLocale()));
   const [canScrollToTop, setCanScrollToTop] = useState(false);
   const scrollLabel = t("scrollToTop");
 

@@ -1,0 +1,26 @@
+import type { Locale } from "@/types/locale";
+
+export const linkedDocumentMessages = {
+  documentCount: { vi: "tài liệu", en: "{count, plural, one {document} other {documents}}" },
+  noDocumentsAvailableYet: { vi: "Hiện chưa có tài liệu.", en: "No documents available yet." },
+  openDocument: { vi: "Xem chi tiết tài liệu", en: "Open document" },
+  hoTongBooksTitle: { vi: "Sách Sơ Tổ Hộ Tông", en: "First Patriarch Books" },
+  hoTongBooksEyebrow: { vi: "Tủ sách Phật học", en: "Buddhist library" },
+  hoTongBooksDescription: { vi: "Tuyển tập trước tác và tư liệu về Sơ Tổ Hộ Tông.", en: "A collection of writings and materials about the First Patriarch." },
+  otherBooksTitle: { vi: "Danh mục sách khác", en: "Other Book Categories" },
+  otherBooksEyebrow: { vi: "Tủ sách tham khảo", en: "Reference library" },
+  otherBooksDescription: { vi: "Các đầu sách và tài liệu Phật học được tuyển chọn theo nhiều chủ đề.", en: "Selected Buddhist books and documents across diverse subjects." },
+  paliDocumentsTitle: { vi: "Tài liệu học Pali", en: "Pali Learning Materials" },
+  paliDocumentsEyebrow: { vi: "Ngôn ngữ kinh điển", en: "Canonical language" },
+  paliDocumentsDescription: { vi: "Tài liệu hỗ trợ học tập và nghiên cứu ngôn ngữ Pali.", en: "Resources for studying and researching the Pali language." },
+  vienMinhBooksTitle: { vi: "Sách Sư Ông Viên Minh", en: "Master Vien Minh Books" },
+  vienMinhBooksEyebrow: { vi: "Tủ sách tu học", en: "Practice library" },
+  vienMinhBooksDescription: { vi: "Tuyển tập sách và pháp học của Sư Ông Viên Minh.", en: "A collection of books and teachings by Master Vien Minh." },
+  abhidhammaTitle: { vi: "Tạng Vi Diệu Pháp", en: "Abhidhamma Texts" },
+  abhidhammaEyebrow: { vi: "Tam Tạng kinh điển", en: "Pali Canon" },
+  abhidhammaDescription: { vi: "Tư liệu nghiên cứu Vi Diệu Pháp trong truyền thống Theravāda.", en: "Abhidhamma study materials from the Theravāda tradition." },
+  suttaTitle: { vi: "Tạng Kinh", en: "Sutta Texts" },
+  suttaDescription: { vi: "Tuyển tập kinh văn và tài liệu hỗ trợ việc học, đọc và hành trì.", en: "Discourses and resources supporting study, reading, and practice." },
+  vinayaTitle: { vi: "Tạng Luật", en: "Vinaya Texts" },
+  vinayaDescription: { vi: "Kinh văn và tài liệu về giới luật, nếp sống và sự tu học.", en: "Texts on discipline, monastic life, and Buddhist practice." },
+} satisfies Record<string, Record<Locale, string>>;
