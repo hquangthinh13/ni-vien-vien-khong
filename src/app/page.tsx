@@ -3,7 +3,6 @@ import { Suspense } from "react";
 import { DEFAULT_BLUR_DATA_URL } from "@/shared/constants/image-placeholders";
 
 import { getAppLocale } from "@/shared/lib/i18n";
-import Navbar from "@/shared/layout/Navbar";
 import { fetchHomePage } from "@/features/homePage/api/homePage.api";
 import { fetchActivities } from "@/features/activity/api/activity.api";
 import { fetchVideo } from "@/features/video/api/video.api";
@@ -99,9 +98,7 @@ export default async function Home() {
   return (
     <main>
       <MotionWrapper>
-        <div className="flex flex-col lg:h-screen">
-          <Navbar />
-
+        <div>
           {/* Mobile */}
           <div className="lg:hidden">
             <Image
@@ -117,7 +114,7 @@ export default async function Home() {
           </div>
 
           {/* Desktop */}
-          <div className="hidden lg:block relative flex-1">
+          <div className="relative hidden lg:block lg:h-[calc(100vh_-_var(--desktop-navbar-height))]">
             <Image
               src={coverImage || "/placeholder.png"}
               alt="Cover image"

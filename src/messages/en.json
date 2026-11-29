@@ -71,8 +71,11 @@
       "trigger": "Home",
       "href": "/"
     },
-    "menu": "Menu",
-    "questionCta": "Ask a Question"
+    "menu": "Menu"
+  },
+  "FloatingActions": {
+    "question": "Ask a Question",
+    "scrollToTop": "Scroll to top"
   },
   "Footer": {
     "contact": "Contact Us",

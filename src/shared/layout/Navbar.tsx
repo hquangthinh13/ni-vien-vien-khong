@@ -5,7 +5,7 @@ import Image from "next/image";
 import { cn } from "../lib/utils";
 import Link from "next/link";
 import { Button } from "@/shared/ui/button";
-import { Menu, MessageCircleQuestion } from "lucide-react";
+import { Menu } from "lucide-react";
 
 import {
   Sheet,
@@ -23,8 +23,13 @@ export default function Navbar({ className }: { className?: string }) {
   const menuConfig = useMenuConfig();
 
   return (
-    <div className={cn("sticky top-0 z-50 border-b bg-card", className)}>
-      <div className="mx-auto max-w-7xl px-4 py-2 grid grid-cols-3 items-center">
+    <div
+      className={cn(
+        "sticky top-0 z-50 shrink-0 border-b bg-card lg:h-(--desktop-navbar-height)",
+        className,
+      )}
+    >
+      <div className="mx-auto max-w-7xl px-4 py-2 grid grid-cols-3 items-center lg:h-full">
         <Link className="flex mr-auto" href="/">
           <Image
             src={logo}
@@ -38,19 +43,6 @@ export default function Navbar({ className }: { className?: string }) {
           <DesktopNavigationMenu menuData={menuConfig} />
         </div>
         <div className="flex items-center gap-2 justify-end">
-          <Button
-            asChild
-            variant="ghost"
-            className="hover:bg-accent/0"
-          >
-            <Link
-              href="/library/question#question-form"
-              aria-label={t("questionCta")}
-            >
-              <MessageCircleQuestion data-icon="inline-start" />
-              <span className="hidden sm:inline">{t("questionCta")}</span>
-            </Link>
-          </Button>
           <Sheet>
             <SheetTrigger asChild>
               <Button

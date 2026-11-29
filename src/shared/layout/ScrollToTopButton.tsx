@@ -1,10 +1,17 @@
 ﻿"use client";
 
 import { useEffect, useState } from "react";
-import { ArrowUp } from "lucide-react";
+import { ArrowUp, MessageCircleQuestion } from "lucide-react";
+import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { Button } from "@/shared/ui/button";
 import { animate } from "framer-motion";
+
+const floatingButtonClass =
+  "rounded-full h-16 w-16 shadow-md cursor-pointer pointer-events-auto opacity-70 hover:opacity-100";
+
 const ScrollToTopButton = () => {
+  const t = useTranslations("FloatingActions");
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -27,20 +34,33 @@ const ScrollToTopButton = () => {
     });
   };
 
-  if (!visible) return null;
-
   return (
-    <div className=" fixed bottom-0 left-1/2 -translate-x-1/2 z-100 w-full pointer-events-none">
-      <div className="mx-auto pb-4 px-4 flex items-center justify-end">
+    <div className="fixed bottom-4 right-4 z-100 flex flex-col gap-2 pointer-events-none">
+      <Button
+        asChild
+        size="icon-lg"
+        className={floatingButtonClass}
+        variant="outline"
+      >
+        <Link
+          href="/library/question#question-form"
+          aria-label={t("question")}
+          title={t("question")}
+        >
+          <MessageCircleQuestion aria-hidden="true" />
+        </Link>
+      </Button>
+      {visible && (
         <Button
           size="icon-lg"
-          className="rounded-full h-16 w-16 shadow-md cursor-pointer pointer-events-auto opacity-70 hover:opacity-100"
+          className={floatingButtonClass}
           variant="outline"
+          aria-label={t("scrollToTop")}
           onClick={scrollToTop}
         >
-          <ArrowUp />
+          <ArrowUp aria-hidden="true" />
         </Button>
-      </div>
+      )}
     </div>
   );
 };

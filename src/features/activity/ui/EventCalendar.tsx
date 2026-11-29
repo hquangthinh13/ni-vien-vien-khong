@@ -70,9 +70,6 @@ export default function EventCalendar({ locale }: { locale: Locale }) {
   const [activitiesByMonth, setActivitiesByMonth] = React.useState<
     Partial<Record<MonthKey, Activity[]>>
   >({});
-  const [loadingByMonth, setLoadingByMonth] = React.useState<
-    Partial<Record<MonthKey, boolean>>
-  >({});
   const [errorByMonth, setErrorByMonth] = React.useState<
     Partial<Record<MonthKey, string | null>>
   >({});
@@ -99,7 +96,6 @@ export default function EventCalendar({ locale }: { locale: Locale }) {
   const activities = React.useMemo<Activity[]>(() => {
     return activitiesByMonth[monthKey] ?? [];
   }, [activitiesByMonth, monthKey]);
-  const isLoading = Boolean(loadingByMonth[monthKey]);
   const error = errorByMonth[monthKey] ?? null;
 
   React.useEffect(() => {
@@ -110,7 +106,6 @@ export default function EventCalendar({ locale }: { locale: Locale }) {
     const controller = new AbortController();
     inflightRef.current = controller;
 
-    setLoadingByMonth((prev) => ({ ...prev, [monthKey]: true }));
     setErrorByMonth((prev) => ({ ...prev, [monthKey]: null }));
 
     const year = visibleMonth.getFullYear();
@@ -131,9 +126,6 @@ export default function EventCalendar({ locale }: { locale: Locale }) {
         const message =
           e instanceof Error ? e.message : "Failed to load activities";
         setErrorByMonth((prev) => ({ ...prev, [monthKey]: message }));
-      })
-      .finally(() => {
-        setLoadingByMonth((prev) => ({ ...prev, [monthKey]: false }));
       });
     // console.log("Fetching activities for", year, month);
     return () => {
@@ -212,17 +204,8 @@ export default function EventCalendar({ locale }: { locale: Locale }) {
             side={isLargeScreen ? "right" : "bottom"}
           >
             <div className="space-y-3">
-              {(isLoading || error) && (
-                <div className="text-xs">
-                  {isLoading ? (
-                    <p className="text-muted-foreground italic">
-                      {locale === "vi"
-                        ? "Đang tải lịch tháng…"
-                        : "The calendar is loading…"}
-                    </p>
-                  ) : null}
-                  {error ? <p className="text-destructive">{error}</p> : null}
-                </div>
+              {error && (
+                <p className="text-xs text-destructive">{error}</p>
               )}
 
               <div className="flex flex-col gap-2">

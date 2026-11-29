@@ -74,8 +74,11 @@
       "trigger": "Trang chủ",
       "href": "/"
     },
-    "menu": "Mục lục",
-    "questionCta": "Gửi câu hỏi"
+    "menu": "Mục lục"
+  },
+  "FloatingActions": {
+    "question": "Đặt câu hỏi",
+    "scrollToTop": "Cuộn lên đầu trang"
   },
   "Footer": {
     "contact": "Liên hệ",

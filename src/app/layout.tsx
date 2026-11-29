@@ -21,7 +21,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@vercel/analytics/next";
 import { getAppLocale } from "@/shared/lib/i18n";
 import SmoothScrollProvider from "@/shared/motion/SmoothScrollProvider";
-import NavbarLayout from "@/shared/layout/NavbarLayout";
+import Navbar from "@/shared/layout/Navbar";
 
 const fontMono = IBM_Plex_Sans({
   subsets: ["latin"],
@@ -130,9 +130,9 @@ export default async function RootLayout({
       lang={locale}
       className={`${fontMono.variable} ${oswald.variable} ${montserrat.variable} ${merriweather.variable} ${merriweatherSans.variable} ${styleScript.variable} antialiased`}
     >
-      <body className="min-h-screen flex flex-col bg-background">
+      <body className="min-h-screen flex flex-col bg-background [--desktop-navbar-height:calc(3.5rem_+_1px)]">
         <NextIntlClientProvider>
-          <NavbarLayout /> <ScrollToTopButton />
+          <Navbar /> <ScrollToTopButton />
           <ScrollProgress className="h-1" />
           <main className="flex-1">{children}</main>{" "}
           <Toaster position="top-right" richColors /> <SpeedInsights />{" "}

@@ -130,9 +130,6 @@ export default function ActivityCalendarDashboard({
   const [activitiesByMonth, setActivitiesByMonth] = React.useState<
     Partial<Record<MonthKey, Activity[]>>
   >({});
-  const [loadingByMonth, setLoadingByMonth] = React.useState<
-    Partial<Record<MonthKey, boolean>>
-  >({});
   const [errorByMonth, setErrorByMonth] = React.useState<
     Partial<Record<MonthKey, string | null>>
   >({});
@@ -155,7 +152,6 @@ export default function ActivityCalendarDashboard({
     () => activitiesByMonth[monthKey] ?? [],
     [activitiesByMonth, monthKey],
   );
-  const isLoading = Boolean(loadingByMonth[monthKey]);
   const error = errorByMonth[monthKey] ?? null;
 
   React.useEffect(() => {
@@ -163,7 +159,6 @@ export default function ActivityCalendarDashboard({
     const controller = new AbortController();
     inflightRef.current = controller;
 
-    setLoadingByMonth((prev) => ({ ...prev, [monthKey]: true }));
     setErrorByMonth((prev) => ({ ...prev, [monthKey]: null }));
 
     const year = visibleMonth.getFullYear();
@@ -187,9 +182,6 @@ export default function ActivityCalendarDashboard({
               ? "Không thể tải lịch tháng"
               : "Failed to load month schedule";
         setErrorByMonth((prev) => ({ ...prev, [monthKey]: message }));
-      })
-      .finally(() => {
-        setLoadingByMonth((prev) => ({ ...prev, [monthKey]: false }));
       });
 
     return () => {
@@ -407,13 +399,6 @@ export default function ActivityCalendarDashboard({
             })}
           </div>
 
-          {isLoading ? (
-            <p className="mt-3 text-xs italic text-muted-foreground">
-              {locale === "vi"
-                ? "Đang tải lịch tháng..."
-                : "Loading month schedule..."}
-            </p>
-          ) : null}
           {error ? (
             <p className="mt-3 text-xs text-destructive">{error}</p>
           ) : null}
