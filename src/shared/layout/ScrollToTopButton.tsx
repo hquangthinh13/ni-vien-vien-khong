@@ -1,8 +1,8 @@
 ﻿"use client";
 
 import { useEffect, useState } from "react";
-import { ArrowUp, MessageCircleQuestion } from "lucide-react";
-import Link from "next/link";
+import { ArrowUp } from "lucide-react";
+import QuestionDialogTrigger from "@/features/question/ui/QuestionDialogTrigger";
 import { useTranslations } from "next-intl";
 import { Button } from "@/shared/ui/button";
 import { animate } from "framer-motion";
@@ -35,21 +35,8 @@ const ScrollToTopButton = () => {
   };
 
   return (
-    <div className="fixed bottom-4 right-4 z-100 flex flex-col gap-2 pointer-events-none">
-      <Button
-        asChild
-        size="icon-lg"
-        className={floatingButtonClass}
-        variant="outline"
-      >
-        <Link
-          href="/library/question#question-form"
-          aria-label={t("question")}
-          title={t("question")}
-        >
-          <MessageCircleQuestion aria-hidden="true" />
-        </Link>
-      </Button>
+    <div className="fixed bottom-4 right-4 z-40 flex flex-col gap-2 pointer-events-none">
+      <QuestionDialogTrigger className={floatingButtonClass} />
       {visible && (
         <Button
           size="icon-lg"

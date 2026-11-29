@@ -1,51 +1,34 @@
 "use client";
 
-import { useState } from "react";
-import dynamic from "next/dynamic";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useTranslations } from "next-intl";
+import { useOptimistic, useTransition } from "react";
+import { useRouter } from "next/navigation";
+import { useLocale, useTranslations } from "next-intl";
 import { Icon } from "@iconify/react";
 import { Button } from "@/shared/ui/button";
 import { cn } from "@/shared/lib/utils";
-import { normalizeLocale, SUPPORTED_LOCALES, type Locale } from "@/types/locale";
+import { normalizeLocale, SUPPORTED_LOCALES } from "@/types/locale";
 
 interface LanguageSwitcherProps {
   className?: string;
 }
 
-function getLocaleFromCookie(): Locale {
-  if (typeof document === "undefined") return normalizeLocale(undefined);
-
-  const locale = document.cookie
-    .split("; ")
-    .find((row) => row.startsWith("locale="))
-    ?.split("=")[1];
-
-  return normalizeLocale(locale);
-}
-
-function LanguageSwitcherComponent({ className }: LanguageSwitcherProps) {
+export function LanguageSwitcher({ className }: LanguageSwitcherProps) {
   const router = useRouter();
-  const pathname = usePathname();
-  const searchParams = useSearchParams();
   const t = useTranslations("Footer");
-  const [currentLocale, setCurrentLocale] = useState<Locale>(() =>
-    getLocaleFromCookie(),
-  );
+  const locale = normalizeLocale(useLocale());
+  const [currentLocale, setOptimisticLocale] = useOptimistic(locale);
+  const [isPending, startTransition] = useTransition();
 
   const toggleLanguage = () => {
     const currentIndex = SUPPORTED_LOCALES.indexOf(currentLocale);
     const newLocale =
       SUPPORTED_LOCALES[(currentIndex + 1) % SUPPORTED_LOCALES.length];
-    const query = searchParams.toString();
-    const hash = window.location.hash;
-    const destination = `${pathname}${query ? `?${query}` : ""}${hash}`;
-
     document.cookie = `locale=${newLocale}; path=/; max-age=31536000; samesite=lax`;
 
-    setCurrentLocale(newLocale);
-    router.replace(destination, { scroll: false });
-    router.refresh();
+    startTransition(() => {
+      setOptimisticLocale(newLocale);
+      router.refresh();
+    });
   };
 
   const languageLabel =
@@ -57,6 +40,8 @@ function LanguageSwitcherComponent({ className }: LanguageSwitcherProps) {
       variant="ghost"
       size="sm"
       onClick={toggleLanguage}
+      disabled={isPending}
+      aria-busy={isPending}
       aria-label={`${t("language")}: ${languageLabel}`}
       className={cn(
         "hover:bg-accent/0 px-0 text-xs",
@@ -71,23 +56,4 @@ function LanguageSwitcherComponent({ className }: LanguageSwitcherProps) {
   );
 }
 
-const LanguageSwitcher = dynamic<LanguageSwitcherProps>(
-  () => Promise.resolve(LanguageSwitcherComponent),
-  {
-    ssr: false,
-    loading: () => (
-      <Button
-        type="button"
-        variant="ghost"
-        size="sm"
-        disabled
-        className="h-8 min-w-24 border border-border/80 bg-background/50"
-      >
-        ...
-      </Button>
-    ),
-  },
-);
-
-export { LanguageSwitcher };
-export default LanguageSwitcherComponent;
+export default LanguageSwitcher;
