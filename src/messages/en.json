@@ -48,12 +48,12 @@
         }
       },
       "items": [
-        { "title": "Insights", "href": "/library/blog" },
-        { "title": "Dharma Talks", "href": "/library/video" },
-        { "title": "Rituals & Ceremonies", "href": "/library/ritual" },
-        { "title": "Calligraphy & Art", "href": "/library/calligraphy" },
-        { "title": "Zen Poetry", "href": "/library/poem" },
-        { "title": "Dharma Q&A", "href": "/library/question" }
+        { "title": "Insights", "href": "/blog" },
+        { "title": "Dharma Talks", "href": "/video" },
+        { "title": "Rituals & Ceremonies", "href": "/ritual" },
+        { "title": "Calligraphy & Art", "href": "/calligraphy" },
+        { "title": "Zen Poetry", "href": "/poem" },
+        { "title": "Dharma Q&A", "href": "/question" }
       ]
     },
     "visit": {

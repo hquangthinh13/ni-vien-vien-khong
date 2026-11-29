@@ -2,7 +2,6 @@
 import {
   BookOpen,
   CalendarDays,
-  Images,
   MessageCircleQuestion,
 } from "lucide-react";
 import type { Locale } from "@/types/locale";
@@ -17,7 +16,7 @@ const HomeQuickLinks = ({ locale }: HomeQuickLinksProps) => {
       title: locale === "vi" ? "Pháp thoại" : "Dharma Talks",
       description:
         locale === "vi" ? "Nghe bài giảng Phật pháp" : "Listen to teachings",
-      href: "/library/video",
+      href: "/video",
       Icon: BookOpen,
     },
     {
@@ -28,19 +27,10 @@ const HomeQuickLinks = ({ locale }: HomeQuickLinksProps) => {
       Icon: CalendarDays,
     },
     {
-      title: locale === "vi" ? "Thư viện" : "Library",
-      description:
-        locale === "vi"
-          ? "Hình ảnh, video, tư liệu"
-          : "Images, videos & resources",
-      href: "/library",
-      Icon: Images,
-    },
-    {
       title: locale === "vi" ? "Vấn đáp Phật pháp" : "Buddhist Q&A",
       description:
         locale === "vi" ? "Gửi câu hỏi, đọc giải đáp" : "Ask & read answers",
-      href: "/library/question",
+      href: "/question",
       Icon: MessageCircleQuestion,
     },
   ];

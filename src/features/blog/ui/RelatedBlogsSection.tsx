@@ -17,7 +17,7 @@ export default function RelatedBlogsSection({
       locale={locale}
       items={blogs.map((item) => ({
         key: item.documentId,
-        href: `/library/blog/${item.slug}-${item.documentId}`,
+        href: `/blog/${item.slug}-${item.documentId}`,
         title: item.title,
         date: item.publishedAt,
       }))}

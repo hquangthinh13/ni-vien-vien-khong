@@ -38,10 +38,6 @@ export default async function PoemListPage({
       <AppBreadcrumb
         locale={locale}
         items={[
-          {
-            label: locale === "vi" ? "Thư viện" : "Library",
-            href: "/library",
-          },
           { label: locale === "vi" ? "Thơ thiền" : "Poems" },
         ]}
       />

@@ -57,7 +57,7 @@ export default function RitualArchiveList({
             locale={locale}
             items={rituals.map((ritual) => ({
               key: ritual.documentId,
-              href: `/library/ritual/${ritual.documentId}`,
+              href: `/ritual/${ritual.documentId}`,
               title: ritual.title,
               date: ritual.publishedAt || ritual.createdAt,
               meta: locale === "vi" ? "Nghi thức" : "Ritual",

@@ -19,7 +19,7 @@ export default function RelatedVideosSection({
       locale={locale}
       items={videos.map((item) => ({
         key: item.documentId,
-        href: `/library/video/${item.documentId}`,
+        href: `/video/${item.documentId}`,
         title: item.title,
         date: item.publishedAt || item.createdAt,
       }))}

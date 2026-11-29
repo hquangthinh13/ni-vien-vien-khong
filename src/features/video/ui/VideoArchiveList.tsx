@@ -59,7 +59,7 @@ export default function VideoArchiveList({
                 locale={locale}
                 item={{
                   key: video.documentId,
-                  href: `/library/video/${video.documentId}`,
+                  href: `/video/${video.documentId}`,
                   title: video.title,
                   imageUrl: getImageUrl(video.coverImage, "medium"),
                   imageAlt: video.coverImage?.alternativeText || video.title,

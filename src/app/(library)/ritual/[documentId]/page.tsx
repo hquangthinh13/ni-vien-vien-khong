@@ -93,10 +93,9 @@ export default async function RitualPage({ params }: Props) {
     <DetailArticleLayout
       locale={locale}
       breadcrumbItems={[
-        { label: locale === "vi" ? "Thư viện" : "Library", href: "/library" },
         {
           label: locale === "vi" ? "Nghi thức nghi lễ" : "Rituals",
-          href: "/library/ritual",
+          href: "/ritual",
         },
         { label: data.title },
       ]}
@@ -120,7 +119,7 @@ export default async function RitualPage({ params }: Props) {
       }
       share={{
         title: data.title,
-        url: `/library/ritual/${data.documentId}`,
+        url: `/ritual/${data.documentId}`,
       }}
       sidebar={
         <RelatedRitualsSection locale={locale} rituals={mergedRelatedRituals} />

@@ -23,7 +23,7 @@ export default function PoemArchiveCard({
       variant={variant}
       item={{
         key: poem.documentId,
-        href: `/library/poem/${poem.documentId}`,
+        href: `/poem/${poem.documentId}`,
         title: poem.title,
         imageUrl: getImageUrl(poem.coverImage, "medium"),
         imageAlt: poem.coverImage?.alternativeText || poem.title,

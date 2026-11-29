@@ -43,10 +43,6 @@ export default async function QuestionListPage({
         locale={locale}
         items={[
           {
-            label: locale === "vi" ? "Thư viện" : "Library",
-            href: "/library",
-          },
-          {
             label:
               locale === "vi" ? "Vấn đáp Phật pháp" : "Buddhist Q&A",
           },

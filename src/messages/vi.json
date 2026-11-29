@@ -51,12 +51,12 @@
         }
       },
       "items": [
-        { "title": "Chia sẻ", "href": "/library/blog" },
-        { "title": "Pháp thoại", "href": "/library/video" },
-        { "title": "Nghi thức nghi lễ", "href": "/library/ritual" },
-        { "title": "Thư pháp thư họa", "href": "/library/calligraphy" },
-        { "title": "Thơ thiền", "href": "/library/poem" },
-        { "title": "Vấn đáp Phật pháp", "href": "/library/question" }
+        { "title": "Chia sẻ", "href": "/blog" },
+        { "title": "Pháp thoại", "href": "/video" },
+        { "title": "Nghi thức nghi lễ", "href": "/ritual" },
+        { "title": "Thư pháp thư họa", "href": "/calligraphy" },
+        { "title": "Thơ thiền", "href": "/poem" },
+        { "title": "Vấn đáp Phật pháp", "href": "/question" }
       ]
     },
     "visit": {

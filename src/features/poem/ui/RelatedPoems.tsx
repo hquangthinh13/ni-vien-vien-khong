@@ -16,7 +16,7 @@ export default function RelatedPoems({ poems, locale }: RelatedPoemsProps) {
       locale={localeToUse}
       items={poems.map((item) => ({
         key: item.documentId,
-        href: `/library/poem/${item.documentId}`,
+        href: `/poem/${item.documentId}`,
         title: item.title,
         date: item.publishedAt,
       }))}

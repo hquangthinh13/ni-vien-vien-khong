@@ -40,25 +40,25 @@ export default function useMenuConfig(): MenuItem[] {
         // Mục: Tam tạng kinh điển (Submenu level 2)
         {
           title: t("library.sections.scriptures.title"),
-          // href: "/library/scriptures",
+          // href: "/scriptures",
           items: [
             // Nhánh Tiếng Việt (Submenu level 3)
             {
               title: t("library.sections.scriptures.vietnamese.title"),
-              // href: "/library/scriptures/vi",
+              // href: "/scriptures/vi",
 
               items: [
                 {
                   title: t("library.sections.scriptures.vietnamese.sutta"),
-                  href: "/library/scriptures/sutta",
+                  href: "/scriptures/sutta",
                 },
                 {
                   title: t("library.sections.scriptures.vietnamese.vinaya"),
-                  href: "/library/scriptures/vinaya",
+                  href: "/scriptures/vinaya",
                 },
                 {
                   title: t("library.sections.scriptures.vietnamese.abhidhamma"),
-                  href: "/library/scriptures/abhidhamma",
+                  href: "/scriptures/abhidhamma",
                 },
               ],
             },
@@ -76,19 +76,19 @@ export default function useMenuConfig(): MenuItem[] {
           items: [
             {
               title: t("library.sections.books.author1"),
-              href: "/library/book/first-patriarch",
+              href: "/book/first-patriarch",
             },
             {
               title: t("library.sections.books.author2"),
-              href: "/library/book/vien-minh",
+              href: "/book/vien-minh",
             },
             {
               title: t("library.sections.books.pali"),
-              href: "/library/book/pali-docs",
+              href: "/book/pali-docs",
             },
             {
               title: t("library.sections.books.others"),
-              href: "/library/book/others",
+              href: "/book/others",
             },
           ],
         },

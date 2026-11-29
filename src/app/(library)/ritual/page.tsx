@@ -35,7 +35,7 @@ export default async function RitualListPage({
 
   return (
     <PageShell>
-      <AppBreadcrumb locale={locale} items={[{ label: locale === "vi" ? "Thư viện" : "Library" }, { label: locale === "vi" ? "Nghi thức nghi lễ" : "Rituals and Ceremonies" }]} />
+      <AppBreadcrumb locale={locale} items={[{ label: locale === "vi" ? "Nghi thức nghi lễ" : "Rituals and Ceremonies" }]} />
       <PageHeader
         title={locale === "vi" ? "Nghi thức nghi lễ" : "Rituals and Ceremonies"}
         className="mb-10"

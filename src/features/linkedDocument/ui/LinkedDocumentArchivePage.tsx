@@ -47,10 +47,6 @@ export default async function LinkedDocumentArchivePage({
       <AppBreadcrumb
         locale={locale}
         items={[
-          {
-            label: locale === "vi" ? "Thư viện" : "Library",
-            href: "/library",
-          },
           { label: title },
         ]}
       />

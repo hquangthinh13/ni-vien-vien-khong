@@ -35,7 +35,7 @@ export default async function VideoListPage({
 
   return (
     <PageShell>
-      <AppBreadcrumb locale={locale} items={[{ label: locale === "vi" ? "Thư viện" : "Library" }, { label: locale === "vi" ? "Pháp thoại" : "Dharma Talks" }]} />
+      <AppBreadcrumb locale={locale} items={[{ label: locale === "vi" ? "Pháp thoại" : "Dharma Talks" }]} />
       <PageHeader
         title={locale === "vi" ? "Pháp thoại" : "Dharma Talks"}
         className="mb-10"

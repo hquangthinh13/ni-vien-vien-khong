@@ -18,7 +18,7 @@ const VideoCard = ({ video, locale, isLastMobile = false }: VideoProps) => {
   const imageSrc = getImageUrl(coverImage, "thumbnail") || "/placeholder.png";
 
   return (
-    <Link href={`/library/video/${documentId}`} className="group block">
+    <Link href={`/video/${documentId}`} className="group block">
       <div
         className={`flex min-w-0 flex-col gap-2 lg:hidden ${isLastMobile ? "" : ""}`}
       >

@@ -23,7 +23,7 @@ export default function HomeVideoEditorialSection({
     <section>
       <HomeSectionHeader
         title={locale === "vi" ? "Pháp thoại" : "Dharma Talks"}
-        href="/library/video"
+        href="/video"
         locale={locale}
       />
 
@@ -36,7 +36,7 @@ export default function HomeVideoEditorialSection({
           return (
             <Link
               key={video.documentId}
-              href={`/library/video/${video.documentId}`}
+              href={`/video/${video.documentId}`}
               className="group block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4"
             >
               <article>

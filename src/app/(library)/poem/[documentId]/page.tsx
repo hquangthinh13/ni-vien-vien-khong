@@ -92,10 +92,9 @@ export default async function PoemPage({ params }: Props) {
     <DetailArticleLayout
       locale={locale}
       breadcrumbItems={[
-        { label: locale === "vi" ? "Thư viện" : "Library", href: "/library" },
         {
           label: locale === "vi" ? "Thơ thiền" : "Poems",
-          href: "/library/poem",
+          href: "/poem",
         },
         { label: data.title },
       ]}
@@ -114,7 +113,7 @@ export default async function PoemPage({ params }: Props) {
       }
       share={{
         title: data.title,
-        url: `/library/poem/${data.documentId}`,
+        url: `/poem/${data.documentId}`,
       }}
       sidebar={<RelatedPoems locale={locale} poems={mergedRelatedPoems} />}
     />

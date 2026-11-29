@@ -49,7 +49,7 @@ export default function BlogList({
       variant={variant}
       item={{
         key: blog.documentId,
-        href: `/library/blog/${blog.slug}-${blog.documentId}`,
+        href: `/blog/${blog.slug}-${blog.documentId}`,
         title: blog.title,
         imageUrl: getImageUrl(blog.coverImage, "medium"),
         imageAlt: blog.coverImage?.alternativeText || blog.title,

@@ -117,13 +117,13 @@ const Footer = async () => {
 								{t("highlight-01")}{" "}
 							</Link>
 							<Link
-								href="/library/blog"
+								href="/blog"
 								className="hover:text-primary transition-colors"
 							>
 								{t("highlight-02")}{" "}
 							</Link>
 							<Link
-								href="/library/calligraphy"
+								href="/calligraphy"
 								className="hover:text-primary transition-colors"
 							>
 								{t("highlight-03")}{" "}
@@ -135,13 +135,13 @@ const Footer = async () => {
 								{t("highlight-04")}{" "}
 							</Link>
 							<Link
-								href="/library/video"
+								href="/video"
 								className="hover:text-primary transition-colors"
 							>
 								{t("highlight-05")}{" "}
 							</Link>
 							<Link
-								href="/library/question"
+								href="/question"
 								className="hover:text-primary transition-colors"
 							>
 								{t("highlight-06")}{" "}

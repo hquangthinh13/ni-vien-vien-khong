@@ -12,7 +12,7 @@ const RitualCard = ({ doc }: RitualProps) => {
   const { title, documentId } = doc;
 
   return (
-    <Link href={`/library/ritual/${documentId}`} className="block group">
+    <Link href={`/ritual/${documentId}`} className="block group">
       <div className="flex items-center gap-3 p-3 bg-white border border-border rounded-lg hover:border-primary/50 hover:bg-orange-50/30 transition-all duration-200 shadow-sm hover:shadow-md">
         <div className="shrink-0 w-8 h-8 flex items-center justify-center rounded-full bg-primary/10 text-primary group-hover:bg-primary group-hover:text-white transition-colors">
           <ScrollText size={16} />

@@ -21,7 +21,7 @@ export default function RelatedRitualsSection({
       locale={localeToUse}
       items={rituals.map((item) => ({
         key: item.documentId,
-        href: `/library/ritual/${item.documentId}`,
+        href: `/ritual/${item.documentId}`,
         title: item.title,
         date: item.publishedAt,
       }))}

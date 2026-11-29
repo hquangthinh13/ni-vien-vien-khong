@@ -95,10 +95,9 @@ export default async function ActivityPage({ params }: Props) {
     <DetailArticleLayout
       locale={locale}
       breadcrumbItems={[
-        { label: locale === "vi" ? "Thư viện" : "Library", href: "/library" },
         {
           label: locale === "vi" ? "Chia sẻ" : "Blog",
-          href: "/library/blog",
+          href: "/blog",
         },
         { label: data.title },
       ]}
@@ -122,7 +121,7 @@ export default async function ActivityPage({ params }: Props) {
       }
       share={{
         title: data.title,
-        url: `/library/blog/${data.slug}-${data.documentId}`,
+        url: `/blog/${data.slug}-${data.documentId}`,
       }}
       sidebar={<RelatedBlogsSection blogs={relatedBlogs} locale={locale} />}
     />

@@ -43,6 +43,12 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source:
+          "/library/:section(blog|book|calligraphy|poem|question|ritual|scriptures|video)/:path*",
+        destination: "/:section/:path*",
+        permanent: true,
+      },
+      {
         source: "/wp-sitemap.xml",
         destination: "/",
         permanent: true,

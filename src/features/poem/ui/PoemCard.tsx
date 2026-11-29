@@ -15,7 +15,7 @@ const PoemCard = ({ poem }: PoemCardProps) => {
   const { documentId, title, coverImage } = poem;
   const imageUrl = getImageUrl(coverImage, "medium");
   return (
-    <Link href={`/library/poem/${documentId}`}>
+    <Link href={`/poem/${documentId}`}>
       <Card className="rounded-none mx-auto w-full h-full flex flex-col py-0 gap-0 hover:shadow-lg transition overflow-hidden delay-150 duration-300 ease-in-out">
         <CardContent className="flex flex-1 flex-col p-4 gap-6 justify-between">
           <h3 className="text-md font-semibold text-center text-foreground leading-tight">

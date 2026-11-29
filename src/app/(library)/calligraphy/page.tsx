@@ -41,7 +41,7 @@ export default async function CaligraphyPage({
 
   return (
     <PageShell>
-      <AppBreadcrumb locale={locale} items={[{ label: locale === "vi" ? "Thư viện" : "Library" }, { label: locale === "vi" ? "Thư pháp thư họa" : "Calligraphy" }]} />
+      <AppBreadcrumb locale={locale} items={[{ label: locale === "vi" ? "Thư pháp thư họa" : "Calligraphy" }]} />
       <PageHeader
         title={locale === "vi" ? "Thư pháp thư họa" : "Calligraphy"}
         className="mb-10"

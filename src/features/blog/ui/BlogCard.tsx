@@ -16,7 +16,7 @@ const BlogCard = ({ blog, locale }: BlogCardProps) => {
     blog;
 
   return (
-    <Link href={`/library/blog/${slug}-${documentId}`}>
+    <Link href={`/blog/${slug}-${documentId}`}>
       <div className="group flex flex-col h-full gap-4">
         <div className="relative aspect-video w-full shrink-0 overflow-hidden self-start rounded-lg">
           {(() => {

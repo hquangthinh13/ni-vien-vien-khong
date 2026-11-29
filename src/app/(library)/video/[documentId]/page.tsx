@@ -48,7 +48,7 @@ export async function generateMetadata(
       openGraph: {
         title: data.title,
         description: data.description,
-        url: `/library/video/${data.documentId}`,
+        url: `/video/${data.documentId}`,
         images: ogImage
           ? [
               {
@@ -68,7 +68,7 @@ export async function generateMetadata(
         images: ogImage ? [ogImage] : ["/placeholder.png"],
       },
       alternates: {
-        canonical: `/library/video/${data.documentId}`,
+        canonical: `/video/${data.documentId}`,
       },
     };
   } catch {
@@ -115,10 +115,9 @@ export default async function VideoPage({ params }: Props) {
     <DetailArticleLayout
       locale={locale}
       breadcrumbItems={[
-        { label: locale === "vi" ? "Thư viện" : "Library", href: "/library" },
         {
           label: locale === "vi" ? "Pháp thoại" : "Dharma Talks",
-          href: "/library/video",
+          href: "/video",
         },
         { label: data.title },
       ]}
@@ -144,7 +143,7 @@ export default async function VideoPage({ params }: Props) {
       }
       share={{
         title: data.title,
-        url: `/library/video/${data.documentId}`,
+        url: `/video/${data.documentId}`,
       }}
       supplementary={
         <DetailVideoAccordion
