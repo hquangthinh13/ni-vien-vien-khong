@@ -3,14 +3,15 @@
 import { useState } from "react";
 import type { CourseCategory } from "@/types/categories";
 import type { Locale } from "@/types/locale";
-import { Button } from "@/shared/ui/button";
 import ArchiveFilterSheet from "@/shared/layout/archive/ArchiveFilterSheet";
+import CourseYearRail from "./CourseYearRail";
 import CourseCategoryRail, {
   getCourseCategoryLabel,
 } from "./CourseCategoryRail";
 
 interface CourseFilterSheetProps {
   activeCategory: CourseCategory;
+  availableCategories: CourseCategory[];
   currentYear?: number;
   years: number[];
   locale: Locale;
@@ -21,6 +22,7 @@ interface CourseFilterSheetProps {
 
 export default function CourseFilterSheet({
   activeCategory,
+  availableCategories,
   currentYear,
   years,
   locale,
@@ -29,7 +31,10 @@ export default function CourseFilterSheet({
   onYearSelect,
 }: CourseFilterSheetProps) {
   const [open, setOpen] = useState(false);
-  const sortedYears = [...new Set(years)].sort((a, b) => b - a);
+  const showCategories = availableCategories.length > 1;
+  const showYears = years.length > 0 || Boolean(currentYear);
+  if (!showCategories && !showYears) return null;
+
   const selectCategory = (category: CourseCategory) => {
     onCategorySelect(category);
     setOpen(false);
@@ -71,38 +76,24 @@ export default function CourseFilterSheet({
       }
     >
       <div className="flex flex-col gap-8">
-        <CourseCategoryRail
-          activeCategory={activeCategory}
-          locale={locale}
-          total={total}
-          onSelect={selectCategory}
-          compact
-        />
-        <section>
-          <h3 className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
-            {locale === "vi" ? "Năm tổ chức" : "Year"}
-          </h3>
-          <div className="grid grid-cols-3 gap-2">
-            <Button
-              type="button"
-              variant={!currentYear ? "default" : "outline"}
-              onClick={() => selectYear(undefined)}
-            >
-              {locale === "vi" ? "Tất cả" : "All"}
-            </Button>
-            {sortedYears.map((year) => (
-              <Button
-                key={year}
-                type="button"
-                variant={currentYear === year ? "default" : "outline"}
-                onClick={() => selectYear(year)}
-                className="font-mono"
-              >
-                {year}
-              </Button>
-            ))}
-          </div>
-        </section>
+        {showCategories && (
+          <CourseCategoryRail
+            activeCategory={activeCategory}
+            availableCategories={availableCategories}
+            locale={locale}
+            total={total}
+            onSelect={selectCategory}
+            compact
+          />
+        )}
+        {showYears && (
+          <CourseYearRail
+            years={years}
+            currentYear={currentYear}
+            locale={locale}
+            onSelect={selectYear}
+          />
+        )}
       </div>
     </ArchiveFilterSheet>
   );

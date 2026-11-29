@@ -1,4 +1,5 @@
-﻿import { fetchActivitiesByCategory } from "@/features/activity/api/activity.api";
+import { getAvailableArchiveCategories } from "@/shared/lib/archive-categories";
+import { fetchActivitiesByCategory } from "@/features/activity/api/activity.api";
 import { getAppLocale } from "@/shared/lib/i18n";
 import type { ActivityCategory as ActivityCategoryType } from "@/types/categories";
 import ActivityList from "@/features/activity/ui/ActivityList";
@@ -29,13 +30,23 @@ export default async function ActivityPage({
   };
   const initialCategory = categoryMapping[categorySlug || ""] || "Tất cả";
 
-  const response = await fetchActivitiesByCategory({
-    locale,
-    pagination: { page: currentPage, pageSize: 9 },
-    sort: ["publishedAt:desc"],
-    populate: ["coverImage", "courseContent"],
-    category: initialCategory,
-  });
+  const fetchPage = (category: ActivityCategoryType, page: number) =>
+    fetchActivitiesByCategory({
+      locale,
+      pagination: { page, pageSize: 9 },
+      sort: ["publishedAt:desc"],
+      populate: ["coverImage", "courseContent"],
+      category,
+    });
+  const categoryPromise = getAvailableArchiveCategories(
+    Object.values(categoryMapping).filter((category) => category !== "Tất cả"),
+    (category) =>
+      fetchActivitiesByCategory({ locale, category, pagination: { page: 1, pageSize: 1 } }),
+  );
+  const [availableCategories, response] = await Promise.all([
+    categoryPromise,
+    fetchPage(initialCategory, currentPage),
+  ]);
 
   const initialActivities = Array.isArray(response.data) ? response.data : [];
   const paginationMeta = response.meta?.pagination;
@@ -43,14 +54,12 @@ export default async function ActivityPage({
   return (
     <PageShell>
       <AppBreadcrumb locale={locale} items={[{ label: locale === "vi" ? "Tin tức" : "Activities" }]} />
-      <PageHeader
-        title={locale === "vi" ? "Tin tức" : "Activities"}
-        className="mb-10"
-      />
+      <PageHeader title={locale === "vi" ? "Tin tức" : "Activities"} />
       <ActivityList
         key={`${initialCategory}-${currentPage}`}
         initialActivities={initialActivities}
         initialCategory={initialCategory}
+        availableCategories={availableCategories}
         paginationMeta={paginationMeta}
         locale={locale}
         currentPage={currentPage}

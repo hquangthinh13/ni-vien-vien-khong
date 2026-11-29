@@ -18,6 +18,7 @@ import PaginationControls from "@/shared/layout/PaginationControls";
 interface CalligraphyListProps {
   initialCalligraphies: Calligraphy[];
   initialCategory: CalligraphyCategory;
+  availableCategories: CalligraphyCategory[];
   locale: Locale;
   paginationMeta?: {
     page: number;
@@ -56,6 +57,7 @@ function getCategoryLabel(category: CalligraphyCategory, locale: Locale) {
 export default function CalligraphyList({
   initialCalligraphies,
   initialCategory,
+  availableCategories,
   locale,
   paginationMeta,
   currentPage,
@@ -71,10 +73,18 @@ export default function CalligraphyList({
     {},
   );
   const total = paginationMeta?.total ?? initialCalligraphies.length;
-  const categoryItems = CATEGORIES.map((category) => ({
-    value: category,
-    label: getCategoryLabel(category, locale),
-  }));
+  const showCategoryFilter = availableCategories.length > 1;
+  const categoryItems = CATEGORIES
+    .filter(
+      (category) =>
+        category === "Tất cả" ||
+        category === initialCategory ||
+        availableCategories.includes(category),
+    )
+    .map((category) => ({
+      value: category,
+      label: getCategoryLabel(category, locale),
+    }));
 
   const updateQuery = (category?: CalligraphyCategory, page?: number) => {
     const params = new URLSearchParams(searchParams.toString());
@@ -134,39 +144,41 @@ export default function CalligraphyList({
 
   return (
     <div className="w-full">
-      <ArchiveFilterSheet
-        open={filterOpen}
-        onOpenChange={setFilterOpen}
-        side="right"
-        triggerLabel={locale === "vi" ? "Bộ lọc" : "Filters"}
-        title={locale === "vi" ? "Lọc tác phẩm" : "Filter works"}
-        description={
-          locale === "vi"
-            ? "Chọn chủ đề thư pháp muốn xem."
-            : "Choose a calligraphy theme."
-        }
-        summary={
-          <p className="text-sm font-semibold text-primary">
-            {getCategoryLabel(initialCategory, locale)}{" "}
-            <span className="font-mono text-xs font-normal text-muted-foreground">
-              ({total})
-            </span>
-          </p>
-        }
-      >
-        <ArchiveCategoryRail
-          label={locale === "vi" ? "Chủ đề" : "Themes"}
-          items={categoryItems}
-          activeValue={initialCategory}
-          activeTotal={total}
-          onSelect={selectCategory}
-          compact
-        />
-      </ArchiveFilterSheet>
+      {showCategoryFilter && (
+        <ArchiveFilterSheet
+          open={filterOpen}
+          onOpenChange={setFilterOpen}
+          side="right"
+          triggerLabel={locale === "vi" ? "Bộ lọc" : "Filters"}
+          title={locale === "vi" ? "Lọc tác phẩm" : "Filter works"}
+          description={
+            locale === "vi"
+              ? "Chọn chủ đề thư pháp muốn xem."
+              : "Choose a calligraphy theme."
+          }
+          summary={
+            <p className="text-sm font-semibold text-primary">
+              {getCategoryLabel(initialCategory, locale)}{" "}
+              <span className="font-mono text-xs font-normal text-muted-foreground">
+                ({total})
+              </span>
+            </p>
+          }
+        >
+          <ArchiveCategoryRail
+            label={locale === "vi" ? "Chủ đề" : "Themes"}
+            items={categoryItems}
+            activeValue={initialCategory}
+            activeTotal={total}
+            onSelect={selectCategory}
+            compact
+          />
+        </ArchiveFilterSheet>
+      )}
 
       <ArchivePageLayout
         railClassName="hidden lg:block"
-        rail={
+        rail={showCategoryFilter && (
           <ArchiveCategoryRail
             label={locale === "vi" ? "Chủ đề" : "Themes"}
             items={categoryItems}
@@ -174,7 +186,7 @@ export default function CalligraphyList({
             activeTotal={total}
             onSelect={updateQuery}
           />
-        }
+        )}
       >
         <div className="hidden lg:block">
           <ArchiveResultsHeader

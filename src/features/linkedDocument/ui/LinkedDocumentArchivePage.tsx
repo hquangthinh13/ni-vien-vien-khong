@@ -7,7 +7,6 @@ import EmptyState from "@/shared/layout/EmptyState";
 import PageHeader from "@/shared/layout/PageHeader";
 import PageShell from "@/shared/layout/PageShell";
 import Pagination from "@/shared/layout/Pagination";
-import ArchiveIntroRail from "@/shared/layout/archive/ArchiveIntroRail";
 import ArchivePageLayout from "@/shared/layout/archive/ArchivePageLayout";
 import ArchiveResultsHeader from "@/shared/layout/archive/ArchiveResultsHeader";
 import DocumentArchiveList from "@/shared/layout/archive/DocumentArchiveList";
@@ -50,19 +49,9 @@ export default async function LinkedDocumentArchivePage({
           { label: title },
         ]}
       />
-      <PageHeader title={title} className="mb-10" />
+      <PageHeader title={title} />
 
-      <ArchivePageLayout
-        rail={
-          <ArchiveIntroRail
-            eyebrow={config.eyebrow[locale]}
-            title={title}
-            description={config.description[locale]}
-            total={total}
-            totalLabel={locale === "vi" ? "Tất cả tài liệu" : "All documents"}
-          />
-        }
-      >
+      <ArchivePageLayout>
         <ArchiveResultsHeader
           title={title}
           total={total}

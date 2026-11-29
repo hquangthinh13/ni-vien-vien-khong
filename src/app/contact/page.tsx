@@ -62,7 +62,7 @@ const Contact = async () => {
 
   return (
     <div className="page-container pb-16 md:pb-20">
-      <PageHeader title={t("title")} className="mb-8 md:mb-10" />
+      <PageHeader title={t("title")} />
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8 items-start">
         {/* <div className="lg:col-span-5">

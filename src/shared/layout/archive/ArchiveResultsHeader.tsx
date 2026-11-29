@@ -21,7 +21,7 @@ export default function ArchiveResultsHeader({
   return (
     <div className="flex flex-wrap items-end justify-between gap-3 border-b border-border/80 pb-4">
       <div>
-        <h2 className="text-xl font-bold text-foreground">{title}</h2>
+        <h2 className="font-mono text-base font-bold text-foreground">{title}</h2>
         {meta ? <div className="mt-1">{meta}</div> : null}
       </div>
       <div className="flex items-center gap-3">

@@ -1,4 +1,5 @@
-﻿import React from "react";
+import { getAvailableArchiveCategories } from "@/shared/lib/archive-categories";
+import React from "react";
 import {
   fetchCoursesByCategory,
   fetchAllCourseYears,
@@ -29,7 +30,6 @@ export default async function CoursePage({
 
   const currentYear = yearSlug ? Number(yearSlug) : undefined;
   const currentPage = Number(pageSlug) || 1;
-  const availableYears = await fetchAllCourseYears();
 
   const categoryMapping: Record<string, CourseCategory> = {
     "mua-he": "Khóa Tu Mùa Hè",
@@ -40,14 +40,25 @@ export default async function CoursePage({
   };
   const initialCategory = categoryMapping[categorySlug || ""] || "Tất cả";
 
-  const response = await fetchCoursesByCategory({
-    locale,
-    pagination: { page: currentPage, pageSize: 9 },
-    sort: ["activityStartDate:desc"],
-    populate: ["coverImage", "courseContent"],
-    category: initialCategory,
-    year: currentYear,
-  });
+  const fetchPage = (category: CourseCategory, page: number) =>
+    fetchCoursesByCategory({
+      locale,
+      pagination: { page, pageSize: 9 },
+      sort: ["activityStartDate:desc"],
+      populate: ["coverImage", "courseContent"],
+      category,
+      year: currentYear,
+    });
+  const categoryPromise = getAvailableArchiveCategories(
+    Object.values(categoryMapping).filter((category) => category !== "Tất cả"),
+    (category) =>
+      fetchCoursesByCategory({ locale, category, pagination: { page: 1, pageSize: 1 } }),
+  );
+  const [availableCategories, response, availableYears] = await Promise.all([
+    categoryPromise,
+    fetchPage(initialCategory, currentPage),
+    fetchAllCourseYears(),
+  ]);
 
   const initialActivities = Array.isArray(response.data) ? response.data : [];
   const paginationMeta = response.meta?.pagination;
@@ -55,15 +66,13 @@ export default async function CoursePage({
   return (
     <PageShell>
       <AppBreadcrumb locale={locale} items={[{ label: locale === "vi" ? "Khóa tu" : "Courses" }]} />
-      <PageHeader
-        title={locale === "vi" ? "Khóa tu" : "Courses"}
-        className="mb-10"
-      />
+      <PageHeader title={locale === "vi" ? "Khóa tu" : "Courses"} />
       <div className="flex w-full flex-1 flex-col items-stretch">
         <CourseList
           key={`${initialCategory}-${currentPage}`}
           initialCourses={initialActivities}
           initialCategory={initialCategory}
+          availableCategories={availableCategories}
           locale={locale}
           paginationMeta={paginationMeta}
           currentPage={currentPage}

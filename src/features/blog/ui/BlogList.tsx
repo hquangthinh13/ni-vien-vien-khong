@@ -6,7 +6,6 @@ import type { Blog } from "../model/blog.types";
 import type { Locale } from "@/types/locale";
 import { getImageUrl } from "@/shared/lib/api";
 import { extractPreviewContent } from "@/shared/lib/utils";
-import ArchiveIntroRail from "@/shared/layout/archive/ArchiveIntroRail";
 import ArchivePageLayout from "@/shared/layout/archive/ArchivePageLayout";
 import ArchiveResultsHeader from "@/shared/layout/archive/ArchiveResultsHeader";
 import EditorialMediaCard from "@/shared/layout/archive/EditorialMediaCard";
@@ -61,21 +60,7 @@ export default function BlogList({
   );
 
   return (
-    <ArchivePageLayout
-      rail={
-        <ArchiveIntroRail
-          eyebrow={locale === "vi" ? "Chuyên mục" : "Journal"}
-          title={locale === "vi" ? "Chia sẻ" : "Reflections"}
-          description={
-            locale === "vi"
-              ? "Những bài viết về đời sống tu học, chánh niệm và sự thực hành trong mỗi ngày."
-              : "Reflections on monastic life, mindfulness, and everyday practice."
-          }
-          total={total}
-          totalLabel={locale === "vi" ? "Tất cả bài viết" : "All posts"}
-        />
-      }
-    >
+    <ArchivePageLayout>
       <ArchiveResultsHeader
         title={locale === "vi" ? "Các bài chia sẻ" : "Latest reflections"}
         total={total}

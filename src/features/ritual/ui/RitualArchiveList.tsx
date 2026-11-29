@@ -1,6 +1,5 @@
 import type { Ritual } from "../model/ritual.types";
 import type { Locale } from "@/types/locale";
-import ArchiveIntroRail from "@/shared/layout/archive/ArchiveIntroRail";
 import ArchivePageLayout from "@/shared/layout/archive/ArchivePageLayout";
 import ArchiveResultsHeader from "@/shared/layout/archive/ArchiveResultsHeader";
 import DocumentArchiveList from "@/shared/layout/archive/DocumentArchiveList";
@@ -28,21 +27,7 @@ export default function RitualArchiveList({
   const total = paginationMeta?.total ?? rituals.length;
 
   return (
-    <ArchivePageLayout
-      rail={
-        <ArchiveIntroRail
-          eyebrow={locale === "vi" ? "Nghi lễ" : "Ritual practice"}
-          title={locale === "vi" ? "Nghi thức nghi lễ" : "Rituals and ceremonies"}
-          description={
-            locale === "vi"
-              ? "Các nghi thức và hướng dẫn thực hành được lưu giữ để thuận tiện tra cứu."
-              : "Ritual texts and practice guidance preserved for easy reference."
-          }
-          total={total}
-          totalLabel={locale === "vi" ? "Tất cả nghi thức" : "All rituals"}
-        />
-      }
-    >
+    <ArchivePageLayout>
       <ArchiveResultsHeader
         title={locale === "vi" ? "Danh mục nghi thức" : "Ritual collection"}
         total={total}

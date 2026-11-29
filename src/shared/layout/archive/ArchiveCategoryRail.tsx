@@ -14,6 +14,7 @@ interface ArchiveCategoryRailProps<T extends string> {
   activeTotal?: number;
   onSelect: (value: T) => void;
   compact?: boolean;
+  sticky?: boolean;
 }
 
 export default function ArchiveCategoryRail<T extends string>({
@@ -23,13 +24,15 @@ export default function ArchiveCategoryRail<T extends string>({
   activeTotal,
   onSelect,
   compact = false,
+  sticky = !compact,
 }: ArchiveCategoryRailProps<T>) {
   return (
     <nav
       aria-label={label}
       className={cn(
-        "flex flex-col",
-        compact ? "gap-1" : "sticky top-24 gap-2",
+        "flex flex-col font-mono",
+        compact ? "gap-1" : "gap-2",
+        sticky && "sticky top-24",
       )}
     >
       {!compact ? (
@@ -55,7 +58,7 @@ export default function ArchiveCategoryRail<T extends string>({
           >
             <span>{item.label}</span>
             {active && typeof activeTotal === "number" ? (
-              <span className="font-mono text-xs font-normal text-muted-foreground">
+              <span className="text-xs font-normal text-muted-foreground">
                 {activeTotal}
               </span>
             ) : null}

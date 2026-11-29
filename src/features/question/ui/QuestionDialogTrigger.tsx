@@ -13,6 +13,7 @@ import {
   DialogTrigger,
 } from "@/shared/ui/dialog";
 import { normalizeLocale } from "@/types/locale";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/shared/ui/tooltip";
 
 const QuestionForm = lazy(() => import("./QuestionForm"));
 
@@ -27,18 +28,24 @@ export default function QuestionDialogTrigger({
 
   return (
     <Dialog>
-      <DialogTrigger asChild>
-        <Button
-          type="button"
-          variant="outline"
-          size="icon-lg"
-          className={className}
-          aria-label={questionLabel}
-          title={questionLabel}
-        >
-          <MessageCircleQuestion aria-hidden="true" />
-        </Button>
-      </DialogTrigger>
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <DialogTrigger asChild>
+            <Button
+              type="button"
+              variant="outline"
+              size="icon-lg"
+              className={className}
+              aria-label={questionLabel}
+            >
+              <MessageCircleQuestion aria-hidden="true" />
+            </Button>
+          </DialogTrigger>
+        </TooltipTrigger>
+        <TooltipContent side="left" sideOffset={8}>
+          {questionLabel}
+        </TooltipContent>
+      </Tooltip>
       <DialogContent
         className="max-h-[90dvh] overflow-y-auto overscroll-contain sm:max-w-2xl"
         data-lenis-prevent

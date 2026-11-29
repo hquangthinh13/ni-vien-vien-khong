@@ -4,10 +4,9 @@ import { useRouter, useSearchParams } from "next/navigation";
 import type { Activity } from "../model/activity.types";
 import type { CourseCategory } from "@/types/categories";
 import type { Locale } from "@/types/locale";
-import { Button } from "@/shared/ui/button";
 import { motion, AnimatePresence } from "framer-motion";
 import CourseCategoryRail from "./course-list/CourseCategoryRail";
-import CourseYearTimeline from "./course-list/CourseYearTimeline";
+import CourseYearRail from "./course-list/CourseYearRail";
 import CourseFilterSheet from "./course-list/CourseFilterSheet";
 import CourseResultsHeader from "./course-list/CourseResultsHeader";
 import CourseEditorialGrid from "./course-list/CourseEditorialGrid";
@@ -18,6 +17,7 @@ import EmptyState from "@/shared/layout/EmptyState";
 interface ActivityListProps {
   initialCourses: Activity[];
   initialCategory: CourseCategory;
+  availableCategories: CourseCategory[];
   locale: Locale;
   paginationMeta?: {
     page: number;
@@ -33,6 +33,7 @@ interface ActivityListProps {
 export default function CourseList({
   initialCourses,
   initialCategory,
+  availableCategories,
   locale,
   paginationMeta,
   currentPage,
@@ -83,43 +84,49 @@ export default function CourseList({
     });
   };
 
+  const selectYear = (year?: number) =>
+    handleUpdateQuery(undefined, undefined, year ?? "all");
+  const showCategories = availableCategories.length > 1;
+  const showYears = availableYears.length > 0 || Boolean(currentYear);
+
   return (
     <div className="w-full">
       <CourseFilterSheet
         activeCategory={initialCategory}
+        availableCategories={availableCategories}
         currentYear={currentYear}
         years={availableYears}
         locale={locale}
         total={totalPosts}
         onCategorySelect={(category) => handleUpdateQuery(category)}
-        onYearSelect={(year) =>
-          handleUpdateQuery(undefined, undefined, year ?? "all")
-        }
+        onYearSelect={selectYear}
       />
 
       <ArchivePageLayout
         railClassName="hidden lg:block"
-        rail={
-          <CourseCategoryRail
-            activeCategory={initialCategory}
-            locale={locale}
-            total={totalPosts}
-            onSelect={(category) => handleUpdateQuery(category)}
-          />
-        }
+        rail={(showCategories || showYears) && (
+          <div className="sticky top-24 flex flex-col gap-6">
+            {showCategories && (
+              <CourseCategoryRail
+                activeCategory={initialCategory}
+                availableCategories={availableCategories}
+                locale={locale}
+                total={totalPosts}
+                onSelect={(category) => handleUpdateQuery(category)}
+              />
+            )}
+            {showYears && (
+              <CourseYearRail
+                years={availableYears}
+                currentYear={currentYear}
+                locale={locale}
+                onSelect={selectYear}
+              />
+            )}
+          </div>
+        )}
       >
-        <div className="hidden lg:block">
-          <CourseYearTimeline
-            years={availableYears}
-            currentYear={currentYear}
-            locale={locale}
-            onSelect={(year) =>
-              handleUpdateQuery(undefined, undefined, year ?? "all")
-            }
-          />
-        </div>
-
-        <div className="mt-6 hidden lg:block">
+        <div className={showCategories || showYears ? "hidden lg:block" : undefined}>
           <CourseResultsHeader
             activeCategory={initialCategory}
             currentYear={currentYear}

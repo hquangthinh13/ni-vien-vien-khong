@@ -48,10 +48,7 @@ export default async function QuestionListPage({
           },
         ]}
       />
-      <PageHeader
-        title={locale === "vi" ? "Vấn đáp Phật pháp" : "Buddhist Q&A"}
-        className="mb-10"
-      />
+      <PageHeader title={locale === "vi" ? "Vấn đáp Phật pháp" : "Buddhist Q&A"} />
 
       <section>
         <div className="mb-5">

@@ -2,8 +2,7 @@
 import { fetchMonasteryPage } from "@/features/monasteryPage/api/monasteryPage.api";
 
 import { getAppLocale } from "@/shared/lib/i18n";
-import Image from "next/image";
-import lineOrnament from "@/public/ornament-01.svg";
+import PageHeader from "@/shared/layout/PageHeader";
 import TextMotionWrapper from "@/shared/motion/TextMotionWrapper";
 import { Metadata } from "next";
 import { MonasteryPageResponse } from "@/features/monasteryPage/model/monasteryPage.types";
@@ -24,18 +23,9 @@ export default async function MonasteryPage() {
 
   return (
     <div className="page-container">
-      <div className="flex flex-col gap-6 items-center mb-6">
-        <TextMotionWrapper delay={0.2} className="text-center">
-          <h1 className="page-header">
-            {locale === "vi" ? "Các tu viện khác" : "Other Monasteries"}
-          </h1>
-        </TextMotionWrapper>
-        <TextMotionWrapper delay={0.2}>
-          <div className="opacity-80">
-            <Image src={lineOrnament} alt="Ornament" className="w-auto h-6" />
-          </div>
-        </TextMotionWrapper>
-      </div>{" "}
+      <TextMotionWrapper delay={0.2}>
+        <PageHeader title={locale === "vi" ? "Các tu viện khác" : "Other Monasteries"} />
+      </TextMotionWrapper>
       {/* <TextMotionWrapper delay={0.3} className="mt-8">
         <p className="text-muted-foreground text-justify">
           {response.data?.content}

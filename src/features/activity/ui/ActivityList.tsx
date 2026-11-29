@@ -23,6 +23,7 @@ import CourseEditorialGrid from "./course-list/CourseEditorialGrid";
 interface ActivityListProps {
   initialActivities: Activity[];
   initialCategory: ActivityCategory;
+  availableCategories: ActivityCategory[];
   locale: Locale;
   paginationMeta?: {
     page: number;
@@ -53,6 +54,7 @@ const CATEGORY_SLUGS: Record<ActivityCategory, string> = {
 export default function ActivityList({
   initialActivities,
   initialCategory,
+  availableCategories,
   locale,
   paginationMeta,
   currentPage,
@@ -60,12 +62,18 @@ export default function ActivityList({
   const router = useRouter();
   const searchParams = useSearchParams();
   const total = paginationMeta?.total ?? initialActivities.length;
-  const categoryItems: ArchiveCategoryItem<ActivityCategory>[] = CATEGORIES.map(
-    (category) => ({
+  const showCategoryFilter = availableCategories.length > 1;
+  const categoryItems: ArchiveCategoryItem<ActivityCategory>[] = CATEGORIES
+    .filter(
+      (category) =>
+        category === "Tất cả" ||
+        category === initialCategory ||
+        availableCategories.includes(category),
+    )
+    .map((category) => ({
       value: category,
       label: getCategoryLabel(category, locale),
-    }),
-  );
+    }));
 
   const updateQuery = (category?: ActivityCategory, page?: number) => {
     const params = new URLSearchParams(searchParams.toString());
@@ -108,36 +116,38 @@ export default function ActivityList({
 
   return (
     <div className="w-full">
-      <ArchiveFilterSheet
-        triggerLabel={locale === "vi" ? "Bộ lọc" : "Filters"}
-        title={locale === "vi" ? "Danh mục tin tức" : "Activity categories"}
-        description={
-          locale === "vi"
-            ? "Chọn danh mục bài viết muốn xem."
-            : "Choose the activity category to view."
-        }
-        summary={
-          <p className="text-sm font-semibold text-primary">
-            {getCategoryLabel(initialCategory, locale)}{" "}
-            <span className="font-mono text-xs font-normal text-muted-foreground">
-              ({total})
-            </span>
-          </p>
-        }
-      >
-        <ArchiveCategoryRail
-          label={locale === "vi" ? "Danh mục" : "Categories"}
-          items={categoryItems}
-          activeValue={initialCategory}
-          activeTotal={total}
-          onSelect={(category) => updateQuery(category)}
-          compact
-        />
-      </ArchiveFilterSheet>
+      {showCategoryFilter && (
+        <ArchiveFilterSheet
+          triggerLabel={locale === "vi" ? "Bộ lọc" : "Filters"}
+          title={locale === "vi" ? "Danh mục tin tức" : "Activity categories"}
+          description={
+            locale === "vi"
+              ? "Chọn danh mục bài viết muốn xem."
+              : "Choose the activity category to view."
+          }
+          summary={
+            <p className="text-sm font-semibold text-primary">
+              {getCategoryLabel(initialCategory, locale)}{" "}
+              <span className="font-mono text-xs font-normal text-muted-foreground">
+                ({total})
+              </span>
+            </p>
+          }
+        >
+          <ArchiveCategoryRail
+            label={locale === "vi" ? "Danh mục" : "Categories"}
+            items={categoryItems}
+            activeValue={initialCategory}
+            activeTotal={total}
+            onSelect={(category) => updateQuery(category)}
+            compact
+          />
+        </ArchiveFilterSheet>
+      )}
 
       <ArchivePageLayout
         railClassName="hidden lg:block"
-        rail={
+        rail={showCategoryFilter && (
           <ArchiveCategoryRail
             label={locale === "vi" ? "Danh mục" : "Categories"}
             items={categoryItems}
@@ -145,7 +155,7 @@ export default function ActivityList({
             activeTotal={total}
             onSelect={(category) => updateQuery(category)}
           />
-        }
+        )}
       >
         <div className="hidden lg:block">
           <ArchiveResultsHeader

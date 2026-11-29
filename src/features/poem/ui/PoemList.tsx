@@ -2,7 +2,6 @@ import type { Poem } from "@/features/poem/model/poem.types";
 import type { Locale } from "@/types/locale";
 import EmptyState from "@/shared/layout/EmptyState";
 import Pagination from "@/shared/layout/Pagination";
-import ArchiveIntroRail from "@/shared/layout/archive/ArchiveIntroRail";
 import ArchivePageLayout from "@/shared/layout/archive/ArchivePageLayout";
 import ArchiveResultsHeader from "@/shared/layout/archive/ArchiveResultsHeader";
 import PoemEditorialGrid from "./poem-list/PoemEditorialGrid";
@@ -28,21 +27,7 @@ export default function PoemList({
   const total = paginationMeta?.total ?? poems.length;
 
   return (
-    <ArchivePageLayout
-      rail={
-        <ArchiveIntroRail
-          eyebrow={locale === "vi" ? "Tuyển tập" : "Collection"}
-          title={locale === "vi" ? "Thơ thiền" : "Zen poetry"}
-          description={
-            locale === "vi"
-              ? "Những vần thơ nuôi dưỡng sự tĩnh lặng, chánh niệm và lòng từ."
-              : "Verses that nurture stillness, mindfulness, and compassion."
-          }
-          total={total}
-          totalLabel={locale === "vi" ? "Tất cả tác phẩm" : "All works"}
-        />
-      }
-    >
+    <ArchivePageLayout>
       <ArchiveResultsHeader
         title={locale === "vi" ? "Các bài thơ" : "Poem collection"}
         total={total}

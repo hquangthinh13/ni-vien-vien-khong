@@ -36,6 +36,7 @@ export function getCourseCategoryLabel(
 
 interface CourseCategoryRailProps {
   activeCategory: CourseCategory;
+  availableCategories: CourseCategory[];
   locale: Locale;
   total: number;
   onSelect: (category: CourseCategory) => void;
@@ -44,6 +45,7 @@ interface CourseCategoryRailProps {
 
 export default function CourseCategoryRail({
   activeCategory,
+  availableCategories,
   locale,
   total,
   onSelect,
@@ -52,14 +54,22 @@ export default function CourseCategoryRail({
   return (
     <ArchiveCategoryRail
       label={locale === "vi" ? "Danh mục" : "Categories"}
-      items={COURSE_CATEGORIES.map((category) => ({
-        value: category,
-        label: getCourseCategoryLabel(category, locale),
-      }))}
+      items={COURSE_CATEGORIES
+        .filter(
+          (category) =>
+            category === "Tất cả" ||
+            category === activeCategory ||
+            availableCategories.includes(category),
+        )
+        .map((category) => ({
+          value: category,
+          label: getCourseCategoryLabel(category, locale),
+        }))}
       activeValue={activeCategory}
       activeTotal={total}
       onSelect={onSelect}
       compact={compact}
+      sticky={false}
     />
   );
 }

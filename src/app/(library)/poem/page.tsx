@@ -41,10 +41,7 @@ export default async function PoemListPage({
           { label: locale === "vi" ? "Thơ thiền" : "Poems" },
         ]}
       />
-      <PageHeader
-        title={locale === "vi" ? "Thơ thiền" : "Poems"}
-        className="mb-10"
-      />
+      <PageHeader title={locale === "vi" ? "Thơ thiền" : "Poems"} />
 
       <PoemList
         poems={poems}

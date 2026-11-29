@@ -1,7 +1,6 @@
 import type { VideoPlaylist } from "../model/video.types";
 import type { Locale } from "@/types/locale";
 import { getImageUrl } from "@/shared/lib/api";
-import ArchiveIntroRail from "@/shared/layout/archive/ArchiveIntroRail";
 import ArchivePageLayout from "@/shared/layout/archive/ArchivePageLayout";
 import ArchiveResultsHeader from "@/shared/layout/archive/ArchiveResultsHeader";
 import EditorialMediaCard from "@/shared/layout/archive/EditorialMediaCard";
@@ -29,21 +28,7 @@ export default function VideoArchiveList({
   const total = paginationMeta?.total ?? videos.length;
 
   return (
-    <ArchivePageLayout
-      rail={
-        <ArchiveIntroRail
-          eyebrow={locale === "vi" ? "Lắng nghe" : "Listen"}
-          title={locale === "vi" ? "Pháp thoại" : "Dharma talks"}
-          description={
-            locale === "vi"
-              ? "Những bài giảng nuôi dưỡng hiểu biết, bình an và con đường thực tập."
-              : "Teachings that nurture understanding, peace, and daily practice."
-          }
-          total={total}
-          totalLabel={locale === "vi" ? "Tất cả pháp thoại" : "All talks"}
-        />
-      }
-    >
+    <ArchivePageLayout>
       <ArchiveResultsHeader
         title={locale === "vi" ? "Các bài pháp thoại" : "Dharma talks"}
         total={total}
